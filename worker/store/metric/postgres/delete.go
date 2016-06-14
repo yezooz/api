@@ -1,11 +1,11 @@
 package store_metric_postgres
 
 import (
-	"bitbucket.org/epicglue/common/model"
-	"bitbucket.org/epicglue/metric/postgres"
-	"bitbucket.org/epicglue/worker/model"
 	"fmt"
 	"github.com/Sirupsen/logrus"
+	"github.com/yezooz/api/common/model"
+	"github.com/yezooz/api/metric/postgres"
+	"github.com/yezooz/api/worker/model"
 )
 
 func (m PostgresMetricStore) Deleted(task *worker_model.Task) {

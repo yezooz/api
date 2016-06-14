@@ -1,10 +1,10 @@
 package endpoints
 
 import (
-	"bitbucket.org/epicglue/item/data_source"
-	"bitbucket.org/epicglue/item/default_manager"
 	"github.com/Sirupsen/logrus"
 	"github.com/julienschmidt/httprouter"
+	"github.com/yezooz/api/item/data_source"
+	"github.com/yezooz/api/item/default_manager"
 	"net/http"
 	"time"
 )

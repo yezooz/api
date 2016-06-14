@@ -1,10 +1,10 @@
 package redis
 
 import (
-	"bitbucket.org/epicglue/common/helpers"
-	"bitbucket.org/epicglue/connection"
-	"bitbucket.org/epicglue/connection/key_value_store"
 	"github.com/garyburd/redigo/redis"
+	"github.com/yezooz/api/common/helpers"
+	"github.com/yezooz/api/connection"
+	"github.com/yezooz/api/connection/key_value_store"
 )
 
 var log = helpers.GetLogger("redis")

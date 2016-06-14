@@ -1,9 +1,9 @@
 package user_store_postgres
 
 import (
-	"bitbucket.org/epicglue/common/helpers"
-	"bitbucket.org/epicglue/connection/database"
-	"bitbucket.org/epicglue/connection/database/postgres"
+	"github.com/yezooz/api/common/helpers"
+	"github.com/yezooz/api/connection/database"
+	"github.com/yezooz/api/connection/database/postgres"
 )
 
 var log = helpers.GetLogger("user")

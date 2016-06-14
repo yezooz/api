@@ -1,6 +1,6 @@
 package user_store_cache
 
-import "bitbucket.org/epicglue/common/model"
+import "github.com/yezooz/api/common/model"
 
 type UserStoreCache interface {
 	CreateEntriesForUser(*model.User) error

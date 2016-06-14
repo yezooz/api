@@ -1,9 +1,9 @@
 package user_store_postgres
 
 import (
-	"bitbucket.org/epicglue/common/model"
 	"errors"
 	"github.com/Sirupsen/logrus"
+	"github.com/yezooz/api/common/model"
 	"runtime/debug"
 )
 

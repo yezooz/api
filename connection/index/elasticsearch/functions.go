@@ -1,10 +1,10 @@
 package elasticsearch
 
 import (
-	"bitbucket.org/epicglue/common/helpers"
 	"errors"
 	"github.com/Sirupsen/logrus"
 	"github.com/mattbaird/elastigo/lib"
+	"github.com/yezooz/api/common/helpers"
 	"runtime/debug"
 )
 

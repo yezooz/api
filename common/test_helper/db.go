@@ -1,8 +1,8 @@
 package test_helper
 
 import (
-	"bitbucket.org/epicglue/connection/database/postgres"
 	"fmt"
+	"github.com/yezooz/api/connection/database/postgres"
 )
 
 func HasRecordsInTable(tableName string) bool {

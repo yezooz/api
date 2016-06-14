@@ -1,12 +1,12 @@
 package user_manager
 
 import (
-	"bitbucket.org/epicglue/common/helpers"
-	"bitbucket.org/epicglue/common/model"
-	"bitbucket.org/epicglue/user/store/cache/redis"
-	"bitbucket.org/epicglue/user/store/db/postgres"
-	"bitbucket.org/epicglue/user/store/index/elasticsearch"
-	"bitbucket.org/epicglue/user/store/metric/postgres"
+	"github.com/yezooz/api/common/helpers"
+	"github.com/yezooz/api/common/model"
+	"github.com/yezooz/api/user/store/cache/redis"
+	"github.com/yezooz/api/user/store/db/postgres"
+	"github.com/yezooz/api/user/store/index/elasticsearch"
+	"github.com/yezooz/api/user/store/metric/postgres"
 	"net/http"
 )
 

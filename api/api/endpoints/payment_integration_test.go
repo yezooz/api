@@ -3,8 +3,8 @@
 package endpoints_test
 
 import (
-	"bitbucket.org/epicglue/common/test_helper"
 	"github.com/stretchr/testify/assert"
+	"github.com/yezooz/api/common/test_helper"
 	"io/ioutil"
 	"net/http"
 	"testing"

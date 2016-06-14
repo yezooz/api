@@ -1,9 +1,9 @@
 package request
 
 import (
-	"bitbucket.org/epicglue/subscription"
-	"bitbucket.org/epicglue/subscription/default_manager"
 	"errors"
+	"github.com/yezooz/api/subscription"
+	"github.com/yezooz/api/subscription/default_manager"
 	"net/http"
 )
 

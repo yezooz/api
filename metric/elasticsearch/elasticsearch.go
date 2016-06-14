@@ -1,12 +1,12 @@
 package elasticsearch_metric
 
 import (
-	"bitbucket.org/epicglue/common/helpers"
-	"bitbucket.org/epicglue/common/model"
-	"bitbucket.org/epicglue/connection/index"
-	"bitbucket.org/epicglue/connection/index/elasticsearch"
-	"bitbucket.org/epicglue/metric"
 	"github.com/Sirupsen/logrus"
+	"github.com/yezooz/api/common/helpers"
+	"github.com/yezooz/api/common/model"
+	"github.com/yezooz/api/connection/index"
+	"github.com/yezooz/api/connection/index/elasticsearch"
+	"github.com/yezooz/api/metric"
 	"time"
 )
 

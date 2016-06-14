@@ -1,11 +1,10 @@
 package model
 
 import (
-	"bitbucket.org/epicglue/common/helpers"
-	. "bitbucket.org/epicglue/common/helpers"
-	"bitbucket.org/epicglue/connection/database/postgres"
 	"database/sql"
 	"github.com/Sirupsen/logrus"
+	"github.com/yezooz/api/common/helpers"
+	"github.com/yezooz/api/connection/database/postgres"
 	"github.com/yezooz/null"
 	"runtime/debug"
 	"strconv"

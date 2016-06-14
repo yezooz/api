@@ -1,8 +1,8 @@
 package subscription_manager
 
 import (
-	"bitbucket.org/epicglue/item/data_source"
 	"fmt"
+	"github.com/yezooz/api/item/data_source"
 )
 
 func (m *DefaultSubscriptionManager) Counters(dataSource *data_source.DataSource) map[string]uint64 {

@@ -1,7 +1,7 @@
 package model_test
 
 import (
-	"bitbucket.org/epicglue/common/model"
+	"github.com/yezooz/api/common/model"
 	"testing"
 )
 

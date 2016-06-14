@@ -1,10 +1,10 @@
 package endpoints
 
 import (
-	"bitbucket.org/epicglue/common/model"
-	"bitbucket.org/epicglue/user/payment"
 	"github.com/Sirupsen/logrus"
 	"github.com/julienschmidt/httprouter"
+	"github.com/yezooz/api/common/model"
+	"github.com/yezooz/api/user/payment"
 	"net/http"
 	"time"
 )

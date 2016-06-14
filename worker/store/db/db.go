@@ -1,7 +1,7 @@
 package store_db
 
 import (
-	"bitbucket.org/epicglue/worker/model"
+	"github.com/yezooz/api/worker/model"
 )
 
 // TODO: This model clearly doesn't work. DB and Redis hold different functions but are both for storage.

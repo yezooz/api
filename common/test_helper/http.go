@@ -1,12 +1,12 @@
 package test_helper
 
 import (
-	"bitbucket.org/epicglue/common/config"
-	"bitbucket.org/epicglue/common/model"
-	"bitbucket.org/epicglue/user/default_manager"
 	"bytes"
 	"encoding/json"
 	"fmt"
+	"github.com/yezooz/api/common/config"
+	"github.com/yezooz/api/common/model"
+	"github.com/yezooz/api/user/default_manager"
 	"io/ioutil"
 	"net/http"
 	"net/url"

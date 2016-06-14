@@ -1,10 +1,10 @@
 package connection
 
 import (
-	"bitbucket.org/epicglue/common/config"
 	"fmt"
 	"github.com/Sirupsen/logrus"
 	"github.com/garyburd/redigo/redis"
+	"github.com/yezooz/api/common/config"
 	"runtime/debug"
 	"time"
 )

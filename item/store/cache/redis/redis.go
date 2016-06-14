@@ -1,9 +1,9 @@
 package item_store_redis
 
 import (
-	"bitbucket.org/epicglue/common/helpers"
-	"bitbucket.org/epicglue/connection/key_value_store"
-	"bitbucket.org/epicglue/connection/key_value_store/redis"
+	"github.com/yezooz/api/common/helpers"
+	"github.com/yezooz/api/connection/key_value_store"
+	"github.com/yezooz/api/connection/key_value_store/redis"
 )
 
 var log = helpers.GetLogger("redis")

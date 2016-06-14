@@ -1,13 +1,13 @@
 package test_helper
 
 import (
-	"bitbucket.org/epicglue/common/enum/item_type"
-	"bitbucket.org/epicglue/common/enum/media_type"
-	"bitbucket.org/epicglue/common/enum/service"
-	"bitbucket.org/epicglue/common/enum/visibility"
-	"bitbucket.org/epicglue/common/helpers"
-	"bitbucket.org/epicglue/common/model"
-	"bitbucket.org/epicglue/connection/database/postgres"
+	"github.com/yezooz/api/common/enum/item_type"
+	"github.com/yezooz/api/common/enum/media_type"
+	"github.com/yezooz/api/common/enum/service"
+	"github.com/yezooz/api/common/enum/visibility"
+	"github.com/yezooz/api/common/helpers"
+	"github.com/yezooz/api/common/model"
+	"github.com/yezooz/api/connection/database/postgres"
 	"github.com/yezooz/null"
 	"time"
 )

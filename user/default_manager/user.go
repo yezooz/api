@@ -1,7 +1,7 @@
 package user_manager
 
 import (
-	"bitbucket.org/epicglue/common/model"
+	"github.com/yezooz/api/common/model"
 )
 
 func (m *DefaultUserManager) GetUser() *model.User {

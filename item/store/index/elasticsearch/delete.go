@@ -1,7 +1,7 @@
 package item_store_elasticsearch
 
 import (
-	"bitbucket.org/epicglue/common/model"
+	"github.com/yezooz/api/common/model"
 )
 
 func (i ItemStoreElasticsearch) Delete(user *model.User, itemId string) error {

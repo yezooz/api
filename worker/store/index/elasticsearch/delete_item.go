@@ -1,6 +1,6 @@
 package store_index_elasticsearch
 
-import "bitbucket.org/epicglue/worker/model"
+import "github.com/yezooz/api/worker/model"
 
 // TODO: use item/store implementation
 func (inx ElasticsearchStore) DeleteItem(task *worker_model.Task) error {

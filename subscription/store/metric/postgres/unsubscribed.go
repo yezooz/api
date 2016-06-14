@@ -1,9 +1,9 @@
 package subscription_store_metric_postgres
 
 import (
-	"bitbucket.org/epicglue/common/model"
-	"bitbucket.org/epicglue/metric/postgres"
 	"fmt"
+	"github.com/yezooz/api/common/model"
+	"github.com/yezooz/api/metric/postgres"
 )
 
 func (m SubscriptionMetricPostgres) Unsubscribed(sub *model.UserSubscription) {

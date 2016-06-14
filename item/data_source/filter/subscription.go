@@ -1,9 +1,9 @@
 package filter
 
 import (
-	"bitbucket.org/epicglue/common/helpers"
-	"bitbucket.org/epicglue/common/model"
 	"fmt"
+	"github.com/yezooz/api/common/helpers"
+	"github.com/yezooz/api/common/model"
 )
 
 type SubscriptionFilter struct {

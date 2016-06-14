@@ -1,8 +1,8 @@
 package test_helper
 
 import (
-	"bitbucket.org/epicglue/common/helpers"
-	"bitbucket.org/epicglue/common/model"
+	"github.com/yezooz/api/common/helpers"
+	"github.com/yezooz/api/common/model"
 	"github.com/yezooz/null"
 )
 

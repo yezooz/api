@@ -1,6 +1,6 @@
 package user_store_metric
 
-import "bitbucket.org/epicglue/common/model"
+import "github.com/yezooz/api/common/model"
 
 type UserStoreMetric interface {
 	AddedUser(*model.User)

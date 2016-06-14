@@ -1,11 +1,11 @@
 package helpers
 
 import (
-	"bitbucket.org/epicglue/common/config"
 	"fmt"
 	"github.com/Sirupsen/logrus"
 	"github.com/Sirupsen/logrus/formatters/logstash"
 	"github.com/rifflock/lfshook"
+	"github.com/yezooz/api/common/config"
 	"sync"
 )
 

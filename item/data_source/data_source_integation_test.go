@@ -3,11 +3,11 @@
 package data_source_test
 
 import (
-	"bitbucket.org/epicglue/common/helpers"
-	"bitbucket.org/epicglue/item/data_source"
 	"fmt"
 	"github.com/Sirupsen/logrus"
 	"github.com/stretchr/testify/assert"
+	"github.com/yezooz/api/common/helpers"
+	"github.com/yezooz/api/item/data_source"
 	"net/http"
 	"runtime/debug"
 	"testing"

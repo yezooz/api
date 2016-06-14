@@ -1,8 +1,8 @@
 package user
 
 import (
-	"bitbucket.org/epicglue/common/helpers"
-	"bitbucket.org/epicglue/common/model"
+	"github.com/yezooz/api/common/helpers"
+	"github.com/yezooz/api/common/model"
 )
 
 var log = helpers.GetLogger("user")

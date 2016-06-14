@@ -1,11 +1,11 @@
 package item_manager
 
 import (
-	"bitbucket.org/epicglue/common/helpers"
-	"bitbucket.org/epicglue/common/model"
-	"bitbucket.org/epicglue/item/store/cache/redis"
-	"bitbucket.org/epicglue/item/store/db/postgres"
-	"bitbucket.org/epicglue/item/store/index/elasticsearch"
+	"github.com/yezooz/api/common/helpers"
+	"github.com/yezooz/api/common/model"
+	"github.com/yezooz/api/item/store/cache/redis"
+	"github.com/yezooz/api/item/store/db/postgres"
+	"github.com/yezooz/api/item/store/index/elasticsearch"
 	"net/http"
 )
 

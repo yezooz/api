@@ -1,9 +1,9 @@
 package postgres
 
 import (
-	"bitbucket.org/epicglue/connection"
-	"bitbucket.org/epicglue/connection/database"
 	"database/sql"
+	"github.com/yezooz/api/connection"
+	"github.com/yezooz/api/connection/database"
 )
 
 type Postgres struct {

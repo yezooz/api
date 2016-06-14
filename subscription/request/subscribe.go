@@ -1,12 +1,12 @@
 package request
 
 import (
-	"bitbucket.org/epicglue/common/model"
-	"bitbucket.org/epicglue/subscription"
-	"bitbucket.org/epicglue/subscription/default_manager"
 	"encoding/json"
 	"errors"
 	"github.com/Sirupsen/logrus"
+	"github.com/yezooz/api/common/model"
+	"github.com/yezooz/api/subscription"
+	"github.com/yezooz/api/subscription/default_manager"
 	"net/http"
 	"runtime/debug"
 )

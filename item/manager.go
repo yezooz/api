@@ -1,9 +1,9 @@
 package item
 
 import (
-	"bitbucket.org/epicglue/common/helpers"
-	"bitbucket.org/epicglue/common/model"
-	"bitbucket.org/epicglue/item/data_source"
+	"github.com/yezooz/api/common/helpers"
+	"github.com/yezooz/api/common/model"
+	"github.com/yezooz/api/item/data_source"
 )
 
 var log = helpers.GetLogger("items")

@@ -3,8 +3,8 @@
 package metric_postgres_test
 
 import (
-	"bitbucket.org/epicglue/metric/postgres"
 	"github.com/stretchr/testify/assert"
+	"github.com/yezooz/api/metric/postgres"
 	"testing"
 )
 

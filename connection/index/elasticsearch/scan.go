@@ -1,9 +1,9 @@
 package elasticsearch
 
 import (
-	"bitbucket.org/epicglue/common/model"
 	"fmt"
 	"github.com/Sirupsen/logrus"
+	"github.com/yezooz/api/common/model"
 	"runtime/debug"
 	"time"
 )

@@ -1,9 +1,9 @@
 package model
 
 import (
-	"bitbucket.org/epicglue/connection/database/postgres"
 	"database/sql"
 	"github.com/Sirupsen/logrus"
+	"github.com/yezooz/api/connection/database/postgres"
 	"runtime/debug"
 	"time"
 )

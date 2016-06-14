@@ -1,9 +1,9 @@
 package endpoints
 
 import (
-	"bitbucket.org/epicglue/common/helpers"
 	"encoding/json"
 	"github.com/Sirupsen/logrus"
+	"github.com/yezooz/api/common/helpers"
 	"net/http"
 	"runtime/debug"
 	"time"

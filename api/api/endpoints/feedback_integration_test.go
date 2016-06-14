@@ -3,7 +3,6 @@
 package endpoints_test
 
 import (
-	. "bitbucket.org/epicglue/common/test_helper"
 	"github.com/stretchr/testify/assert"
 	"net/http"
 	"testing"

@@ -1,12 +1,12 @@
 package subscription_manager
 
 import (
-	"bitbucket.org/epicglue/common/helpers"
-	"bitbucket.org/epicglue/common/model"
-	"bitbucket.org/epicglue/subscription/store/cache/redis"
-	"bitbucket.org/epicglue/subscription/store/db/postgres"
-	"bitbucket.org/epicglue/subscription/store/index/elasticsearch"
-	"bitbucket.org/epicglue/subscription/store/metric/postgres"
+	"github.com/yezooz/api/common/helpers"
+	"github.com/yezooz/api/common/model"
+	"github.com/yezooz/api/subscription/store/cache/redis"
+	"github.com/yezooz/api/subscription/store/db/postgres"
+	"github.com/yezooz/api/subscription/store/index/elasticsearch"
+	"github.com/yezooz/api/subscription/store/metric/postgres"
 	"net/http"
 )
 

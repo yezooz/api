@@ -1,8 +1,8 @@
 package subscription_store_index
 
 import (
-	"bitbucket.org/epicglue/common/model"
-	"bitbucket.org/epicglue/item/data_source"
+	"github.com/yezooz/api/common/model"
+	"github.com/yezooz/api/item/data_source"
 )
 
 type SubscriptionStoreIndex interface {

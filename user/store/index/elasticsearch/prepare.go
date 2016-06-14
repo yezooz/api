@@ -1,6 +1,6 @@
 package user_store_elasticsearch
 
-import "bitbucket.org/epicglue/common/model"
+import "github.com/yezooz/api/common/model"
 
 func (inx UserStoreElasticsearch) PrepareIndexToUse(*model.User) error {
 	log.Panic("Not implemented")

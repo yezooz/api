@@ -1,6 +1,6 @@
 package model_test
 
-import "bitbucket.org/epicglue/common/model"
+import "github.com/yezooz/api/common/model"
 
 func GetTestService() *model.Service {
 	return &model.Service{

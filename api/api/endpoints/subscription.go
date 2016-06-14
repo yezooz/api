@@ -1,8 +1,8 @@
 package endpoints
 
 import (
-	"bitbucket.org/epicglue/subscription/request"
 	"github.com/julienschmidt/httprouter"
+	"github.com/yezooz/api/subscription/request"
 	"net/http"
 )
 

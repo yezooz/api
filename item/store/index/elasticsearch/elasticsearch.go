@@ -1,12 +1,12 @@
 package item_store_elasticsearch
 
 import (
-	"bitbucket.org/epicglue/common/config"
-	"bitbucket.org/epicglue/common/helpers"
-	"bitbucket.org/epicglue/common/model"
-	"bitbucket.org/epicglue/connection/index"
-	"bitbucket.org/epicglue/connection/index/elasticsearch"
-	"bitbucket.org/epicglue/item/data_source"
+	"github.com/yezooz/api/common/config"
+	"github.com/yezooz/api/common/helpers"
+	"github.com/yezooz/api/common/model"
+	"github.com/yezooz/api/connection/index"
+	"github.com/yezooz/api/connection/index/elasticsearch"
+	"github.com/yezooz/api/item/data_source"
 )
 
 var log = helpers.GetLogger("item")

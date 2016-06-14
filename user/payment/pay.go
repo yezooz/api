@@ -1,7 +1,7 @@
 package payment
 
 import (
-	"bitbucket.org/epicglue/common/model"
+	"github.com/yezooz/api/common/model"
 )
 
 func Pay(req *PayRequest) error {

@@ -1,8 +1,8 @@
 package item_manager
 
 import (
-	"bitbucket.org/epicglue/common/model"
-	"bitbucket.org/epicglue/item/data_source"
+	"github.com/yezooz/api/common/model"
+	"github.com/yezooz/api/item/data_source"
 )
 
 func (m DefaultItemManager) Glue(dataSource *data_source.DataSource) {

@@ -1,8 +1,8 @@
 package item_store_elasticsearch
 
 import (
-	"bitbucket.org/epicglue/common/model"
-	"bitbucket.org/epicglue/item/data_source"
+	"github.com/yezooz/api/common/model"
+	"github.com/yezooz/api/item/data_source"
 )
 
 func (es ItemStoreElasticsearch) Count(user *model.User, ds *data_source.DataSource) int64 {

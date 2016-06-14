@@ -1,8 +1,8 @@
 package elasticsearch
 
 import (
-	"bitbucket.org/epicglue/connection"
 	"github.com/mattbaird/elastigo/lib"
+	"github.com/yezooz/api/connection"
 )
 
 type Elasticsearch struct {

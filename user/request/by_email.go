@@ -1,13 +1,13 @@
 package request
 
 import (
-	"bitbucket.org/epicglue/common/helpers"
-	"bitbucket.org/epicglue/common/model"
-	"bitbucket.org/epicglue/user"
 	"encoding/json"
 	"errors"
 	"github.com/Sirupsen/logrus"
 	"github.com/asaskevich/govalidator"
+	"github.com/yezooz/api/common/helpers"
+	"github.com/yezooz/api/common/model"
+	"github.com/yezooz/api/user"
 	"github.com/yezooz/null"
 	"net/http"
 	"runtime/debug"

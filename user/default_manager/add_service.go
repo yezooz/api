@@ -1,8 +1,8 @@
 package user_manager
 
 import (
-	"bitbucket.org/epicglue/common/model"
-	"bitbucket.org/epicglue/subscription/default_manager"
+	"github.com/yezooz/api/common/model"
+	"github.com/yezooz/api/subscription/default_manager"
 )
 
 func (m *DefaultUserManager) AddService(token *model.Token) error {
