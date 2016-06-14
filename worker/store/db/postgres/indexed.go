@@ -1,0 +1,40 @@
+package store_db_postgres
+
+import (
+	"bitbucket.org/epicglue/common/helpers"
+	"bitbucket.org/epicglue/worker/model"
+	"fmt"
+	"github.com/Sirupsen/logrus"
+	"runtime/debug"
+	"strings"
+	"time"
+)
+
+func (db PostgresStore) MarkAsIndexed(task *worker_model.Task) error {
+	start := time.Now()
+
+	itemIds := []int64{task.UserSubItemId}
+
+	query := fmt.Sprintf(`
+			UPDATE
+				user_item_subscription
+			SET
+				is_indexed = TRUE
+			WHERE
+				id IN (%s)`, strings.Join(helpers.ToStringArray(itemIds), `,`))
+
+	_, err := db.Connection.Exec(query)
+
+	if err != nil {
+		log.WithFields(logrus.Fields{
+			"stack":    string(debug.Stack()),
+			"took":     time.Since(start),
+			"took_str": time.Since(start).String(),
+			"query":    query,
+		}).Error(err)
+
+		return err
+	}
+
+	return nil
+}

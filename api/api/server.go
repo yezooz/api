@@ -1,0 +1,175 @@
+package api
+
+import (
+	. "bitbucket.org/epicglue/api/api/endpoints"
+	"bitbucket.org/epicglue/common/config"
+	"bitbucket.org/epicglue/common/helpers"
+	"bitbucket.org/epicglue/connection/key_value_store/redis"
+	"bitbucket.org/epicglue/user/default_manager"
+	"fmt"
+	"github.com/Sirupsen/logrus"
+	"github.com/dgrijalva/jwt-go"
+	"github.com/julienschmidt/httprouter"
+	"net/http"
+	"time"
+)
+
+const (
+	APP_NAME = "Epic Glue"
+	VERSION  = 1
+)
+
+var (
+	log         = helpers.GetLogger("webserver")
+	conf        = config.LoadConfig()
+	redisClient = redis.NewRedis()
+)
+
+func Run() {
+	router := httprouter.New()
+
+	// Items
+	router.GET(getPath("items"), Log(Auth(Limit(GetItems))))
+	router.DELETE(getPath("items"), Log(Auth(DeleteItem)))
+	router.POST(getPath("items/read"), Log(Auth(ReadItems)))
+	router.DELETE(getPath("items/read"), Log(Auth(UnreadItem)))
+	router.POST(getPath("items/glue"), Log(Auth(GlueItem)))
+	router.DELETE(getPath("items/glue"), Log(Auth(UnglueItem)))
+	router.POST(getPath("items/count"), Log(Auth(Limit(Counters))))
+
+	// Login
+	router.POST(getPath("login"), Log(LoginByEmail))
+	router.POST(getPath("register/email"), Log(RegisterByEmail))
+	router.POST(getPath("register/service"), Log(RegisterByService))
+	router.POST(getPath("register/device"), Log(RegisterByDevice))
+
+	// My Subscriptions
+	router.GET(getPath("subscriptions"), Log(Auth(Limit(Subscriptions))))
+	router.PUT(getPath("subscription"), Log(Auth(Subscribe)))
+	router.DELETE(getPath("subscription"), Log(Auth(Unsubscribe)))
+
+	// Payment
+	router.GET(getPath("payment/plans"), Log(Plans))
+	router.POST(getPath("payment/pay"), Log(Auth(Pay)))
+	router.GET(getPath("payment/history"), Log(Auth(PaymentHistory)))
+
+	router.GET(getPath("me"), Log(Auth(Me)))
+	router.POST(getPath("feedback"), Log(Auth(Feedback)))
+	router.PUT(getPath("me/service"), Log(Auth(ConnectService)))
+	router.DELETE(getPath("me/service"), Log(Auth(DisconnectService)))
+
+	log.Info("Server starting...")
+
+	log.Fatal(http.ListenAndServe(fmt.Sprintf(":%d", conf.App.Port), router))
+}
+
+func getPath(url string) string {
+	return fmt.Sprintf("/v%d/%s", VERSION, url)
+}
+
+// Auth provides Token-based (JWT) auth
+func Auth(h httprouter.Handle) httprouter.Handle {
+	return func(w http.ResponseWriter, r *http.Request, ps httprouter.Params) {
+		token, err := jwt.Parse(r.Header.Get("Token"), func(token *jwt.Token) (interface{}, error) {
+			if _, ok := token.Method.(*jwt.SigningMethodHMAC); !ok {
+				return nil, fmt.Errorf("Unexpected signing method: %v", token.Header["alg"])
+			}
+
+			lookup := func(kind interface{}) (interface{}, error) {
+				return []byte(conf.App.Secret), nil
+			}
+
+			return lookup(token.Header["kind"])
+		})
+
+		if err == nil && token.Valid {
+			um := user_manager.NewDefaultUserManager(int64(token.Claims["userId"].(float64)))
+
+			if um == nil {
+				w.Header().Add("Content-type", "application/json")
+				w.WriteHeader(http.StatusUnauthorized)
+				w.Write([]byte(`{"error":"User Unknown", "code": 100}`))
+				return
+			}
+
+			if !um.IsTokenActive(token.Raw) {
+				w.Header().Add("Content-type", "application/json")
+				w.WriteHeader(http.StatusUnauthorized)
+				//w.Write([]byte(`{"error":"Token Invalid", "code": 101}`))
+				return
+			}
+
+			// TODO: use context instead
+			r.Header.Set("User", um.GetUser().Username)
+			r.Header.Set("UserId", fmt.Sprintf("%d", um.GetUser().Id))
+
+			h(w, r, ps)
+		} else {
+			w.Header().Add("Content-type", "application/json")
+			w.WriteHeader(http.StatusUnauthorized)
+			w.Write([]byte(`{"error":"User Unknown", "code": 100}`))
+		}
+	}
+}
+
+// Log sends each request to logger
+func Log(h httprouter.Handle) httprouter.Handle {
+	return func(w http.ResponseWriter, r *http.Request, ps httprouter.Params) {
+		h(w, r, ps)
+
+		log.WithFields(logrus.Fields{
+			"method":   r.Method,
+			"endpoint": r.URL.Path,
+		}).Infof("%s %s", r.Method, r.URL.Path)
+	}
+}
+
+// Limit does Rate-Limiting for endpoints
+func Limit(h httprouter.Handle) httprouter.Handle {
+	return func(w http.ResponseWriter, r *http.Request, ps httprouter.Params) {
+		now := time.Now()
+		token := r.Header.Get("Token")
+		key := fmt.Sprintf("token:%s:%d:%s:%d:%d", token, now.Year(), now.Month(), now.Day(), now.Hour())
+
+		if n, err := redisClient.GetCount(key); err == nil {
+			if n > 0 {
+				n, _ = redisClient.Decrement(key, 1)
+
+				SetHeaders(w, n)
+
+				log.WithFields(logrus.Fields{
+					"token": token,
+					"left":  n,
+				}).Debug("Tokens left")
+			} else {
+				log.WithFields(logrus.Fields{
+					"token": token,
+				}).Debug("No tokens left")
+
+				w.Header().Add("Content-type", "application/json")
+				w.WriteHeader(429)
+				w.Write([]byte(`{"error":"All Tokens Used", "code": 110}`))
+				return
+			}
+		} else {
+			redisClient.SetCount(key, int64(conf.API.RequestLimit), int64(conf.API.RequestLimitKeyExpiry))
+
+			SetHeaders(w, int64(conf.API.RequestLimit))
+
+			log.WithFields(logrus.Fields{
+				"token": token,
+				"left":  n,
+			}).Debug("Tokens reset")
+		}
+
+		h(w, r, ps)
+	}
+}
+
+func SetHeaders(w http.ResponseWriter, remaining int64) {
+	w.Header().Set("X-Powered-By", APP_NAME)
+
+	w.Header().Set("X-Rate-Limit-Limit", fmt.Sprintf("%d", conf.API.RequestLimit))
+	w.Header().Set("X-Rate-Limit-Remaining", fmt.Sprintf("%d", remaining))
+	w.Header().Set("X-Rate-Limit-Reset", helpers.NextFullHour(time.Now()).Format(time.RFC1123Z))
+}
