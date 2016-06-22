@@ -27,10 +27,11 @@ type DataSource struct {
 	before           time.Time
 	after            time.Time
 	queries          []*Query
-	onlyRead         bool
-	onlyNotRead      bool
-	onlyGlued        bool
-	onlyNotGlued     bool
+	// TODO: naming
+	onlyRead     bool
+	onlyNotRead  bool
+	onlyGlued    bool
+	onlyNotGlued bool
 }
 
 const (

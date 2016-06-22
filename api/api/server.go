@@ -5,7 +5,6 @@ import (
 	"github.com/Sirupsen/logrus"
 	"github.com/dgrijalva/jwt-go"
 	"github.com/julienschmidt/httprouter"
-	. "github.com/yezooz/api/api/api/endpoints"
 	"github.com/yezooz/api/common/config"
 	"github.com/yezooz/api/common/helpers"
 	"github.com/yezooz/api/connection/key_value_store/redis"
@@ -28,7 +27,6 @@ var (
 func Run() {
 	router := httprouter.New()
 
-	// Items
 	router.GET(getPath("items"), Log(Auth(Limit(GetItems))))
 	router.DELETE(getPath("items"), Log(Auth(DeleteItem)))
 	router.POST(getPath("items/read"), Log(Auth(ReadItems)))
@@ -37,18 +35,15 @@ func Run() {
 	router.DELETE(getPath("items/glue"), Log(Auth(UnglueItem)))
 	router.POST(getPath("items/count"), Log(Auth(Limit(Counters))))
 
-	// Login
 	router.POST(getPath("login"), Log(LoginByEmail))
 	router.POST(getPath("register/email"), Log(RegisterByEmail))
 	router.POST(getPath("register/service"), Log(RegisterByService))
 	router.POST(getPath("register/device"), Log(RegisterByDevice))
 
-	// My Subscriptions
 	router.GET(getPath("subscriptions"), Log(Auth(Limit(Subscriptions))))
 	router.PUT(getPath("subscription"), Log(Auth(Subscribe)))
 	router.DELETE(getPath("subscription"), Log(Auth(Unsubscribe)))
 
-	// Payment
 	router.GET(getPath("payment/plans"), Log(Plans))
 	router.POST(getPath("payment/pay"), Log(Auth(Pay)))
 	router.GET(getPath("payment/history"), Log(Auth(PaymentHistory)))
