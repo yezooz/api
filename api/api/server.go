@@ -5,6 +5,7 @@ import (
 	"github.com/Sirupsen/logrus"
 	"github.com/dgrijalva/jwt-go"
 	"github.com/julienschmidt/httprouter"
+	. "github.com/yezooz/api/api/api/endpoints"
 	"github.com/yezooz/api/common/config"
 	"github.com/yezooz/api/common/helpers"
 	"github.com/yezooz/api/connection/key_value_store/redis"
