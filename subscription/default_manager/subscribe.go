@@ -13,5 +13,7 @@ func (m *DefaultSubscriptionManager) Subscribe(source *model.Source, serviceProf
 
 	m.getMetric().Subscribed(sub, m.user)
 
+	log.Info("%d subscribed to %s %s", m.user.Id, source.Name, value)
+
 	return sub, nil
 }

@@ -20,5 +20,7 @@ func (m *DefaultSubscriptionManager) Unsubscribe(unSub *model.UserSubscription) 
 
 	m.getMetric().Unsubscribed(unSub)
 
+	log.Info("%d unsubscribed from %s", m.user.Id, unSub.GetSubscription().GetSource().Name)
+
 	return nil
 }

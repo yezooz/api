@@ -8,6 +8,8 @@ import (
 func (m *DefaultSubscriptionManager) Counters(dataSource *data_source.DataSource) map[string]uint64 {
 	defer m.getMetric().FetchedCounters(m.user)
 
+	log.Info("%d got counters", m.user.Id)
+
 	return m.getSubs(dataSource)
 }
 

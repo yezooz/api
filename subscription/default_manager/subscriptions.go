@@ -9,6 +9,8 @@ func (m *DefaultSubscriptionManager) Subscriptions() (*subscription.ServiceList,
 
 	m.getMetric().FetchedSubscriptions()
 
+	log.Info("%d got subscriptions", m.user.Id)
+
 	return services, err
 }
 
@@ -16,6 +18,8 @@ func (m *DefaultSubscriptionManager) UserSubscriptions() (*subscription.ServiceL
 	services, err := m.getDB().SubscriptionsForUser(m.user)
 
 	m.getMetric().FetchedUserSubscriptions(m.user)
+
+	log.Info("%d got user subscriptions", m.user.Id)
 
 	return services, err
 }
