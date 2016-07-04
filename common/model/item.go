@@ -220,8 +220,8 @@ func (i *Item) Delete() error {
 func (i *Item) mapRow(row *sql.Row) error {
 	var (
 		locationName        null.String
-		locationSlice       StringSlice
-		tags                StringSlice
+		locationSlice       helpers.StringSlice
+		tags                helpers.StringSlice
 		authorImageOriginal null.String
 		authorImageLarge    null.String
 		imageOriginal       null.String
@@ -345,7 +345,7 @@ func (i *Item) mapRow(row *sql.Row) error {
 	return nil
 }
 
-func ParseLocation(slice StringSlice, name string) Location {
+func ParseLocation(slice helpers.StringSlice, name string) Location {
 	if len(slice) == 0 {
 		if name != "" {
 			return Location{

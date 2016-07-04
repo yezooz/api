@@ -1,6 +1,7 @@
 package connection
 
 import (
+	"bitbucket.org/epicglue/common/config"
 	"fmt"
 	elastigo "github.com/mattbaird/elastigo/lib"
 	"sync"
@@ -13,12 +14,12 @@ var (
 )
 
 type ESConnection struct {
-	conf *Config
+	conf *config.Config
 }
 
 func newESConnection() *ESConnection {
 	es := ESConnection{}
-	es.conf = LoadConfig()
+	es.conf = config.LoadConfig()
 
 	return &es
 }
