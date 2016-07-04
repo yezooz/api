@@ -1,7 +1,7 @@
 package payment
 
 import (
-	"github.com/yezooz/api/common/model"
+	"github.com/yezooz/common/model"
 )
 
 func Pay(req *PayRequest) error {

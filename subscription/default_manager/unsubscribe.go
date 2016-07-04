@@ -2,9 +2,9 @@ package subscription_manager
 
 import (
 	"fmt"
-	"github.com/yezooz/api/common/model"
 	"github.com/yezooz/api/item/data_source"
 	"github.com/yezooz/api/item/default_manager"
+	"github.com/yezooz/common/model"
 )
 
 func (m *DefaultSubscriptionManager) Unsubscribe(unSub *model.UserSubscription) error {

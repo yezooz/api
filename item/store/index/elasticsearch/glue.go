@@ -1,7 +1,7 @@
 package item_store_elasticsearch
 
 import (
-	"github.com/yezooz/api/common/model"
+	"github.com/yezooz/common/model"
 )
 
 func (i ItemStoreElasticsearch) Glue(user *model.User, itemId string) error {

@@ -1,8 +1,8 @@
 package subscription_store_index
 
 import (
-	"github.com/yezooz/api/common/model"
 	"github.com/yezooz/api/item/data_source"
+	"github.com/yezooz/common/model"
 )
 
 type SubscriptionStoreIndex interface {

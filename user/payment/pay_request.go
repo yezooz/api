@@ -5,7 +5,7 @@ import (
 	"errors"
 	"github.com/Sirupsen/logrus"
 	"github.com/dogenzaka/go-iap/appstore"
-	"github.com/yezooz/api/common/model"
+	"github.com/yezooz/common/model"
 	"net/http"
 	"runtime/debug"
 )

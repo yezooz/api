@@ -4,9 +4,9 @@ package user_store_postgres_test
 
 import (
 	"github.com/stretchr/testify/assert"
-	"github.com/yezooz/api/common/helpers"
-	"github.com/yezooz/api/common/model"
 	"github.com/yezooz/api/user/store/db/postgres"
+	"github.com/yezooz/common/helpers"
+	"github.com/yezooz/common/model"
 	"testing"
 )
 

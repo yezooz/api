@@ -1,6 +1,6 @@
 package user_manager
 
-import "github.com/yezooz/api/common/model"
+import "github.com/yezooz/common/model"
 
 func (m *DefaultUserManager) DeleteService(service *model.Service, identifier string) error {
 	if err := m.getDB().DeleteService(m.user, service, identifier); err != nil {

@@ -1,6 +1,6 @@
 package subscription_store_metric
 
-import "github.com/yezooz/api/common/model"
+import "github.com/yezooz/common/model"
 
 type SubscriptionStoreMetric interface {
 	FetchedSubscriptions()

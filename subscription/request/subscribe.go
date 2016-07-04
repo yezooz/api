@@ -4,9 +4,9 @@ import (
 	"encoding/json"
 	"errors"
 	"github.com/Sirupsen/logrus"
-	"github.com/yezooz/api/common/model"
 	"github.com/yezooz/api/subscription"
 	"github.com/yezooz/api/subscription/default_manager"
+	"github.com/yezooz/common/model"
 	"net/http"
 	"runtime/debug"
 )

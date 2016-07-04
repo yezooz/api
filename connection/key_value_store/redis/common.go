@@ -2,7 +2,7 @@ package redis
 
 import (
 	"github.com/Sirupsen/logrus"
-	"github.com/yezooz/api/common/helpers"
+	"github.com/yezooz/common/helpers"
 	"runtime/debug"
 	"strings"
 	"time"

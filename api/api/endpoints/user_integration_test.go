@@ -4,8 +4,8 @@ package endpoints_test
 
 import (
 	"github.com/stretchr/testify/assert"
-	"github.com/yezooz/api/common/helpers"
-	"github.com/yezooz/api/common/test_helper"
+	"github.com/yezooz/common/helpers"
+	"github.com/yezooz/common/test_helper"
 	"net/http"
 	"testing"
 )

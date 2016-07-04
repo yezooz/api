@@ -1,6 +1,6 @@
 package user_store_index
 
-import "github.com/yezooz/api/common/model"
+import "github.com/yezooz/common/model"
 
 type UserStoreIndex interface {
 	CreateIndexForUser(*model.User) error

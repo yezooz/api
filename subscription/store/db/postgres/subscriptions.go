@@ -3,8 +3,8 @@ package subscription_store_postgres
 import (
 	"database/sql"
 	"github.com/Sirupsen/logrus"
-	"github.com/yezooz/api/common/model"
 	"github.com/yezooz/api/subscription"
+	"github.com/yezooz/common/model"
 	"github.com/yezooz/null"
 	"runtime/debug"
 	"time"

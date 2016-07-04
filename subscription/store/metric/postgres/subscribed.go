@@ -2,8 +2,8 @@ package subscription_store_metric_postgres
 
 import (
 	"fmt"
-	"github.com/yezooz/api/common/model"
 	"github.com/yezooz/api/metric/postgres"
+	"github.com/yezooz/common/model"
 )
 
 func (m SubscriptionMetricPostgres) Subscribed(sub *model.Subscription, user *model.User) {

@@ -1,12 +1,12 @@
 package item_store_elasticsearch
 
 import (
-	"github.com/yezooz/api/common/config"
-	"github.com/yezooz/api/common/helpers"
-	"github.com/yezooz/api/common/model"
 	"github.com/yezooz/api/connection/index"
 	"github.com/yezooz/api/connection/index/elasticsearch"
 	"github.com/yezooz/api/item/data_source"
+	"github.com/yezooz/common/config"
+	"github.com/yezooz/common/helpers"
+	"github.com/yezooz/common/model"
 )
 
 var log = helpers.GetLogger("item")

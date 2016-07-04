@@ -1,8 +1,6 @@
 package main
 
 import (
-	"github.com/yezooz/api/common/config"
-	"github.com/yezooz/api/common/helpers"
 	"github.com/yezooz/api/connection"
 	"github.com/yezooz/api/worker/model"
 	"github.com/yezooz/api/worker/store/db"
@@ -12,6 +10,8 @@ import (
 	"github.com/yezooz/api/worker/store/index/elasticsearch"
 	"github.com/yezooz/api/worker/store/metric"
 	"github.com/yezooz/api/worker/store/metric/postgres"
+	"github.com/yezooz/common/config"
+	"github.com/yezooz/common/helpers"
 	"time"
 )
 

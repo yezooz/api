@@ -1,7 +1,7 @@
 package user_store_db
 
 import (
-	"github.com/yezooz/api/common/model"
+	"github.com/yezooz/common/model"
 )
 
 type UserStoreDB interface {

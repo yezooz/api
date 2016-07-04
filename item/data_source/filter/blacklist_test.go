@@ -2,8 +2,8 @@ package filter_test
 
 import (
 	"github.com/stretchr/testify/assert"
-	"github.com/yezooz/api/common/model"
 	"github.com/yezooz/api/item/data_source/filter"
+	"github.com/yezooz/common/model"
 	"testing"
 )
 

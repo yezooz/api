@@ -6,9 +6,9 @@ import (
 	"fmt"
 	"github.com/Sirupsen/logrus"
 	"github.com/asaskevich/govalidator"
-	"github.com/yezooz/api/common/helpers"
-	"github.com/yezooz/api/common/model"
 	"github.com/yezooz/api/connection/database/postgres"
+	"github.com/yezooz/common/helpers"
+	"github.com/yezooz/common/model"
 	"github.com/yezooz/null"
 	"runtime/debug"
 )

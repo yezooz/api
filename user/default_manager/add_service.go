@@ -1,8 +1,8 @@
 package user_manager
 
 import (
-	"github.com/yezooz/api/common/model"
 	"github.com/yezooz/api/subscription/default_manager"
+	"github.com/yezooz/common/model"
 )
 
 func (m *DefaultUserManager) AddService(token *model.Token) error {

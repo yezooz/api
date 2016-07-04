@@ -1,8 +1,8 @@
 package item_manager
 
 import (
-	"github.com/yezooz/api/common/model"
 	"github.com/yezooz/api/item/data_source"
+	"github.com/yezooz/common/model"
 )
 
 func (m DefaultItemManager) Read(dataSource *data_source.DataSource) {

@@ -1,7 +1,7 @@
 package user_store_elasticsearch
 
 import (
-	"github.com/yezooz/api/common/model"
+	"github.com/yezooz/common/model"
 )
 
 func (inx UserStoreElasticsearch) DeleteIndexForUser(user *model.User) error {

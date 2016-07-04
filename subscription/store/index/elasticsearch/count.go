@@ -2,8 +2,8 @@ package subscription_store_elasticsearch
 
 import (
 	"github.com/Sirupsen/logrus"
-	"github.com/yezooz/api/common/model"
 	"github.com/yezooz/api/item/data_source"
+	"github.com/yezooz/common/model"
 	"time"
 )
 

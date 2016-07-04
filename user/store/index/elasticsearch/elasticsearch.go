@@ -1,9 +1,9 @@
 package user_store_elasticsearch
 
 import (
-	"github.com/yezooz/api/common/helpers"
 	"github.com/yezooz/api/connection/index"
 	"github.com/yezooz/api/connection/index/elasticsearch"
+	"github.com/yezooz/common/helpers"
 )
 
 var log = helpers.GetLogger("user")

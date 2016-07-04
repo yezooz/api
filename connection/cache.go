@@ -4,7 +4,7 @@ import (
 	"fmt"
 	"github.com/Sirupsen/logrus"
 	"github.com/garyburd/redigo/redis"
-	"github.com/yezooz/api/common/config"
+	"github.com/yezooz/common/config"
 	"runtime/debug"
 	"time"
 )

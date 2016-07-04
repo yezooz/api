@@ -3,8 +3,8 @@ package store_db_postgres
 import (
 	"database/sql"
 	"github.com/Sirupsen/logrus"
-	"github.com/yezooz/api/common/model"
 	"github.com/yezooz/api/worker/model"
+	"github.com/yezooz/common/model"
 	"runtime/debug"
 )
 

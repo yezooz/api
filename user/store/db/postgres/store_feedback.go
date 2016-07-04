@@ -4,7 +4,7 @@ import (
 	"errors"
 	"github.com/Sirupsen/logrus"
 	"github.com/imdario/mergo"
-	"github.com/yezooz/api/common/model"
+	"github.com/yezooz/common/model"
 	"runtime/debug"
 )
 

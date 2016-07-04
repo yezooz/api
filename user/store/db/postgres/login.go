@@ -3,9 +3,9 @@ package user_store_postgres
 import (
 	"errors"
 	"github.com/asaskevich/govalidator"
-	"github.com/yezooz/api/common/config"
-	"github.com/yezooz/api/common/helpers"
-	"github.com/yezooz/api/common/model"
+	"github.com/yezooz/common/config"
+	"github.com/yezooz/common/helpers"
+	"github.com/yezooz/common/model"
 	"strings"
 )
 

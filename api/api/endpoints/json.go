@@ -3,7 +3,7 @@ package endpoints
 import (
 	"encoding/json"
 	"github.com/Sirupsen/logrus"
-	"github.com/yezooz/api/common/helpers"
+	"github.com/yezooz/common/helpers"
 	"net/http"
 	"runtime/debug"
 	"time"

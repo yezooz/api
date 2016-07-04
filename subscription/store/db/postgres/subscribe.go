@@ -2,7 +2,7 @@ package subscription_store_postgres
 
 import (
 	"errors"
-	"github.com/yezooz/api/common/model"
+	"github.com/yezooz/common/model"
 	"github.com/yezooz/null"
 )
 

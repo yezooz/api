@@ -2,9 +2,9 @@ package redis
 
 import (
 	"github.com/garyburd/redigo/redis"
-	"github.com/yezooz/api/common/helpers"
 	"github.com/yezooz/api/connection"
 	"github.com/yezooz/api/connection/key_value_store"
+	"github.com/yezooz/common/helpers"
 )
 
 var log = helpers.GetLogger("redis")

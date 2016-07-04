@@ -1,7 +1,7 @@
 package user_manager
 
 import (
-	"github.com/yezooz/api/common/model"
+	"github.com/yezooz/common/model"
 )
 
 func (m *DefaultUserManager) GetUser() *model.User {

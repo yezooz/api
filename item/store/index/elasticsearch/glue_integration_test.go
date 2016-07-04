@@ -3,8 +3,8 @@
 package item_store_elasticsearch
 
 import (
-	"github.com/yezooz/api/common/model"
-	"github.com/yezooz/api/common/test_helper"
+	"github.com/yezooz/common/model"
+	"github.com/yezooz/common/test_helper"
 	"testing"
 )
 

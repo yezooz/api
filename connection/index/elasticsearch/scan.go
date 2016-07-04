@@ -3,7 +3,7 @@ package elasticsearch
 import (
 	"fmt"
 	"github.com/Sirupsen/logrus"
-	"github.com/yezooz/api/common/model"
+	"github.com/yezooz/common/model"
 	"runtime/debug"
 	"time"
 )

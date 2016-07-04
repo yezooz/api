@@ -2,11 +2,11 @@ package metric_postgres
 
 import (
 	"github.com/Sirupsen/logrus"
-	"github.com/yezooz/api/common/helpers"
-	"github.com/yezooz/api/common/model"
 	"github.com/yezooz/api/connection/database"
 	"github.com/yezooz/api/connection/database/postgres"
 	"github.com/yezooz/api/metric"
+	"github.com/yezooz/common/helpers"
+	"github.com/yezooz/common/model"
 	"runtime/debug"
 	"time"
 )

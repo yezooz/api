@@ -2,8 +2,8 @@ package user_store_metric_postgres
 
 import (
 	"fmt"
-	"github.com/yezooz/api/common/model"
 	"github.com/yezooz/api/metric/postgres"
+	"github.com/yezooz/common/model"
 )
 
 func (m UserMetricPostgres) ConnectedService(user *model.User, token *model.Token) {

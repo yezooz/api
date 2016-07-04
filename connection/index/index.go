@@ -2,7 +2,7 @@ package index
 
 import (
 	"github.com/mattbaird/elastigo/lib"
-	"github.com/yezooz/api/common/model"
+	"github.com/yezooz/common/model"
 )
 
 type Index interface {

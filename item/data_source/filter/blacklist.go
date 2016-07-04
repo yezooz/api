@@ -2,8 +2,8 @@ package filter
 
 import (
 	"fmt"
-	"github.com/yezooz/api/common/helpers"
-	"github.com/yezooz/api/common/model"
+	"github.com/yezooz/common/helpers"
+	"github.com/yezooz/common/model"
 )
 
 type BlacklistFilter struct {

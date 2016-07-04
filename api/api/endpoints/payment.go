@@ -3,8 +3,8 @@ package endpoints
 import (
 	"github.com/Sirupsen/logrus"
 	"github.com/julienschmidt/httprouter"
-	"github.com/yezooz/api/common/model"
 	"github.com/yezooz/api/user/payment"
+	"github.com/yezooz/common/model"
 	"net/http"
 	"time"
 )

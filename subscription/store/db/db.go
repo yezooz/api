@@ -1,8 +1,8 @@
 package subscription_store_db
 
 import (
-	"github.com/yezooz/api/common/model"
 	"github.com/yezooz/api/subscription"
+	"github.com/yezooz/common/model"
 )
 
 type SubscriptionStoreDB interface {

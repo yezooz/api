@@ -5,11 +5,11 @@ package metric_postgres_test
 import (
 	"errors"
 	"github.com/stretchr/testify/assert"
-	"github.com/yezooz/api/common/helpers"
-	"github.com/yezooz/api/common/model"
-	"github.com/yezooz/api/common/test_helper"
 	"github.com/yezooz/api/connection/database/postgres"
 	"github.com/yezooz/api/metric/postgres"
+	"github.com/yezooz/common/helpers"
+	"github.com/yezooz/common/model"
+	"github.com/yezooz/common/test_helper"
 	"testing"
 )
 

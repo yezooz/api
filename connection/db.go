@@ -5,7 +5,7 @@ import (
 	"fmt"
 	"github.com/Sirupsen/logrus"
 	_ "github.com/lib/pq"
-	"github.com/yezooz/api/common/config"
+	"github.com/yezooz/common/config"
 	"regexp"
 	"runtime/debug"
 )

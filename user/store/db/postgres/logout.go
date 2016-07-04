@@ -1,6 +1,6 @@
 package user_store_postgres
 
-import "github.com/yezooz/api/common/model"
+import "github.com/yezooz/common/model"
 
 // TODO: implement
 

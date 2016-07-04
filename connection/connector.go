@@ -3,7 +3,7 @@ package connection
 import (
 	"database/sql"
 	elastigo "github.com/mattbaird/elastigo/lib"
-	"github.com/yezooz/api/common/helpers"
+	"github.com/yezooz/common/helpers"
 	"sync"
 )
 

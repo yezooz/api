@@ -1,8 +1,8 @@
 package subscription_store_metric_postgres
 
 import (
-	"github.com/yezooz/api/common/model"
 	"github.com/yezooz/api/metric/postgres"
+	"github.com/yezooz/common/model"
 )
 
 func (m SubscriptionMetricPostgres) FetchedSubscriptions() {

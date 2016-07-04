@@ -3,9 +3,9 @@ package store_metric_postgres
 import (
 	"fmt"
 	"github.com/Sirupsen/logrus"
-	"github.com/yezooz/api/common/model"
 	"github.com/yezooz/api/metric/postgres"
 	"github.com/yezooz/api/worker/model"
+	"github.com/yezooz/common/model"
 )
 
 func (m PostgresMetricStore) Indexed(task *worker_model.Task) {

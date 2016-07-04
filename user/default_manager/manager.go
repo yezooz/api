@@ -1,12 +1,12 @@
 package user_manager
 
 import (
-	"github.com/yezooz/api/common/helpers"
-	"github.com/yezooz/api/common/model"
 	"github.com/yezooz/api/user/store/cache/redis"
 	"github.com/yezooz/api/user/store/db/postgres"
 	"github.com/yezooz/api/user/store/index/elasticsearch"
 	"github.com/yezooz/api/user/store/metric/postgres"
+	"github.com/yezooz/common/helpers"
+	"github.com/yezooz/common/model"
 	"net/http"
 )
 

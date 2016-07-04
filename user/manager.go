@@ -1,8 +1,8 @@
 package user
 
 import (
-	"github.com/yezooz/api/common/helpers"
-	"github.com/yezooz/api/common/model"
+	"github.com/yezooz/common/helpers"
+	"github.com/yezooz/common/model"
 )
 
 var log = helpers.GetLogger("user")

@@ -2,8 +2,8 @@ package subscription_store_postgres
 
 import (
 	"github.com/Sirupsen/logrus"
-	"github.com/yezooz/api/common/model"
 	"github.com/yezooz/api/connection/database/postgres"
+	"github.com/yezooz/common/model"
 	"runtime/debug"
 )
 

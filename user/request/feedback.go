@@ -1,9 +1,9 @@
 package request
 
 import (
-	"github.com/yezooz/api/common/helpers"
-	"github.com/yezooz/api/common/model"
 	"github.com/yezooz/api/user"
+	"github.com/yezooz/common/helpers"
+	"github.com/yezooz/common/model"
 	"net/http"
 )
 

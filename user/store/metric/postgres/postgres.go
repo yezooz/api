@@ -1,8 +1,8 @@
 package user_store_metric_postgres
 
 import (
-	"github.com/yezooz/api/common/helpers"
 	"github.com/yezooz/api/metric"
+	"github.com/yezooz/common/helpers"
 )
 
 var log = helpers.GetLogger("metric")

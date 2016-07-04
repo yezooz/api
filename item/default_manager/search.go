@@ -3,8 +3,8 @@ package item_manager
 import (
 	"github.com/Sirupsen/logrus"
 	"github.com/imdario/mergo"
-	"github.com/yezooz/api/common/model"
 	"github.com/yezooz/api/item/data_source"
+	"github.com/yezooz/common/model"
 	"time"
 )
 
