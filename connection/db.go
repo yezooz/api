@@ -1,17 +1,17 @@
 package connection
 
 import (
-	"database/sql"
 	"fmt"
 	"github.com/Sirupsen/logrus"
-	_ "github.com/lib/pq"
+	"github.com/jinzhu/gorm"
+	_ "github.com/jinzhu/gorm/dialects/postgres"
 	"github.com/yezooz/common/config"
 	"regexp"
 	"runtime/debug"
 )
 
 type DBConnection struct {
-	db *sql.DB
+	db *gorm.DB
 }
 
 func newDBConnection() *DBConnection {
@@ -19,11 +19,7 @@ func newDBConnection() *DBConnection {
 
 	conf := config.LoadConfig()
 
-	dbinfo := fmt.Sprintf("user=%s password=%s dbname=%s port=%d sslmode=disable", conf.Db.User, conf.Db.Pass, conf.Db.Name, conf.Db.Port)
-	db, err := sql.Open("postgres", dbinfo)
-	db.SetMaxIdleConns(conf.Db.MaxConnections)
-	db.SetMaxOpenConns(conf.Db.MaxConnections)
-
+	db, err := gorm.Open("postgres", fmt.Sprintf("host=%s user=%s dbname=%s sslmode=disable password=%s port=%d", conf.Db.Host, conf.Db.User, conf.Db.Name, conf.Db.Pass, conf.Db.Port))
 	if err != nil {
 		log.WithFields(logrus.Fields{
 			"stack": string(debug.Stack()),
@@ -35,7 +31,7 @@ func newDBConnection() *DBConnection {
 	return &DBConnection{db}
 }
 
-func (c *DBConnection) Get() *sql.DB {
+func (c *DBConnection) Get() *gorm.DB {
 	return c.db
 }
 
@@ -43,7 +39,7 @@ func (c *DBConnection) Check() bool {
 	versionExpression, _ := regexp.Compile("PostgreSQL 9.5.([0-9]+)")
 
 	var version string
-	result := c.db.QueryRow("select version()")
+	result := c.db.DB().QueryRow("select version()")
 	result.Scan(&version)
 
 	if !versionExpression.MatchString(version) {
@@ -54,5 +50,5 @@ func (c *DBConnection) Check() bool {
 		return false
 	}
 
-	return c.db.Ping() == nil
+	return c.db.DB().Ping() == nil
 }

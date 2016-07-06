@@ -1,7 +1,7 @@
 package connection
 
 import (
-	"database/sql"
+	"github.com/jinzhu/gorm"
 	elastigo "github.com/mattbaird/elastigo/lib"
 	"github.com/yezooz/common/helpers"
 	"sync"
@@ -27,7 +27,7 @@ func NewConnector() *Connector {
 	return c
 }
 
-func (c *Connector) GetDB() *sql.DB {
+func (c *Connector) GetDB() *gorm.DB {
 	if c.db == nil {
 		c.db = newDBConnection()
 	}
