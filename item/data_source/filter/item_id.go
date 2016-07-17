@@ -13,7 +13,7 @@ type ItemIdFilter struct {
 func (f *ItemIdFilter) BuildFilter() string {
 	list := []string{}
 	for _, item := range f.Ids {
-		list = append(list, item.Hash)
+		list = append(list, item.ID)
 	}
 
 	if len(list) == 0 {
