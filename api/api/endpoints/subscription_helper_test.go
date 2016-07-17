@@ -19,7 +19,7 @@ func findSourceByAttributes(is_per_user bool, allow_value bool) int64 {
 	`
 
 	var sourceId int64
-	row := postgres.NewPostgres().QueryRow(query, is_per_user, allow_value)
+	row := postgres.NewPostgres().DB().QueryRow(query, is_per_user, allow_value)
 	row.Scan(&sourceId)
 
 	return sourceId
@@ -52,7 +52,7 @@ func howManySubscriptionsUserHas(userId int64) int64 {
 	`
 
 	var count int64
-	row := postgres.NewPostgres().QueryRow(query, userId)
+	row := postgres.NewPostgres().DB().QueryRow(query, userId)
 	row.Scan(&count)
 
 	return count
@@ -71,7 +71,7 @@ func latestSubscriptionOfUser(userId int64) *model.UserSubscription {
 	`
 
 	var lastSubId int64
-	row := postgres.NewPostgres().QueryRow(query, userId)
+	row := postgres.NewPostgres().DB().QueryRow(query, userId)
 	row.Scan(&lastSubId)
 
 	return model.LoadUserSubscription(lastSubId)

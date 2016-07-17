@@ -43,7 +43,7 @@ func (db UserStorePostgres) addServiceProfile(user *model.User, token *model.Tok
         )
         ON CONFLICT (user_id, service_id, identifier) DO UPDATE SET updated_at = NOW()`
 
-	if _, err := postgres.NewPostgres().Exec(query, user.Id, token.Service.Id, token.Identifier, token.FriendlyName); err != nil {
+	if _, err := postgres.NewPostgres().DB().Exec(query, user.Id, token.Service.Id, token.Identifier, token.FriendlyName); err != nil {
 		log.WithFields(logrus.Fields{
 			"stack":         string(debug.Stack()),
 			"user_id":       user.Id,
@@ -106,7 +106,7 @@ func (db UserStorePostgres) activateNewUserTokenForService(user *model.User, tok
             ($1, $2, $3, $4, $5, $6, TRUE, NOW(), NOW())
     `
 
-	_, err := db.Connection.Exec(sqlQuery, profile.Id, token.Token, token.TokenSecret, token.RefreshToken, token.Scope, token.Expiry)
+	_, err := db.Connection.DB().Exec(sqlQuery, profile.Id, token.Token, token.TokenSecret, token.RefreshToken, token.Scope, token.Expiry)
 
 	if err != nil {
 		log.WithFields(logrus.Fields{
@@ -143,7 +143,7 @@ func (db UserStorePostgres) isTokenIsCurrentlyActiveForService(user *model.User,
 			usp.user_id = $3
 	`
 
-	if err := db.Connection.QueryRow(sqlQuery, token.Token, token.Service.Id, user.Id).Scan(&numberOfReturnedTokens); err != nil {
+	if err := db.Connection.DB().QueryRow(sqlQuery, token.Token, token.Service.Id, user.Id).Scan(&numberOfReturnedTokens); err != nil {
 		log.WithFields(logrus.Fields{
 			"stack":   string(debug.Stack()),
 			"token":   token.Token,
@@ -167,7 +167,7 @@ func (db UserStorePostgres) deactivateUsersTokensForProfile(profile *model.Servi
 			profile_id = $1
 	`
 
-	_, err := db.Connection.Exec(sqlQuery, profile.Id)
+	_, err := db.Connection.DB().Exec(sqlQuery, profile.Id)
 
 	if err != nil {
 		log.WithFields(logrus.Fields{

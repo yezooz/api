@@ -30,7 +30,7 @@ func (db UserStorePostgres) deleteUserEntries(user *model.User) error {
 func (db UserStorePostgres) deleteAuthUser(user *model.User) error {
 	query := `DELETE FROM "auth_user" WHERE id = $1`
 
-	r, err := db.Connection.Exec(query, user.Id)
+	r, err := db.Connection.DB().Exec(query, user.Id)
 
 	if err != nil {
 		log.WithFields(logrus.Fields{
@@ -67,7 +67,7 @@ func (db UserStorePostgres) deleteAuthUser(user *model.User) error {
 func (db UserStorePostgres) deleteUser(user *model.User) error {
 	query := `DELETE FROM "user" WHERE id = $1 `
 
-	r, err := db.Connection.Exec(query, user.Id)
+	r, err := db.Connection.DB().Exec(query, user.Id)
 
 	if err != nil {
 		log.WithFields(logrus.Fields{
@@ -99,7 +99,7 @@ func (db UserStorePostgres) deleteUser(user *model.User) error {
 func (db UserStorePostgres) deleteTokensOfUser(user *model.User) error {
 	query := `DELETE FROM "user_token" WHERE user_id = $1 `
 
-	_, err := db.Connection.Exec(query, user.Id)
+	_, err := db.Connection.DB().Exec(query, user.Id)
 
 	if err != nil {
 		log.WithFields(logrus.Fields{

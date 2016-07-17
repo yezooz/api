@@ -33,7 +33,7 @@ func (db SubscriptionStorePostgres) SubscriptionIds(user *model.User) []uint64 {
 			)
 	`
 
-	rows, err := postgres.NewPostgres().Query(query, user.Id)
+	rows, err := postgres.NewPostgres().DB().Query(query, user.Id)
 
 	if err != nil {
 		log.WithFields(logrus.Fields{

@@ -255,7 +255,7 @@ func (db SubscriptionStorePostgres) hasActiveTokenForSource(user *model.User, se
 			usp.user_id = $2
 	`
 
-	if err := db.Connection.QueryRow(sqlQuery, service.Id, user.Id).Scan(&numberOfReturnedTokens); err != nil {
+	if err := db.Connection.DB().QueryRow(sqlQuery, service.Id, user.Id).Scan(&numberOfReturnedTokens); err != nil {
 		log.WithFields(logrus.Fields{
 			"service_id": service.Id,
 			"user_id":    user.Id,
@@ -290,7 +290,7 @@ func (db SubscriptionStorePostgres) firstActiveProfileForSource(user *model.User
 			usp.user_id = $2
 	`
 
-	if err := db.Connection.QueryRow(sqlQuery, service.Id, user.Id).Scan(&id, &identifier, &friendlyName); err != nil {
+	if err := db.Connection.DB().QueryRow(sqlQuery, service.Id, user.Id).Scan(&id, &identifier, &friendlyName); err != nil {
 		if err == sql.ErrNoRows {
 			return nil
 		}
@@ -351,7 +351,7 @@ func (db SubscriptionStorePostgres) getSubsResults() (*sql.Rows, error) {
 			src.name
 	`
 
-	rows, err := db.Connection.Query(query)
+	rows, err := db.Connection.DB().Query(query)
 
 	if err != nil {
 		log.WithFields(logrus.Fields{
@@ -402,7 +402,7 @@ func (db SubscriptionStorePostgres) getUserSubsResults(user *model.User) (*sql.R
 			s.value
 	`
 
-	rows, err := db.Connection.Query(query, user.Id)
+	rows, err := db.Connection.DB().Query(query, user.Id)
 
 	if err != nil {
 		log.WithFields(logrus.Fields{

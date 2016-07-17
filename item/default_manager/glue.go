@@ -10,7 +10,7 @@ func (m DefaultItemManager) Glue(dataSource *data_source.DataSource) {
 
 	m.getIndex().ProcessAllItems(m.user, dataSource, func(items *model.Items) {
 		for _, item := range items.Items {
-			tempList = append(tempList, item.Hash)
+			tempList = append(tempList, item.ID)
 
 			if len(tempList) == 100 {
 				m.glueItemSet(tempList)
@@ -30,7 +30,7 @@ func (m DefaultItemManager) Unglue(dataSource *data_source.DataSource) {
 
 	m.getIndex().ProcessAllItems(m.user, dataSource, func(items *model.Items) {
 		for _, item := range items.Items {
-			tempList = append(tempList, item.Hash)
+			tempList = append(tempList, item.ID)
 
 			if len(tempList) == 100 {
 				m.unglueItemSet(tempList)

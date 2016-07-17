@@ -42,7 +42,7 @@ func (db UserStorePostgres) findAutomaticSourcesForService(service *model.Servic
 			service.id = $1
 	`
 
-	rows, err := db.Connection.Query(query, service.Id)
+	rows, err := db.Connection.DB().Query(query, service.Id)
 
 	if err != nil {
 		log.WithFields(logrus.Fields{

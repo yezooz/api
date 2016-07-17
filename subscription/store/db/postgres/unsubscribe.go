@@ -14,7 +14,7 @@ func (db SubscriptionStorePostgres) Unsubscribe(usub *model.UserSubscription) er
 	// Cascade delete
 	query := "DELETE FROM user_item_subscription WHERE user_subscription_id = $1"
 
-	_, err := db.Connection.Exec(query, usub.Id)
+	_, err := db.Connection.DB().Exec(query, usub.Id)
 
 	if err != nil {
 		log.WithFields(logrus.Fields{
@@ -26,7 +26,7 @@ func (db SubscriptionStorePostgres) Unsubscribe(usub *model.UserSubscription) er
 
 	query = "DELETE FROM user_subscription WHERE id = $1 AND user_id = $2"
 
-	_, err = postgres.NewPostgres().Exec(query, usub.Id, usub.UserId)
+	_, err = postgres.NewPostgres().DB().Exec(query, usub.Id, usub.UserId)
 	if err != nil {
 		log.WithFields(logrus.Fields{
 			"stack": string(debug.Stack()),

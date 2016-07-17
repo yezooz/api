@@ -23,7 +23,7 @@ func (db PostgresStore) MarkAsIndexed(task *worker_model.Task) error {
 			WHERE
 				id IN (%s)`, strings.Join(helpers.ToStringArray(itemIds), `,`))
 
-	_, err := db.Connection.Exec(query)
+	_, err := db.Connection.DB().Exec(query)
 
 	if err != nil {
 		log.WithFields(logrus.Fields{

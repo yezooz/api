@@ -1,7 +1,7 @@
 package user_store_postgres
 
 import (
-	"github.com/yezooz/api/connection/database"
+	"github.com/jinzhu/gorm"
 	"github.com/yezooz/api/connection/database/postgres"
 	"github.com/yezooz/common/helpers"
 )
@@ -9,7 +9,7 @@ import (
 var log = helpers.GetLogger("user")
 
 type UserStorePostgres struct {
-	Connection database.Database
+	Connection *gorm.DB
 }
 
 func NewUserStorePostgres() *UserStorePostgres {

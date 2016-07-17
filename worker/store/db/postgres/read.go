@@ -24,7 +24,7 @@ func (db PostgresStore) MarkAsRead(task *worker_model.Task) error {
 			    user_id = %d AND
 				item_id IN ('%s')`, task.UserId, strings.Join(itemIds, `','`))
 
-	_, err := db.Connection.Exec(query)
+	_, err := db.Connection.DB().Exec(query)
 
 	if err != nil {
 		log.WithFields(logrus.Fields{
@@ -55,7 +55,7 @@ func (db PostgresStore) MarkAsUnread(task *worker_model.Task) error {
 			    user_id = %d AND
 				item_id IN ('%s')`, task.UserId, strings.Join(itemIds, `','`))
 
-	_, err := db.Connection.Exec(query)
+	_, err := db.Connection.DB().Exec(query)
 
 	if err != nil {
 		log.WithFields(logrus.Fields{

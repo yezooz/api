@@ -52,7 +52,7 @@ func (db UserStorePostgres) emailExists(email string) bool {
 	`
 
 	var id int
-	if err := postgres.NewPostgres().QueryRow(query, email).Scan(&id); err != nil {
+	if err := postgres.NewPostgres().DB().QueryRow(query, email).Scan(&id); err != nil {
 		log.WithFields(logrus.Fields{
 			"stack": string(debug.Stack()),
 		}).Error(err)
@@ -84,7 +84,7 @@ func (db UserStorePostgres) insertAuthUser(user *model.User) error {
 		VALUES
 			($1, FALSE, $2, $3, '', '', FALSE, TRUE, NOW())`
 
-	r, err := db.Connection.Exec(query, user.Password.String, user.Email, user.Email)
+	r, err := db.Connection.DB().Exec(query, user.Password.String, user.Email, user.Email)
 
 	if err != nil {
 		log.WithFields(logrus.Fields{
@@ -121,7 +121,7 @@ func (db UserStorePostgres) findIdOfInsertedAuthUser(user *model.User) error {
 			username = $1
 	`
 
-	err := db.Connection.QueryRow(query, user.Email).Scan(&user.Id)
+	err := db.Connection.DB().QueryRow(query, user.Email).Scan(&user.Id)
 
 	if err != nil {
 		log.WithFields(logrus.Fields{
@@ -143,7 +143,7 @@ func (db UserStorePostgres) insertUser(user *model.User) error {
 		VALUES
 			($1, $2, $3, $4, $5, NOW(), NOW()) `
 
-	_, err := db.Connection.Exec(query, user.Id, user.Id, user.Email, user.Password, user.Salt.String)
+	_, err := db.Connection.DB().Exec(query, user.Id, user.Id, user.Email, user.Password, user.Salt.String)
 
 	if err != nil {
 		log.WithFields(logrus.Fields{
@@ -152,7 +152,7 @@ func (db UserStorePostgres) insertUser(user *model.User) error {
 			"user_id": user.Id,
 		}).Error(err)
 
-		_, err := db.Connection.Exec(`DELETE FROM "auth_user" WHERE id = $1`, user.Id)
+		_, err := db.Connection.DB().Exec(`DELETE FROM "auth_user" WHERE id = $1`, user.Id)
 
 		if err != nil {
 			log.WithFields(logrus.Fields{

@@ -21,7 +21,7 @@ func (i ItemStorePostgres) Delete(user *model.User, itemIds []string) error {
 			    user_id = %d AND
 				item_id IN ('%s')`, user.Id, strings.Join(itemIds, `','`))
 
-	_, err := i.connection.Exec(query)
+	_, err := i.connection.DB().Exec(query)
 
 	if err != nil {
 		log.WithFields(logrus.Fields{
@@ -50,7 +50,7 @@ func (i ItemStorePostgres) Undelete(user *model.User, itemIds []string) error {
 			    user_id = %d AND
 				item_id IN ('%s')`, user.Id, strings.Join(itemIds, `','`))
 
-	_, err := i.connection.Exec(query)
+	_, err := i.connection.DB().Exec(query)
 
 	if err != nil {
 		log.WithFields(logrus.Fields{

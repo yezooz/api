@@ -2,7 +2,7 @@ package metric_postgres
 
 import (
 	"github.com/Sirupsen/logrus"
-	"github.com/yezooz/api/connection/database"
+	"github.com/jinzhu/gorm"
 	"github.com/yezooz/api/connection/database/postgres"
 	"github.com/yezooz/api/metric"
 	"github.com/yezooz/common/helpers"
@@ -15,7 +15,7 @@ var log = helpers.GetLogger("metric")
 
 type PostgresMetric struct {
 	user       *model.User
-	connection database.Database
+	connection *gorm.DB
 }
 
 func NewPostgresMetric() metric.Metric {
@@ -66,7 +66,7 @@ func (m PostgresMetric) updateMetricWithoutUser(key string, operator string, val
         `
 	}
 
-	if _, err := m.connection.Exec(query, value, key); err != nil {
+	if _, err := m.connection.DB().Exec(query, value, key); err != nil {
 		log.WithFields(logrus.Fields{
 			"stack":    string(debug.Stack()),
 			"query":    query,
@@ -99,7 +99,7 @@ func (m PostgresMetric) updateMetricForUser(user *model.User, key string, operat
         `
 	}
 
-	if _, err := m.connection.Exec(query, m.user.Id, key, value); err != nil {
+	if _, err := m.connection.DB().Exec(query, m.user.Id, key, value); err != nil {
 		log.WithFields(logrus.Fields{
 			"stack":    string(debug.Stack()),
 			"query":    query,

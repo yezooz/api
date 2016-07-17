@@ -58,7 +58,7 @@ func (db PostgresStore) fetchItemsToIndex(limit uint64, skip uint64) *sql.Rows {
 		OFFSET
 			$2`
 
-	rows, err := db.Connection.Query(query, limit, skip)
+	rows, err := db.Connection.DB().Query(query, limit, skip)
 
 	if err != nil {
 		log.WithFields(logrus.Fields{

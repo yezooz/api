@@ -154,12 +154,9 @@ func (t *Task) UpdateJSON() []byte {
 	item := t.GetItem()
 
 	updateItem := updateItem{
-		Points:   item.Points.Int64,
-		Comments: item.Comments.Int64,
-	}
-
-	if item.UpdatedAt.Valid {
-		updateItem.UpdatedAt = item.UpdatedAt.Time
+		Points:    item.Points.Int64,
+		Comments:  item.Comments.Int64,
+		UpdatedAt: item.UpdatedAt,
 	}
 
 	j, err := json.Marshal(&updateItem)

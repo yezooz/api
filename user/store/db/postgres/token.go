@@ -45,7 +45,7 @@ func (db UserStorePostgres) activateNewUserToken(user *model.User, token string)
 
 	sqlQuery := `INSERT INTO "user_token" (user_id, token, is_active, created_at) VALUES ($1, $2, TRUE, NOW())`
 
-	_, err := db.Connection.Exec(sqlQuery, user.Id, token)
+	_, err := db.Connection.DB().Exec(sqlQuery, user.Id, token)
 
 	if err != nil {
 		log.WithFields(logrus.Fields{
@@ -72,7 +72,7 @@ func (db UserStorePostgres) isTokenIsCurrentlyActive(token string) bool {
 			is_active = TRUE
 	`
 
-	if err := db.Connection.QueryRow(sqlQuery, token).Scan(&numberOfReturnedTokens); err != nil {
+	if err := db.Connection.DB().QueryRow(sqlQuery, token).Scan(&numberOfReturnedTokens); err != nil {
 		log.WithFields(logrus.Fields{
 			"stack": string(debug.Stack()),
 		}).Error(err)
@@ -94,7 +94,7 @@ func (db UserStorePostgres) deactivateUsersTokens(user *model.User) error {
 			user_id = $1
 	`
 
-	_, err := db.Connection.Exec(sqlQuery, user.Id)
+	_, err := db.Connection.DB().Exec(sqlQuery, user.Id)
 
 	if err != nil {
 		log.WithFields(logrus.Fields{

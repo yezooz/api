@@ -15,7 +15,7 @@ func (db UserStorePostgres) SaveFeedbackForUser(user *model.User, feedback strin
 
 	query := `INSERT INTO feedback (user_id, feedback, created_at) VALUES ($1, $2, NOW())`
 
-	if _, err := db.Connection.Exec(query, user.Id, feedback); err != nil {
+	if _, err := db.Connection.DB().Exec(query, user.Id, feedback); err != nil {
 		logFields := logrus.Fields{
 			"stack":    string(debug.Stack()),
 			"action":   "feedback",

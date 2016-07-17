@@ -58,7 +58,7 @@ func (db UserStorePostgres) findProfile(user *model.User, service *model.Service
 func (db UserStorePostgres) deleteUserSubscriptions(profileId int64) error {
 	query := `DELETE FROM "user_subscription" WHERE profile_id = $1`
 
-	if _, err := postgres.NewPostgres().Exec(query, profileId); err != nil {
+	if _, err := postgres.NewPostgres().DB().Exec(query, profileId); err != nil {
 		return err
 	}
 
@@ -68,7 +68,7 @@ func (db UserStorePostgres) deleteUserSubscriptions(profileId int64) error {
 func (db UserStorePostgres) deleteSubscriptions(profileId int64) error {
 	query := `DELETE FROM "subscription" WHERE profile_id = $1`
 
-	if _, err := postgres.NewPostgres().Exec(query, profileId); err != nil {
+	if _, err := postgres.NewPostgres().DB().Exec(query, profileId); err != nil {
 		return err
 	}
 
@@ -78,7 +78,7 @@ func (db UserStorePostgres) deleteSubscriptions(profileId int64) error {
 func (db UserStorePostgres) deleteServiceProfileTokens(profileId int64) error {
 	query := `DELETE FROM "user_service_token" WHERE profile_id = $1`
 
-	if _, err := postgres.NewPostgres().Exec(query, profileId); err != nil {
+	if _, err := postgres.NewPostgres().DB().Exec(query, profileId); err != nil {
 		return err
 	}
 
@@ -88,7 +88,7 @@ func (db UserStorePostgres) deleteServiceProfileTokens(profileId int64) error {
 func (db UserStorePostgres) deleteServiceProfile(profileId int64) error {
 	query := `DELETE FROM "user_service_profile" WHERE id = $1`
 
-	if _, err := postgres.NewPostgres().Exec(query, profileId); err != nil {
+	if _, err := postgres.NewPostgres().DB().Exec(query, profileId); err != nil {
 		return err
 	}
 

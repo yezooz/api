@@ -34,7 +34,7 @@ func lastConnectedServiceForUser(userId int64) *model.UserSubscription {
 	`
 
 	var lastSubId int64
-	row := postgres.NewPostgres().QueryRow(query, userId)
+	row := postgres.NewPostgres().DB().QueryRow(query, userId)
 	row.Scan(&lastSubId)
 
 	return model.LoadUserSubscription(lastSubId)
