@@ -9,7 +9,7 @@ func (m *DefaultSubscriptionManager) Subscriptions() (*subscription.ServiceList,
 
 	m.getMetric().FetchedSubscriptions()
 
-	log.Info("%d got subscriptions", m.user.Id)
+	log.Infof("%d got subscriptions", m.user.Id)
 
 	return services, err
 }
@@ -19,7 +19,7 @@ func (m *DefaultSubscriptionManager) UserSubscriptions() (*subscription.ServiceL
 
 	m.getMetric().FetchedUserSubscriptions(m.user)
 
-	log.Info("%d got user subscriptions", m.user.Id)
+	log.Infof("%d got user subscriptions", m.user.Id)
 
 	return services, err
 }
