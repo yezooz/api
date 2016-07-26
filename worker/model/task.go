@@ -4,6 +4,7 @@ import (
 	"encoding/json"
 	"fmt"
 	"github.com/Sirupsen/logrus"
+	"github.com/yezooz/api/connection/database/postgres"
 	"github.com/yezooz/common/helpers"
 	"github.com/yezooz/common/model"
 	"runtime/debug"
@@ -122,10 +123,11 @@ func (t *Task) IndexName() string {
 }
 
 func (t *Task) GetItem() *model.Item {
-	item := model.Item{}
-	item.LoadById(t.ItemId)
+	item := &model.Item{}
+	//panic(t.ItemId)
+	postgres.NewPostgres().First(item, "id = ?", t.ItemId)
 
-	return &item
+	return item
 }
 
 func (t *Task) String() string {
