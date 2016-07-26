@@ -10,10 +10,10 @@ import (
 func TestBlacklistFilter(t *testing.T) {
 	var bf filter.BlacklistFilter
 	i1 := &model.Item{
-		Hash: "1",
+		ID: "1",
 	}
 	i2 := &model.Item{
-		Hash: "2",
+		ID: "2",
 	}
 
 	bf = filter.BlacklistFilter{}

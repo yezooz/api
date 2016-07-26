@@ -1,7 +1,7 @@
 package store_db_postgres
 
 import (
-	"github.com/yezooz/api/connection/database"
+	"github.com/jinzhu/gorm"
 	"github.com/yezooz/api/connection/database/postgres"
 	"github.com/yezooz/api/worker/model"
 	"github.com/yezooz/common/helpers"
@@ -10,7 +10,7 @@ import (
 var log = helpers.GetLogger("worker_store")
 
 type PostgresStore struct {
-	Connection database.Database
+	Connection *gorm.DB
 }
 
 func NewPostgresStore() *PostgresStore {
