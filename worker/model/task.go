@@ -123,9 +123,14 @@ func (t *Task) IndexName() string {
 }
 
 func (t *Task) GetItem() *model.Item {
-	item := &model.Item{}
-	//panic(t.ItemId)
-	postgres.NewPostgres().First(item, "id = ?", t.ItemId)
+	item := &model.Item{
+		Content: &model.ItemContent{},
+		Author:  &model.Author{},
+		Tags:    make([]string, 0),
+	}
+
+	log.Info(t.ItemId)
+	postgres.NewPostgres().First(item, "id  = ?", t.ItemId)
 
 	return item
 }
