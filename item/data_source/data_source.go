@@ -141,7 +141,7 @@ func (ds *DataSource) GetItemIds() []*model.Item {
 func (ds *DataSource) setItemIds(ids []string) {
 	for _, id := range ids {
 		ds.itemIds = append(ds.itemIds, &model.Item{
-			ID: id,
+			Id: id,
 		})
 	}
 }
@@ -157,7 +157,7 @@ func (ds *DataSource) GetBlacklistItemIds() []*model.Item {
 func (ds *DataSource) setBlacklistItemIds(ids []string) {
 	for _, id := range ids {
 		ds.blacklistItemIds = append(ds.blacklistItemIds, &model.Item{
-			ID: id,
+			Id: id,
 		})
 	}
 }

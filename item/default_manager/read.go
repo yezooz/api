@@ -10,7 +10,7 @@ func (m DefaultItemManager) Read(dataSource *data_source.DataSource) {
 
 	m.getIndex().ProcessAllItems(m.user, dataSource, func(items *model.Items) {
 		for _, item := range items.Items {
-			tempList = append(tempList, item.ID)
+			tempList = append(tempList, item.Id)
 
 			if len(tempList) == 100 {
 				m.readItemSet(tempList)
@@ -28,7 +28,7 @@ func (m DefaultItemManager) Unread(dataSource *data_source.DataSource) {
 
 	m.getIndex().ProcessAllItems(m.user, dataSource, func(items *model.Items) {
 		for _, item := range items.Items {
-			tempList = append(tempList, item.ID)
+			tempList = append(tempList, item.Id)
 
 			if len(tempList) == 100 {
 				m.unreadItemSet(tempList)
