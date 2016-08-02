@@ -11,7 +11,7 @@ func (m DefaultItemManager) Delete(dataSource *data_source.DataSource) error {
 
 	m.getIndex().ProcessAllItems(m.user, dataSource, func(items *model.Items) {
 		for _, item := range items.Items {
-			tempList = append(tempList, item.ID)
+			tempList = append(tempList, item.Id)
 
 			if len(tempList) == 100 {
 				if inErr := m.deleteItemSet(tempList); inErr != nil {
