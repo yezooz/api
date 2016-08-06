@@ -74,19 +74,19 @@ func (db PostgresStore) fetchItemsToIndex(limit uint64, skip uint64) *sql.Rows {
 func (db PostgresStore) processItemsToIndex(itemsToProcess *sql.Rows, processingChannel chan *worker_model.Task) uint64 {
 	var (
 		numberOfItemsToIndex int
-		itemID               string
-		userID               int64
+		itemId               string
+		userId               int64
 		username             string
-		subscriptionID       int64
+		subscriptionId       int64
 		userItemSubId        int64
 	)
 
 	for itemsToProcess.Next() {
 		err := itemsToProcess.Scan(
-			&subscriptionID,
+			&subscriptionId,
 			&userItemSubId,
-			&itemID,
-			&userID,
+			&itemId,
+			&userId,
 			&username,
 		)
 
@@ -100,7 +100,7 @@ func (db PostgresStore) processItemsToIndex(itemsToProcess *sql.Rows, processing
 
 		// TODO: cache User and Plan
 		user := model.User{
-			Id: userID,
+			Id: userId,
 		}
 
 		ttl := user.GetPlan().TTL
@@ -110,10 +110,10 @@ func (db PostgresStore) processItemsToIndex(itemsToProcess *sql.Rows, processing
 
 		// TODO: push to Redis, and go from there; processingChannel <- task.String()
 		processingChannel <- worker_model.NewIndexTask(
-			itemID,
+			itemId,
 			&user,
 			ttl,
-			subscriptionID,
+			subscriptionId,
 			userItemSubId,
 		)
 
