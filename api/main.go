@@ -2,10 +2,11 @@ package main
 
 import (
 	"bitbucket.org/epicglue/api/api/api"
+	"bitbucket.org/epicglue/api/connection"
 )
 
 func main() {
-	SystemCheck()
+	connection.SystemCheck()
 
 	api.Run()
 }

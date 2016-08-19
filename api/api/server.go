@@ -1,6 +1,7 @@
 package api
 
 import (
+	. "bitbucket.org/epicglue/api/api/api/endpoints"
 	"bitbucket.org/epicglue/api/config"
 	"bitbucket.org/epicglue/api/connection/key_value_store/redis"
 	"bitbucket.org/epicglue/api/helpers"
@@ -77,8 +78,15 @@ func Auth(h httprouter.Handle) httprouter.Handle {
 			return lookup(token.Header["kind"])
 		})
 
-		if err == nil && token.Valid {
-			um := user_manager.NewDefaultUserManager(int64(token.Claims["userId"].(float64)))
+		if err != nil {
+			w.Header().Add("Content-type", "application/json")
+			w.WriteHeader(http.StatusUnauthorized)
+			w.Write([]byte(`{"error":"User Unknown", "code": 100}`))
+			return
+		}
+
+		if claims, ok := token.Claims.(jwt.MapClaims); ok && token.Valid {
+			um := user_manager.NewDefaultUserManager(int64(claims["userId"].(float64)))
 
 			if um == nil {
 				w.Header().Add("Content-type", "application/json")
