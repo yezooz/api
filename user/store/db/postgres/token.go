@@ -22,8 +22,9 @@ func (db UserStorePostgres) GenerateAndStoreToken(user *model.User) error {
 
 	var token string
 
-	JWTToken := jwt.New(jwt.SigningMethodHS256)
-	JWTToken.Claims["userId"] = user.Id
+	JWTToken := jwt.NewWithClaims(jwt.SigningMethodHS256, jwt.MapClaims{
+		"userId": user.Id,
+	})
 	//	token.Claims["exp"] = time.Now().Add(time.Hour * 72).Unix()
 
 	token, _ = JWTToken.SignedString([]byte(conf.App.Secret))

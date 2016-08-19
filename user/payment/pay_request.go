@@ -13,7 +13,7 @@ import (
 type PayRequest struct {
 	ReceiptData string `json:"receipt"`
 	user        *model.User
-	iapResponse appstore.IAPResponse
+	iapResponse *appstore.IAPResponse
 }
 
 func NewPayRequest(r *http.Request) *PayRequest {
@@ -49,7 +49,8 @@ func (req *PayRequest) validate() error {
 	iapRequest := appstore.IAPRequest{
 		ReceiptData: req.ReceiptData,
 	}
-	iapResponse, err := client.Verify(iapRequest)
+	iapResponse := &appstore.IAPResponse{}
+	err := client.Verify(iapRequest, iapResponse)
 
 	if err != nil {
 		log.WithFields(logrus.Fields{
