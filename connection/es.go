@@ -1,9 +1,9 @@
 package connection
 
 import (
+	"bitbucket.org/epicglue/api/config"
 	"fmt"
 	elastigo "github.com/mattbaird/elastigo/lib"
-	"github.com/yezooz/common/config"
 	"sync"
 	"time"
 )

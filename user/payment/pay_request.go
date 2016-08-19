@@ -1,11 +1,11 @@
 package payment
 
 import (
+	"bitbucket.org/epicglue/api/model"
 	"encoding/json"
 	"errors"
 	"github.com/Sirupsen/logrus"
 	"github.com/dogenzaka/go-iap/appstore"
-	"github.com/yezooz/common/model"
 	"net/http"
 	"runtime/debug"
 )

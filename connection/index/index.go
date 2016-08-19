@@ -1,8 +1,8 @@
 package index
 
 import (
+	"bitbucket.org/epicglue/api/model"
 	"github.com/mattbaird/elastigo/lib"
-	"github.com/yezooz/common/model"
 )
 
 type Index interface {

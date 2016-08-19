@@ -1,8 +1,8 @@
 package item_store_index
 
 import (
-	"github.com/yezooz/api/item/data_source"
-	"github.com/yezooz/common/model"
+	"bitbucket.org/epicglue/api/item/data_source"
+	"bitbucket.org/epicglue/api/model"
 )
 
 type ItemStoreIndex interface {

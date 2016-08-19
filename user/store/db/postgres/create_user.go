@@ -1,14 +1,14 @@
 package user_store_postgres
 
 import (
+	"bitbucket.org/epicglue/api/connection/database/postgres"
+	"bitbucket.org/epicglue/api/helpers"
+	"bitbucket.org/epicglue/api/model"
 	"crypto/sha1"
 	"errors"
 	"fmt"
 	"github.com/Sirupsen/logrus"
 	"github.com/asaskevich/govalidator"
-	"github.com/yezooz/api/connection/database/postgres"
-	"github.com/yezooz/common/helpers"
-	"github.com/yezooz/common/model"
 	"github.com/yezooz/null"
 	"runtime/debug"
 )

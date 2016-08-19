@@ -1,8 +1,8 @@
 package user_store_elasticsearch
 
 import (
-	"github.com/yezooz/api/connection/index/elasticsearch"
-	"github.com/yezooz/common/model"
+	"bitbucket.org/epicglue/api/connection/index/elasticsearch"
+	"bitbucket.org/epicglue/api/model"
 )
 
 func (inx UserStoreElasticsearch) CreateIndexForUser(user *model.User) error {

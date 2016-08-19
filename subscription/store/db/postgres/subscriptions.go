@@ -1,10 +1,10 @@
 package subscription_store_postgres
 
 import (
+	"bitbucket.org/epicglue/api/model"
+	"bitbucket.org/epicglue/api/subscription"
 	"database/sql"
 	"github.com/Sirupsen/logrus"
-	"github.com/yezooz/api/subscription"
-	"github.com/yezooz/common/model"
 	"github.com/yezooz/null"
 	"runtime/debug"
 	"time"

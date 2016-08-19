@@ -3,8 +3,8 @@
 package item_store_elasticsearch
 
 import (
-	"github.com/yezooz/common/model"
-	"github.com/yezooz/common/test_helper"
+	"bitbucket.org/epicglue/api/model"
+	"bitbucket.org/epicglue/api/test_helper"
 	"testing"
 )
 

@@ -1,10 +1,10 @@
 package elasticsearch
 
 import (
+	"bitbucket.org/epicglue/api/config"
 	"fmt"
 	"github.com/Sirupsen/logrus"
 	"github.com/mattbaird/elastigo/lib"
-	"github.com/yezooz/common/config"
 	"runtime/debug"
 	"time"
 )

@@ -1,9 +1,9 @@
 package subscription_store_elasticsearch
 
 import (
-	"github.com/yezooz/api/connection/index/elasticsearch"
-	"github.com/yezooz/common/config"
-	"github.com/yezooz/common/helpers"
+	"bitbucket.org/epicglue/api/config"
+	"bitbucket.org/epicglue/api/connection/index/elasticsearch"
+	"bitbucket.org/epicglue/api/helpers"
 )
 
 var log = helpers.GetLogger("subscription")

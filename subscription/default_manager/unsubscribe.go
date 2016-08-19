@@ -1,10 +1,10 @@
 package subscription_manager
 
 import (
+	"bitbucket.org/epicglue/api/item/data_source"
+	"bitbucket.org/epicglue/api/item/default_manager"
+	"bitbucket.org/epicglue/api/model"
 	"fmt"
-	"github.com/yezooz/api/item/data_source"
-	"github.com/yezooz/api/item/default_manager"
-	"github.com/yezooz/common/model"
 )
 
 func (m *DefaultSubscriptionManager) Unsubscribe(unSub *model.UserSubscription) error {

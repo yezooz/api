@@ -1,6 +1,6 @@
 package worker_model
 
-import "github.com/yezooz/common/model"
+import "bitbucket.org/epicglue/api/model"
 
 type Processable interface {
 	GetItem() *model.Item

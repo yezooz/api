@@ -1,9 +1,9 @@
 package endpoints
 
 import (
+	"bitbucket.org/epicglue/api/user/default_manager"
+	"bitbucket.org/epicglue/api/user/request"
 	"github.com/julienschmidt/httprouter"
-	"github.com/yezooz/api/user/default_manager"
-	"github.com/yezooz/api/user/request"
 	"net/http"
 )
 

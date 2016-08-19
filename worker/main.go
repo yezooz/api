@@ -1,17 +1,17 @@
 package main
 
 import (
-	"github.com/yezooz/api/connection"
-	"github.com/yezooz/api/worker/model"
-	"github.com/yezooz/api/worker/store/db"
-	"github.com/yezooz/api/worker/store/db/postgres"
-	"github.com/yezooz/api/worker/store/db/redis"
-	"github.com/yezooz/api/worker/store/index"
-	"github.com/yezooz/api/worker/store/index/elasticsearch"
-	"github.com/yezooz/api/worker/store/metric"
-	"github.com/yezooz/api/worker/store/metric/postgres"
-	"github.com/yezooz/common/config"
-	"github.com/yezooz/common/helpers"
+	"bitbucket.org/epicglue/api/config"
+	"bitbucket.org/epicglue/api/connection"
+	"bitbucket.org/epicglue/api/helpers"
+	"bitbucket.org/epicglue/api/worker/model"
+	"bitbucket.org/epicglue/api/worker/store/db"
+	"bitbucket.org/epicglue/api/worker/store/db/postgres"
+	"bitbucket.org/epicglue/api/worker/store/db/redis"
+	"bitbucket.org/epicglue/api/worker/store/index"
+	"bitbucket.org/epicglue/api/worker/store/index/elasticsearch"
+	"bitbucket.org/epicglue/api/worker/store/metric"
+	"bitbucket.org/epicglue/api/worker/store/metric/postgres"
 	"time"
 )
 

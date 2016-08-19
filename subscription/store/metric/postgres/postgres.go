@@ -1,8 +1,8 @@
 package subscription_store_metric_postgres
 
 import (
-	"github.com/yezooz/api/metric"
-	"github.com/yezooz/common/helpers"
+	"bitbucket.org/epicglue/api/helpers"
+	"bitbucket.org/epicglue/api/metric"
 )
 
 var log = helpers.GetLogger("metric")

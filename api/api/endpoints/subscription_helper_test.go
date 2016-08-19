@@ -3,8 +3,8 @@
 package endpoints_test
 
 import (
-	"github.com/yezooz/api/connection/database/postgres"
-	"github.com/yezooz/common/model"
+	"bitbucket.org/epicglue/api/connection/database/postgres"
+	"bitbucket.org/epicglue/api/model"
 )
 
 func findSourceByAttributes(is_per_user bool, allow_value bool) int64 {

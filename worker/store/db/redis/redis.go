@@ -1,9 +1,9 @@
 package store_redis_db
 
 import (
-	"github.com/yezooz/api/connection/key_value_store"
-	"github.com/yezooz/api/connection/key_value_store/redis"
-	"github.com/yezooz/api/worker/model"
+	"bitbucket.org/epicglue/api/connection/key_value_store"
+	"bitbucket.org/epicglue/api/connection/key_value_store/redis"
+	"bitbucket.org/epicglue/api/worker/model"
 )
 
 type RedisStore struct {

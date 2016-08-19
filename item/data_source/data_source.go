@@ -1,11 +1,11 @@
 package data_source
 
 import (
+	"bitbucket.org/epicglue/api/helpers"
+	"bitbucket.org/epicglue/api/model"
 	"errors"
 	"fmt"
 	"github.com/Sirupsen/logrus"
-	"github.com/yezooz/common/helpers"
-	"github.com/yezooz/common/model"
 	"net/http"
 	"runtime/debug"
 	"strconv"

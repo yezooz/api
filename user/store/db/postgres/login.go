@@ -1,11 +1,11 @@
 package user_store_postgres
 
 import (
+	"bitbucket.org/epicglue/api/config"
+	"bitbucket.org/epicglue/api/helpers"
+	"bitbucket.org/epicglue/api/model"
 	"errors"
 	"github.com/asaskevich/govalidator"
-	"github.com/yezooz/common/config"
-	"github.com/yezooz/common/helpers"
-	"github.com/yezooz/common/model"
 	"strings"
 )
 

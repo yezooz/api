@@ -1,8 +1,8 @@
 package redis
 
 import (
+	"bitbucket.org/epicglue/api/helpers"
 	"github.com/Sirupsen/logrus"
-	"github.com/yezooz/common/helpers"
 	"runtime/debug"
 	"strings"
 	"time"

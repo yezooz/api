@@ -1,9 +1,9 @@
 package request
 
 import (
-	"github.com/yezooz/api/user"
-	"github.com/yezooz/common/helpers"
-	"github.com/yezooz/common/model"
+	"bitbucket.org/epicglue/api/helpers"
+	"bitbucket.org/epicglue/api/model"
+	"bitbucket.org/epicglue/api/user"
 	"net/http"
 )
 

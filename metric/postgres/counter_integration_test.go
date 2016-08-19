@@ -3,13 +3,13 @@
 package metric_postgres_test
 
 import (
+	"bitbucket.org/epicglue/api/connection/database/postgres"
+	"bitbucket.org/epicglue/api/helpers"
+	"bitbucket.org/epicglue/api/metric/postgres"
+	"bitbucket.org/epicglue/api/model"
+	"bitbucket.org/epicglue/api/test_helper"
 	"errors"
 	"github.com/stretchr/testify/assert"
-	"github.com/yezooz/api/connection/database/postgres"
-	"github.com/yezooz/api/metric/postgres"
-	"github.com/yezooz/common/helpers"
-	"github.com/yezooz/common/model"
-	"github.com/yezooz/common/test_helper"
 	"testing"
 )
 

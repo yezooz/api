@@ -1,9 +1,9 @@
 package user_store_elasticsearch
 
 import (
-	"github.com/yezooz/api/connection/index"
-	"github.com/yezooz/api/connection/index/elasticsearch"
-	"github.com/yezooz/common/helpers"
+	"bitbucket.org/epicglue/api/connection/index"
+	"bitbucket.org/epicglue/api/connection/index/elasticsearch"
+	"bitbucket.org/epicglue/api/helpers"
 )
 
 var log = helpers.GetLogger("user")

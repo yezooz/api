@@ -1,6 +1,6 @@
 package subscription_store_metric
 
-import "github.com/yezooz/common/model"
+import "bitbucket.org/epicglue/api/model"
 
 type SubscriptionStoreMetric interface {
 	FetchedSubscriptions()

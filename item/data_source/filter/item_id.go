@@ -1,9 +1,9 @@
 package filter
 
 import (
+	"bitbucket.org/epicglue/api/helpers"
+	"bitbucket.org/epicglue/api/model"
 	"fmt"
-	"github.com/yezooz/common/helpers"
-	"github.com/yezooz/common/model"
 )
 
 type ItemIdFilter struct {

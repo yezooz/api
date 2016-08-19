@@ -1,15 +1,14 @@
 package api
 
 import (
+	"bitbucket.org/epicglue/api/config"
+	"bitbucket.org/epicglue/api/connection/key_value_store/redis"
+	"bitbucket.org/epicglue/api/helpers"
+	"bitbucket.org/epicglue/api/user/default_manager"
 	"fmt"
 	"github.com/Sirupsen/logrus"
 	"github.com/dgrijalva/jwt-go"
 	"github.com/julienschmidt/httprouter"
-	. "github.com/yezooz/api/api/api/endpoints"
-	"github.com/yezooz/api/connection/key_value_store/redis"
-	"github.com/yezooz/api/user/default_manager"
-	"github.com/yezooz/common/config"
-	"github.com/yezooz/common/helpers"
 	"net/http"
 	"time"
 )

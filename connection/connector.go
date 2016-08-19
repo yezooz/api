@@ -1,9 +1,9 @@
 package connection
 
 import (
+	"bitbucket.org/epicglue/api/helpers"
 	"github.com/jinzhu/gorm"
 	elastigo "github.com/mattbaird/elastigo/lib"
-	"github.com/yezooz/common/helpers"
 	"sync"
 )
 

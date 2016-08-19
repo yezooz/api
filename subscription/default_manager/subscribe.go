@@ -1,7 +1,7 @@
 package subscription_manager
 
 import (
-	"github.com/yezooz/common/model"
+	"bitbucket.org/epicglue/api/model"
 )
 
 func (m *DefaultSubscriptionManager) Subscribe(source *model.Source, serviceProfile *model.ServiceProfile, value string) (*model.Subscription, error) {

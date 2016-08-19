@@ -1,8 +1,8 @@
 package subscription_store_db
 
 import (
-	"github.com/yezooz/api/subscription"
-	"github.com/yezooz/common/model"
+	"bitbucket.org/epicglue/api/model"
+	"bitbucket.org/epicglue/api/subscription"
 )
 
 type SubscriptionStoreDB interface {

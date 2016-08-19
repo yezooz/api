@@ -1,8 +1,8 @@
 package user_store_metric_postgres
 
 import (
-	"github.com/yezooz/api/metric/postgres"
-	"github.com/yezooz/common/model"
+	"bitbucket.org/epicglue/api/metric/postgres"
+	"bitbucket.org/epicglue/api/model"
 )
 
 func (m UserMetricPostgres) LoggedIn(user *model.User) {

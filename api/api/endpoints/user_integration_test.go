@@ -3,9 +3,9 @@
 package endpoints_test
 
 import (
+	"bitbucket.org/epicglue/api/helpers"
+	"bitbucket.org/epicglue/api/test_helper"
 	"github.com/stretchr/testify/assert"
-	"github.com/yezooz/common/helpers"
-	"github.com/yezooz/common/test_helper"
 	"net/http"
 	"testing"
 )

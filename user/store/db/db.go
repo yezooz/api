@@ -1,7 +1,7 @@
 package user_store_db
 
 import (
-	"github.com/yezooz/common/model"
+	"bitbucket.org/epicglue/api/model"
 )
 
 type UserStoreDB interface {

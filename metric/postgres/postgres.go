@@ -1,12 +1,12 @@
 package metric_postgres
 
 import (
+	"bitbucket.org/epicglue/api/connection/database/postgres"
+	"bitbucket.org/epicglue/api/helpers"
+	"bitbucket.org/epicglue/api/metric"
+	"bitbucket.org/epicglue/api/model"
 	"github.com/Sirupsen/logrus"
 	"github.com/jinzhu/gorm"
-	"github.com/yezooz/api/connection/database/postgres"
-	"github.com/yezooz/api/metric"
-	"github.com/yezooz/common/helpers"
-	"github.com/yezooz/common/model"
 	"runtime/debug"
 	"time"
 )

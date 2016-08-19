@@ -1,10 +1,10 @@
 package store_db_postgres
 
 import (
+	"bitbucket.org/epicglue/api/model"
+	"bitbucket.org/epicglue/api/worker/model"
 	"database/sql"
 	"github.com/Sirupsen/logrus"
-	"github.com/yezooz/api/worker/model"
-	"github.com/yezooz/common/model"
 	"runtime/debug"
 )
 

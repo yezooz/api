@@ -1,9 +1,9 @@
 package subscription_store_elasticsearch
 
 import (
+	"bitbucket.org/epicglue/api/item/data_source"
+	"bitbucket.org/epicglue/api/model"
 	"github.com/Sirupsen/logrus"
-	"github.com/yezooz/api/item/data_source"
-	"github.com/yezooz/common/model"
 	"time"
 )
 

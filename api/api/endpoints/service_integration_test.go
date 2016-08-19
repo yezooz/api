@@ -3,11 +3,11 @@
 package endpoints_test
 
 import (
+	"bitbucket.org/epicglue/api/connection/database/postgres"
+	"bitbucket.org/epicglue/api/helpers"
+	"bitbucket.org/epicglue/api/model"
 	"fmt"
 	"github.com/stretchr/testify/assert"
-	"github.com/yezooz/api/connection/database/postgres"
-	"github.com/yezooz/common/helpers"
-	"github.com/yezooz/common/model"
 	"net/http"
 	"testing"
 )

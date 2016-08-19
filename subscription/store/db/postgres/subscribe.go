@@ -1,8 +1,8 @@
 package subscription_store_postgres
 
 import (
+	"bitbucket.org/epicglue/api/model"
 	"errors"
-	"github.com/yezooz/common/model"
 	"github.com/yezooz/null"
 )
 

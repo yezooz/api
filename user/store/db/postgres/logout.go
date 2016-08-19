@@ -1,6 +1,6 @@
 package user_store_postgres
 
-import "github.com/yezooz/common/model"
+import "bitbucket.org/epicglue/api/model"
 
 // TODO: implement
 

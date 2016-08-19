@@ -1,7 +1,7 @@
 package item_store_elasticsearch
 
 import (
-	"github.com/yezooz/common/model"
+	"bitbucket.org/epicglue/api/model"
 )
 
 func (i ItemStoreElasticsearch) Read(user *model.User, itemId string) error {

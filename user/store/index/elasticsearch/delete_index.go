@@ -1,7 +1,7 @@
 package user_store_elasticsearch
 
 import (
-	"github.com/yezooz/common/model"
+	"bitbucket.org/epicglue/api/model"
 )
 
 func (inx UserStoreElasticsearch) DeleteIndexForUser(user *model.User) error {

@@ -1,8 +1,6 @@
 package subscription
 
-import (
-	"github.com/yezooz/null"
-)
+import "github.com/yezooz/null"
 
 // JSON objects returned by API
 

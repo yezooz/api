@@ -1,8 +1,8 @@
 package postgres
 
 import (
+	"bitbucket.org/epicglue/api/connection"
 	"github.com/jinzhu/gorm"
-	"github.com/yezooz/api/connection"
 )
 
 func NewPostgres() *gorm.DB {

@@ -1,11 +1,11 @@
 package connection
 
 import (
+	"bitbucket.org/epicglue/api/config"
 	"fmt"
 	"github.com/Sirupsen/logrus"
 	"github.com/jinzhu/gorm"
 	_ "github.com/jinzhu/gorm/dialects/postgres"
-	"github.com/yezooz/common/config"
 	"regexp"
 	"runtime/debug"
 )

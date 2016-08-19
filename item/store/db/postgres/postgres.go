@@ -1,9 +1,9 @@
 package item_store_postgres
 
 import (
+	"bitbucket.org/epicglue/api/connection/database/postgres"
+	"bitbucket.org/epicglue/api/helpers"
 	"github.com/jinzhu/gorm"
-	"github.com/yezooz/api/connection/database/postgres"
-	"github.com/yezooz/common/helpers"
 )
 
 var log = helpers.GetLogger("item_store")

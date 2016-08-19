@@ -1,7 +1,7 @@
 package store_metric
 
 import (
-	"github.com/yezooz/api/worker/model"
+	"bitbucket.org/epicglue/api/worker/model"
 )
 
 type MetricStore interface {

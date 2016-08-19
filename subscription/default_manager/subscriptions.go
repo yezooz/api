@@ -1,7 +1,7 @@
 package subscription_manager
 
 import (
-	"github.com/yezooz/api/subscription"
+	"bitbucket.org/epicglue/api/subscription"
 )
 
 func (m *DefaultSubscriptionManager) Subscriptions() (*subscription.ServiceList, error) {

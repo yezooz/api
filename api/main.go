@@ -1,8 +1,7 @@
 package main
 
 import (
-	"github.com/yezooz/api/api/api"
-	. "github.com/yezooz/api/connection"
+	"bitbucket.org/epicglue/api/api/api"
 )
 
 func main() {

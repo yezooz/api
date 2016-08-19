@@ -3,12 +3,12 @@
 package user_store_postgres_test
 
 import (
+	"bitbucket.org/epicglue/api/helpers"
+	"bitbucket.org/epicglue/api/model"
+	"bitbucket.org/epicglue/api/test_helper"
+	"bitbucket.org/epicglue/api/user/store/db/postgres"
 	"fmt"
 	"github.com/stretchr/testify/assert"
-	"github.com/yezooz/api/user/store/db/postgres"
-	"github.com/yezooz/common/helpers"
-	"github.com/yezooz/common/model"
-	"github.com/yezooz/common/test_helper"
 	"github.com/yezooz/null"
 	"testing"
 )

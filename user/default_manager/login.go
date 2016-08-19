@@ -1,7 +1,7 @@
 package user_manager
 
 import (
-	"github.com/yezooz/common/model"
+	"bitbucket.org/epicglue/api/model"
 )
 
 func (m *DefaultUserManager) Login(user *model.User) error {

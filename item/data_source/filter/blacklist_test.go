@@ -1,9 +1,9 @@
 package filter_test
 
 import (
+	"bitbucket.org/epicglue/api/item/data_source/filter"
+	"bitbucket.org/epicglue/api/model"
 	"github.com/stretchr/testify/assert"
-	"github.com/yezooz/api/item/data_source/filter"
-	"github.com/yezooz/common/model"
 	"testing"
 )
 

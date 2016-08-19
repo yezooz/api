@@ -1,7 +1,7 @@
 package item_store_db
 
 import (
-	"github.com/yezooz/common/model"
+	"bitbucket.org/epicglue/api/model"
 )
 
 type ItemStoreDB interface {

@@ -1,8 +1,8 @@
 package user_store_redis
 
 import (
-	"github.com/yezooz/api/connection/key_value_store"
-	"github.com/yezooz/api/connection/key_value_store/redis"
+	"bitbucket.org/epicglue/api/connection/key_value_store"
+	"bitbucket.org/epicglue/api/connection/key_value_store/redis"
 )
 
 type UserStoreRedis struct {

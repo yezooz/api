@@ -1,10 +1,10 @@
 package store_db_postgres
 
 import (
+	"bitbucket.org/epicglue/api/connection/database/postgres"
+	"bitbucket.org/epicglue/api/helpers"
+	"bitbucket.org/epicglue/api/worker/model"
 	"github.com/jinzhu/gorm"
-	"github.com/yezooz/api/connection/database/postgres"
-	"github.com/yezooz/api/worker/model"
-	"github.com/yezooz/common/helpers"
 )
 
 var log = helpers.GetLogger("worker_store")

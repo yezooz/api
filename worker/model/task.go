@@ -1,12 +1,12 @@
 package worker_model
 
 import (
+	"bitbucket.org/epicglue/api/connection/database/postgres"
+	"bitbucket.org/epicglue/api/helpers"
+	"bitbucket.org/epicglue/api/model"
 	"encoding/json"
 	"fmt"
 	"github.com/Sirupsen/logrus"
-	"github.com/yezooz/api/connection/database/postgres"
-	"github.com/yezooz/common/helpers"
-	"github.com/yezooz/common/model"
 	"runtime/debug"
 	"strconv"
 	"strings"

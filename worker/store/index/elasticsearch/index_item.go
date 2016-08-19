@@ -1,8 +1,8 @@
 package store_index_elasticsearch
 
 import (
+	"bitbucket.org/epicglue/api/worker/model"
 	"fmt"
-	"github.com/yezooz/api/worker/model"
 )
 
 func (inx ElasticsearchStore) IndexItem(task *worker_model.Task) error {

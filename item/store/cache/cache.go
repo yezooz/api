@@ -1,6 +1,6 @@
 package item_store_cache
 
-import "github.com/yezooz/api/worker/model"
+import "bitbucket.org/epicglue/api/worker/model"
 
 type ItemStoreCache interface {
 	AddTask(*worker_model.Task) error
