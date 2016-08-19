@@ -5,9 +5,9 @@ package metric_postgres_test
 import (
 	"bitbucket.org/epicglue/api/connection/database/postgres"
 	"bitbucket.org/epicglue/api/helpers"
+	"bitbucket.org/epicglue/api/helpers/test"
 	"bitbucket.org/epicglue/api/metric/postgres"
 	"bitbucket.org/epicglue/api/model"
-	"bitbucket.org/epicglue/api/test_helper"
 	"errors"
 	"github.com/stretchr/testify/assert"
 	"testing"
