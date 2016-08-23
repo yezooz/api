@@ -28,6 +28,10 @@ type Plan struct {
 	IsVisible      bool   `json:"is_visible"`
 }
 
+func (p Plan) TableName() string {
+	return "plan"
+}
+
 func LoadPlans() []*Plan {
 	start := time.Now()
 

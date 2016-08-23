@@ -13,15 +13,21 @@ import (
 //
 // ServiceProfile is optional for auto-populated channels, where client's token is needed
 type Channel struct {
-	Id             int64           `json:"id"`
-	User           *User           `json:"user"`
-	ServiceProfile *ServiceProfile `json:"service_profile"`
-	Cmd            string          `json:"-"`
-	Tag            string          `json:"tag"`
-	Name           string          `json:"name"`
-	Description    string          `json:"description,omitempty"`
-	IsActive       bool            `json:"is_active"`
-	MinRefresh     int             `json:"-"`
-	CreatedAt      time.Time       `json:"-"`
-	UpdatedAt      null.Time       `json:"-"`
+	Id               int64           `json:"id"`
+	UserId           null.Int        `json:"-"`
+	User             *User           `json:"user" gorm:"-"`
+	ServiceProfileId null.Int        `json:"-"`
+	ServiceProfile   *ServiceProfile `json:"service_profile" gorm:"-"`
+	Cmd              null.String     `json:"-"`
+	Tag              string          `json:"tag"`
+	Name             string          `json:"name"`
+	Description      null.String     `json:"description,omitempty"`
+	IsActive         bool            `json:"is_active"`
+	MinRefresh       int             `json:"-"`
+	CreatedAt        time.Time       `json:"-"`
+	UpdatedAt        null.Time       `json:"-"`
+}
+
+func (c Channel) TableName() string {
+	return "channel"
 }

@@ -4,7 +4,6 @@ import (
 	"bitbucket.org/epicglue/api/model"
 	"errors"
 	"github.com/Sirupsen/logrus"
-	"github.com/imdario/mergo"
 	"runtime/debug"
 )
 
@@ -21,7 +20,6 @@ func (db UserStorePostgres) SaveFeedbackForUser(user *model.User, feedback strin
 			"action":   "feedback",
 			"feedback": feedback,
 		}
-		mergo.Map(&logFields, user.LogFields())
 		log.WithFields(logFields).Error(err)
 
 		return err

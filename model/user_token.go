@@ -19,6 +19,10 @@ type UserToken struct {
 	UpdatedAt null.Time
 }
 
+func (u UserToken) TableName() string {
+	return "user_token"
+}
+
 func (ut *UserToken) GetUser() *User {
 	if ut.User == nil {
 		ut.User = LoadUser(ut.UserId)
@@ -52,7 +56,6 @@ func (ut *UserToken) ActiveTokenForUser(user *User) string {
 	if err := ut.mapRow(row); err != nil {
 		return ""
 	} else {
-		user.Token = ut.Token
 		return ut.Token
 	}
 }

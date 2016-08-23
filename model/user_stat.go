@@ -15,3 +15,7 @@ type UserStat struct {
 	CreatedAt null.Time       `json:"-"`
 	UpdatedAt null.Time       `json:"-"`
 }
+
+func (u UserStat) TableName() string {
+	return "user_stat"
+}

@@ -16,3 +16,7 @@ type UserServiceToken struct {
 	CreatedAt    null.Time
 	UpdatedAt    null.Time
 }
+
+func (u UserServiceToken) TableName() string {
+	return "user_service_token"
+}

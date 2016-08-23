@@ -52,10 +52,6 @@ func NewDefaultUserManagerWithUser(user *model.User) *DefaultUserManager {
 	}
 }
 
-func (um *DefaultUserManager) LogFields() map[string]interface{} {
-	return um.user.LogFields()
-}
-
 func (um *DefaultUserManager) getDB() *user_store_postgres.UserStorePostgres {
 	if um.db == nil {
 		um.db = user_store_postgres.NewUserStorePostgres()

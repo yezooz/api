@@ -20,6 +20,10 @@ type UserPlan struct {
 	CreatedAt  time.Time
 }
 
+func (u UserPlan) TableName() string {
+	return "user_plan"
+}
+
 func AddPlan(user *User, plan *Plan) error {
 	up := &UserPlan{}
 

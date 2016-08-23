@@ -68,7 +68,6 @@ func (i *Item) ToElasticItem() *ElasticItem {
 		Comments:       i.Comments.Int64,
 		IsRead:         i.IsRead,
 		IsGlued:        i.IsGlued,
-		SubIdList:      i.SubIdList,
 		CreatedAt:      i.ItemContent.CreatedAt,
 		IndexedAt:      time.Now(),
 		ContentOrderBy: i.ItemContent.OrderBy,

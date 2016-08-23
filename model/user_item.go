@@ -14,3 +14,7 @@ type UserItem struct {
 	CreatedAt null.Time `json:"-"`
 	UpdatedAt null.Time `json:"-"`
 }
+
+func (u UserItem) TableName() string {
+	return "user_item"
+}

@@ -92,9 +92,9 @@ func (ds *DataSource) BuildFilters() string {
 		filters = append(filters, bf.BuildFilter())
 	}
 
-	if len(ds.GetSubscriptions()) > 0 {
-		sf := &filter.SubscriptionFilter{
-			Subscriptions: ds.GetSubscriptions(),
+	if len(ds.GetPipes()) > 0 {
+		sf := &filter.PipeFilter{
+			Pipes: ds.GetPipes(),
 		}
 		filters = append(filters, sf.BuildFilter())
 	}

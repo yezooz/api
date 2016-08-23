@@ -11,12 +11,16 @@ import (
 
 type Category struct {
 	Id            int64     `json:"id"`
-	UpperCategory *Category `json:"upper_category,omitempty"`
+	UpperCategory *Category `json:"upper_category,omitempty" gorm:"column:upper_category_id"`
 	Name          string    `json:"name,omitempty"`
 	Description   string    `json:"description,omitempty"`
 	IsVisible     bool      `json:"-"`
 	CreatedAt     null.Time `json:"-"`
 	UpdatedAt     null.Time `json:"-"`
+}
+
+func (c Category) TableName() string {
+	return "category"
 }
 
 func LoadCategory(id int64) *Category {

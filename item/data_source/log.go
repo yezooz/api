@@ -29,13 +29,13 @@ func (ds *DataSource) LogFields() map[string]interface{} {
 		fields[PARAM_SERVICE] = strings.Join(services, ",")
 	}
 
-	// Subscriptions
-	subscriptions := []string{}
-	for _, item := range ds.GetSubscriptions() {
-		subscriptions = append(subscriptions, fmt.Sprintf("%d", item.Id))
+	// Pipes
+	pipes := []string{}
+	for _, item := range ds.GetPipes() {
+		pipes = append(pipes, fmt.Sprintf("%d", item.Id))
 	}
-	if len(subscriptions) > 0 {
-		fields[PARAM_SUBSCRIPTION] = strings.Join(subscriptions, ",")
+	if len(pipes) > 0 {
+		fields[PARAM_PIPE] = strings.Join(pipes, ",")
 	}
 
 	// Queries

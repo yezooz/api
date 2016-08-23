@@ -20,7 +20,7 @@ type DataSource struct {
 	itemIds          []*model.Item
 	blacklistItemIds []*model.Item
 	services         []*model.Service
-	subscriptions    []*model.Subscription
+	pipes            []*model.Pipe
 	tags             []string
 	authors          []string
 	mediaTypes       []string
@@ -37,7 +37,7 @@ type DataSource struct {
 const (
 	PARAM_ID           string = "id"
 	PARAM_BLACKLIST_ID string = "blacklist"
-	PARAM_SUBSCRIPTION string = "sub"
+	PARAM_PIPE         string = "pipe"
 	PARAM_SERVICE      string = "service"
 	PARAM_TAG          string = "tag"
 	PARAM_AUTHOR       string = "author"
@@ -107,8 +107,8 @@ func (ds *DataSource) setParam(block string) error {
 	key := kvGroup[0]
 	values := strings.Split(kvGroup[1], ",")
 
-	if key == PARAM_SUBSCRIPTION {
-		ds.setSubscriptions(values)
+	if key == PARAM_PIPE {
+		ds.setPipes(values)
 	} else if key == PARAM_SERVICE {
 		ds.setServices(values)
 	} else if key == PARAM_TAG {
@@ -178,16 +178,16 @@ func (ds *DataSource) setServices(services []string) {
 	}
 }
 
-func (ds *DataSource) GetSubscriptions() []*model.Subscription {
-	return ds.subscriptions
+func (ds *DataSource) GetPipes() []*model.Pipe {
+	return ds.pipes
 }
 
-func (ds *DataSource) setSubscriptions(subs []string) {
-	ds.subscriptions = []*model.Subscription{}
+func (ds *DataSource) setPipes(pipes []string) {
+	ds.pipes = []*model.Pipe{}
 
-	for _, sub := range subs {
-		id, _ := strconv.ParseInt(sub, 10, 64)
-		ds.subscriptions = append(ds.subscriptions, &model.Subscription{
+	for _, pipe := range pipes {
+		id, _ := strconv.ParseInt(pipe, 10, 64)
+		ds.pipes = append(ds.pipes, &model.Pipe{
 			Id: id,
 		})
 	}

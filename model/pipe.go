@@ -17,3 +17,7 @@ type Pipe struct {
 	CreatedAt null.Time `json:"-"`
 	UpdatedAt null.Time `json:"-"`
 }
+
+func (p Pipe) TableName() string {
+	return "pipe"
+}

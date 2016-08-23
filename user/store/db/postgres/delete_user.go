@@ -36,7 +36,6 @@ func (db UserStorePostgres) deleteAuthUser(user *model.User) error {
 		log.WithFields(logrus.Fields{
 			"query":   query,
 			"stack":   string(debug.Stack()),
-			"user":    user.Email,
 			"user_id": user.Id,
 		}).Error(err)
 
@@ -49,7 +48,6 @@ func (db UserStorePostgres) deleteAuthUser(user *model.User) error {
 		log.WithFields(logrus.Fields{
 			"stack":   string(debug.Stack()),
 			"query":   query,
-			"user":    user.Email,
 			"user_id": user.Id,
 		}).Error(err)
 
@@ -57,7 +55,6 @@ func (db UserStorePostgres) deleteAuthUser(user *model.User) error {
 	}
 
 	log.WithFields(logrus.Fields{
-		"user":    user.Email,
 		"user_id": user.Id,
 	}).Debug("User Deleted")
 
@@ -73,7 +70,6 @@ func (db UserStorePostgres) deleteUser(user *model.User) error {
 		log.WithFields(logrus.Fields{
 			"stack":   string(debug.Stack()),
 			"query":   query,
-			"user":    user.Email,
 			"user_id": user.Id,
 		}).Error(err)
 
@@ -86,7 +82,6 @@ func (db UserStorePostgres) deleteUser(user *model.User) error {
 		log.WithFields(logrus.Fields{
 			"stack":   string(debug.Stack()),
 			"query":   query,
-			"user":    user.Email,
 			"user_id": user.Id,
 		}).Error(err)
 
@@ -105,7 +100,6 @@ func (db UserStorePostgres) deleteTokensOfUser(user *model.User) error {
 		log.WithFields(logrus.Fields{
 			"stack":   string(debug.Stack()),
 			"query":   query,
-			"user":    user.Email,
 			"user_id": user.Id,
 		}).Error(err)
 

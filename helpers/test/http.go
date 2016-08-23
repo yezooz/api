@@ -99,7 +99,7 @@ func makeURLRequestOfTypeForUser(requestType string, path string, data map[strin
 	user_manager.NewDefaultUserManagerWithUser(user).GenerateAndStoreToken()
 
 	r := makeURLRequestOfType(requestType, path, data)
-	r.Header.Add("Token", user.Token)
+	//r.Header.Add("Token", user.Token)
 
 	return r
 }
@@ -112,7 +112,7 @@ func makeURLRequestOfTypeWithPayloadForUser(requestType string, path string, jso
 	user_manager.NewDefaultUserManagerWithUser(user).GenerateAndStoreToken()
 
 	r := makeURLRequestOfTypeWithPayload(requestType, path, jsonData)
-	r.Header.Add("Token", user.Token)
+	//r.Header.Add("Token", user.Token)
 
 	return r
 }

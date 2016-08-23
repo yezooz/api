@@ -20,6 +20,10 @@ type Service struct {
 	UpdatedAt   null.Time `json:"-" gorm:"-"`
 }
 
+func (s Service) TableName() string {
+	return "service"
+}
+
 func LoadService(id int64) *Service {
 	query := `
 		SELECT

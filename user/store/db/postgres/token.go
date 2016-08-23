@@ -28,7 +28,7 @@ func (db UserStorePostgres) GenerateAndStoreToken(user *model.User) error {
 	//	token.Claims["exp"] = time.Now().Add(time.Hour * 72).Unix()
 
 	token, _ = JWTToken.SignedString([]byte(conf.App.Secret))
-	user.Token = token
+	panic("Find place to assign token")
 
 	if db.isTokenIsCurrentlyActive(token) {
 		return nil

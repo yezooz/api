@@ -9,3 +9,7 @@ type ItemRaw struct {
 	CreatedAt null.Time `json:"-"`
 	UpdatedAt null.Time `json:"-"`
 }
+
+func (i ItemRaw) TableName() string {
+	return "item_raw"
+}

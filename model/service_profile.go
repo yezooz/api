@@ -18,6 +18,10 @@ type ServiceProfile struct {
 	UpdatedAt    null.Time `json:"-"`
 }
 
+func (s ServiceProfile) TableName() string {
+	return "user_service_profile"
+}
+
 func LoadServiceProfile(id int64) *ServiceProfile {
 	if id == 0 {
 		return nil

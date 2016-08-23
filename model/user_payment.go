@@ -23,6 +23,10 @@ type UserPayment struct {
 	CreatedAt         time.Time
 }
 
+func (u UserPayment) TableName() string {
+	return "user_payment"
+}
+
 func AddPayment(user *User, receipt appstore.InApp) error {
 	qty, _ := strconv.ParseInt(receipt.Quantity, 10, 64)
 	plan := LoadPlan(receipt.ProductID)
