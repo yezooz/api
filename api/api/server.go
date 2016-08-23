@@ -29,21 +29,25 @@ func Run() {
 	router := httprouter.New()
 
 	router.GET(getPath("items"), Log(Auth(Limit(GetItems))))
-	router.DELETE(getPath("items"), Log(Auth(DeleteItem)))
-	router.POST(getPath("items/read"), Log(Auth(ReadItems)))
-	router.DELETE(getPath("items/read"), Log(Auth(UnreadItem)))
-	router.POST(getPath("items/glue"), Log(Auth(GlueItem)))
-	router.DELETE(getPath("items/glue"), Log(Auth(UnglueItem)))
+	router.PUT(getPath("items"), Log(Auth(Limit(AddItems))))
+	router.POST(getPath("items"), Log(Auth(Limit(UpdateItems))))
+	router.DELETE(getPath("items"), Log(Auth(DeleteItems)))
 	//router.POST(getPath("items/count"), Log(Auth(Limit(Counters))))
+
+	router.GET(getPath("channels"), Log(Auth(Limit(GetChannels))))
+	router.PUT(getPath("channel"), Log(Auth(Limit(AddChannel))))
+	router.POST(getPath("channel/:id"), Log(Auth(Limit(UpdateChannel))))
+	router.DELETE(getPath("channel/:id"), Log(Auth(Limit(DeleteChannel))))
+
+	router.GET(getPath("pipes"), Log(Auth(Limit(GetPipe))))
+	router.PUT(getPath("pipe"), Log(Auth(Limit(AddPipe))))
+	router.POST(getPath("pipe/:id"), Log(Auth(Limit(UpdatePipe))))
+	router.DELETE(getPath("pipe/:id"), Log(Auth(Limit(DeletePipe))))
 
 	router.POST(getPath("login"), Log(LoginByEmail))
 	router.POST(getPath("register/email"), Log(RegisterByEmail))
 	router.POST(getPath("register/service"), Log(RegisterByService))
 	router.POST(getPath("register/device"), Log(RegisterByDevice))
-
-	//router.GET(getPath("subscriptions"), Log(Auth(Limit(Subscriptions))))
-	//router.PUT(getPath("subscription"), Log(Auth(Subscribe)))
-	//router.DELETE(getPath("subscription"), Log(Auth(Unsubscribe)))
 
 	router.GET(getPath("payment/plans"), Log(Plans))
 	router.POST(getPath("payment/pay"), Log(Auth(Pay)))
@@ -112,6 +116,19 @@ func Auth(h httprouter.Handle) httprouter.Handle {
 			w.WriteHeader(http.StatusUnauthorized)
 			w.Write([]byte(`{"error":"User Unknown", "code": 100}`))
 		}
+	}
+}
+
+func Public(h httprouter.Handle) httprouter.Handle {
+	return func(w http.ResponseWriter, r *http.Request, ps httprouter.Params) {
+		// extra logging
+	}
+}
+
+// Only for internal use
+func Private(h httprouter.Handle) httprouter.Handle {
+	return func(w http.ResponseWriter, r *http.Request, ps httprouter.Params) {
+
 	}
 }
 

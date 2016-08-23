@@ -9,6 +9,7 @@ import (
 	"time"
 )
 
+// Search
 func GetItems(w http.ResponseWriter, r *http.Request, _ httprouter.Params) {
 	start := time.Now()
 
@@ -34,6 +35,18 @@ func GetItems(w http.ResponseWriter, r *http.Request, _ httprouter.Params) {
 			"data": list,
 		})
 	}
+}
+
+func AddItems(w http.ResponseWriter, r *http.Request, _ httprouter.Params) {
+	writeJSON(w, map[string]interface{}{})
+}
+
+func UpdateItems(w http.ResponseWriter, r *http.Request, _ httprouter.Params) {
+	writeJSON(w, map[string]interface{}{})
+}
+
+func DeleteItems(w http.ResponseWriter, r *http.Request, _ httprouter.Params) {
+	writeJSON(w, map[string]interface{}{})
 }
 
 func ReadItems(w http.ResponseWriter, r *http.Request, _ httprouter.Params) {
