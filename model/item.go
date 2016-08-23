@@ -32,8 +32,8 @@ type Item struct {
 	Comments    null.Int               `json:"comments,omitempty"`
 	IsRead      bool                   `json:"is_read" gorm:"-"`
 	IsGlued     bool                   `json:"is_glued" gorm:"-"`
-	SubIdList   []int64                `json:"subs,omitempty" gorm:"-"`
-	CreatedAt   *time.Time             `json:"created_at"`
+	Channels    []int64                `json:"channels,omitempty" gorm:"-"`
+	CreatedAt   time.Time              `json:"created_at"`
 	UpdatedAt   *time.Time             `json:"updated_at,omitempty"`
 	DeletedAt   *time.Time             `json:"deleted_at,omitempty" sql:"index"`
 	IndexedAt   time.Time              `json:"indexed_at"`

@@ -18,7 +18,6 @@ const (
 
 type Plan struct {
 	Id             int64  `json:"id"`
-	ShortName      string `json:"short_name"`
 	Name           string `json:"name"`
 	Description    string `json:"description"`
 	ProductId      string `json:"product_id"`
@@ -35,7 +34,6 @@ func LoadPlans() []*Plan {
 	query := `
 		SELECT
 			id,
-			short_name,
 			name,
 			description,
 			product_id,
@@ -195,7 +193,6 @@ func mapRow(rows *sql.Rows) *Plan {
 	return &Plan{
 		Id:             id,
 		Name:           name,
-		ShortName:      shortName,
 		Description:    description,
 		ProductId:      productId,
 		TTL:            ttl,
