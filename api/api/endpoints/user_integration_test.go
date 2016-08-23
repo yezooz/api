@@ -10,26 +10,26 @@ import (
 	"testing"
 )
 
-//func TestMe(t *testing.T) {
-//	client := http.Client{}
-//
-//	req := test_helper.MakeGetRequestWithUserId("/v1/me", nil, USER_ID)
-//	res, err := client.Do(req)
-//
-//	if err != nil {
-//		t.Error(err)
-//	}
-//
-//	assert.Equal(t, http.StatusOK, res.StatusCode)
-//
-//	response := test_helper.ReadResponse(res)
-//
-//	assert.Contains(t, response, "data")
-//	fmt.Println(response)
-//	//assert.Contains(t, response["data"], "username")
-//	//assert.Contains(t, response["data"], "email")
-//	//assert.Contains(t, response["data"], "plan")
-//}
+func TestMe(t *testing.T) {
+	client := http.Client{}
+
+	req := test_helper.MakeGetRequestWithUserId("/v1/me", nil, USER_ID)
+	res, err := client.Do(req)
+
+	if err != nil {
+		t.Error(err)
+	}
+
+	assert.Equal(t, http.StatusOK, res.StatusCode)
+
+	response := test_helper.ReadResponse(res)
+
+	assert.Contains(t, response, "data")
+	fmt.Println(response)
+	//assert.Contains(t, response["data"], "username")
+	//assert.Contains(t, response["data"], "email")
+	//assert.Contains(t, response["data"], "plan")
+}
 
 func TestLoginByWrongEmail(t *testing.T) {
 	client := http.Client{}

@@ -53,50 +53,50 @@ func TestConnectServiceUnauthorized(t *testing.T) {
 	assert.Equal(t, http.StatusUnauthorized, res.StatusCode)
 }
 
-//func TestConnectServiceInvalidRequest(t *testing.T) {
-//	client := http.Client{}
-//
-//	req := MakePutRequestWithUserId("/v1/me/service", map[string]string{}, USER_ID)
-//	res, err := client.Do(req)
-//
-//	if err != nil {
-//		t.Error(err)
-//	}
-//
-//	assert.Equal(t, http.StatusBadRequest, res.StatusCode)
-//}
-//
-//func TestConnectServiceEmptyToken(t *testing.T) {
-//	testRequest := getTestRequest()
-//	testRequest["token"] = ""
-//
-//	client := http.Client{}
-//
-//	req := MakePutRequestWithUserId("/v1/me/service", testRequest, USER_ID)
-//	res, err := client.Do(req)
-//
-//	if err != nil {
-//		t.Error(err)
-//	}
-//
-//	assert.Equal(t, http.StatusBadRequest, res.StatusCode)
-//}
-//
-//func TestConnectServiceInvalidService(t *testing.T) {
-//	testRequest := getTestRequest()
-//	testRequest["token"] = ""
-//
-//	client := http.Client{}
-//
-//	req := MakePutRequestWithUserId("/v1/me/service", testRequest, USER_ID)
-//	res, err := client.Do(req)
-//
-//	if err != nil {
-//		t.Error(err)
-//	}
-//
-//	assert.Equal(t, http.StatusBadRequest, res.StatusCode)
-//}
+func TestConnectServiceInvalidRequest(t *testing.T) {
+	client := http.Client{}
+
+	req := MakePutRequestWithUserId("/v1/me/service", map[string]string{}, USER_ID)
+	res, err := client.Do(req)
+
+	if err != nil {
+		t.Error(err)
+	}
+
+	assert.Equal(t, http.StatusBadRequest, res.StatusCode)
+}
+
+func TestConnectServiceEmptyToken(t *testing.T) {
+	testRequest := getTestRequest()
+	testRequest["token"] = ""
+
+	client := http.Client{}
+
+	req := MakePutRequestWithUserId("/v1/me/service", testRequest, USER_ID)
+	res, err := client.Do(req)
+
+	if err != nil {
+		t.Error(err)
+	}
+
+	assert.Equal(t, http.StatusBadRequest, res.StatusCode)
+}
+
+func TestConnectServiceInvalidService(t *testing.T) {
+	testRequest := getTestRequest()
+	testRequest["token"] = ""
+
+	client := http.Client{}
+
+	req := MakePutRequestWithUserId("/v1/me/service", testRequest, USER_ID)
+	res, err := client.Do(req)
+
+	if err != nil {
+		t.Error(err)
+	}
+
+	assert.Equal(t, http.StatusBadRequest, res.StatusCode)
+}
 
 func TestConnectServiceDuplicateToken(t *testing.T) {
 

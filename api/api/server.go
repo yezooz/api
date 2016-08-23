@@ -34,16 +34,16 @@ func Run() {
 	router.DELETE(getPath("items/read"), Log(Auth(UnreadItem)))
 	router.POST(getPath("items/glue"), Log(Auth(GlueItem)))
 	router.DELETE(getPath("items/glue"), Log(Auth(UnglueItem)))
-	router.POST(getPath("items/count"), Log(Auth(Limit(Counters))))
+	//router.POST(getPath("items/count"), Log(Auth(Limit(Counters))))
 
 	router.POST(getPath("login"), Log(LoginByEmail))
 	router.POST(getPath("register/email"), Log(RegisterByEmail))
 	router.POST(getPath("register/service"), Log(RegisterByService))
 	router.POST(getPath("register/device"), Log(RegisterByDevice))
 
-	router.GET(getPath("subscriptions"), Log(Auth(Limit(Subscriptions))))
-	router.PUT(getPath("subscription"), Log(Auth(Subscribe)))
-	router.DELETE(getPath("subscription"), Log(Auth(Unsubscribe)))
+	//router.GET(getPath("subscriptions"), Log(Auth(Limit(Subscriptions))))
+	//router.PUT(getPath("subscription"), Log(Auth(Subscribe)))
+	//router.DELETE(getPath("subscription"), Log(Auth(Unsubscribe)))
 
 	router.GET(getPath("payment/plans"), Log(Plans))
 	router.POST(getPath("payment/pay"), Log(Auth(Pay)))
