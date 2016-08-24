@@ -213,7 +213,7 @@ CREATE TABLE IF NOT EXISTS channel (
   cmd character varying(255),
   name character varying(30) NOT NULL,
   description character varying(100),
-  tag character varying(30) NOT NULL,
+  group_name character varying(30) NOT NULL,
   is_active boolean NOT NULL DEFAULT true,
   is_hidden boolean DEFAULT false,
   min_refresh integer NOT NULL,
@@ -250,9 +250,9 @@ CREATE TABLE IF NOT EXISTS pipe (
   user_id integer NOT NULL,
   channels integer[] NOT NULL,
   query jsonb,
-  tag character varying(100) NOT NULL,
+  group_name character varying(100) NOT NULL,
   is_active boolean NOT NULL,
-  is_deleted boolean NOT NULL,
+  is_hidden boolean NOT NULL,
   created_at timestamp with time zone NOT NULL,
   updated_at timestamp with time zone
 );

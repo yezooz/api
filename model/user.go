@@ -10,7 +10,7 @@ import (
 )
 
 type User struct {
-	Id        int64       `json:"id"`
+	Id        int64       `json:"id" gorm:"primary_key"`
 	Username  string      `json:"username"`
 	Password  null.String `json:"-"`
 	Salt      null.String `json:"-"`

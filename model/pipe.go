@@ -14,9 +14,9 @@ type Pipe struct {
 	User      *User     `json:"user"`
 	Channels  []int64   `json:"channels"`
 	Query     string    `json:"query"`
-	Tag       string    `json:"tag"`
-	IsActive  bool      `json:"is_active"`
-	IsDeleted bool      `json:"is_deleted"`
+	GroupName string    `json:"group_name"`
+	IsActive  bool      `json:"-"`
+	IsHidden  bool      `json:"-"`
 	CreatedAt time.Time `json:"-"`
 	UpdatedAt null.Time `json:"-"`
 }

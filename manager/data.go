@@ -4,6 +4,7 @@ import (
 	"bitbucket.org/epicglue/api/connection/database/postgres"
 	"bitbucket.org/epicglue/api/model"
 	"github.com/jinzhu/gorm"
+	"github.com/pkg/errors"
 	"github.com/yezooz/null"
 )
 
@@ -20,51 +21,99 @@ func NewDefaultDataManager() DataManager {
 func (m DefaultDataManager) Channels(user *model.User) ([]model.Channel, error) {
 	channels := []model.Channel{}
 
-	db := m.DB.Where("(user_id = ? OR user_id IS NULL) AND is_active = TRUE AND is_hidden = FALSE", user.Id).Find(&channels)
+	var query string
+	if user == nil {
+		query = "user_id IS NULL AND is_active = TRUE AND is_hidden = FALSE"
+	} else {
+		query = "(user_id = ? OR user_id IS NULL) AND is_active = TRUE AND is_hidden = FALSE"
+	}
 
-	if db.Error != nil {
+	if db := m.DB.Where(query, user.Id).Find(&channels); db.Error != nil {
 		return nil, db.Error
 	}
 
 	return channels, nil
 }
 
-func (m DefaultDataManager) CreateChannel(user *model.User, channel *model.Channel) (model.Channel, error) {
-	if user != nil {
-		channel.UserId = null.IntFrom(user.Id)
-	}
-	channel.IsActive = true
-	channel.IsHidden = false
-
-	db := m.DB.Save(channel)
-
-	if db.Error != nil {
-		return *channel, db.Error
+func (m DefaultDataManager) CreateChannel(user *model.User, groupName string, name string, description *string) (model.Channel, error) {
+	channel := model.Channel{
+		UserId:      null.IntFrom(user.Id),
+		GroupName:   groupName,
+		Name:        name,
+		Description: null.StringFromPtr(description),
+		IsActive:    true,
+		IsHidden:    false,
 	}
 
-	return *channel, nil
+	if db := m.DB.Save(&channel); db.Error != nil {
+		return channel, db.Error
+	}
+
+	return channel, nil
 }
 
-func (m DefaultDataManager) UpdateChannel(*model.User, *model.Channel) (model.Channel, error) {
+func (m DefaultDataManager) UpdateChannel(user *model.User, channelId int64, groupName string, name string, description null.String) (model.Channel, error) {
+	channel := model.Channel{}
+
+	if db := m.DB.Find(&channel, channelId); db.Error != nil {
+		return channel, errors.New("Failed to load channel")
+	}
+
+	if !channel.UserId.Valid || user.Id != channel.UserId.Int64 {
+		return channel, errors.New("Channel doesn't belong to the user")
+	}
+
+	channel.GroupName = groupName
+	channel.Name = name
+	channel.Description = description
+
+	if db := m.DB.Save(&channel); db.Error != nil {
+		return channel, db.Error
+	}
+
+	return channel, nil
+}
+
+func (m DefaultDataManager) DeleteChannel(user *model.User, channelId int64) error {
+	channel := model.Channel{}
+
+	if db := m.DB.Find(&channel, channelId); db.Error != nil {
+		return errors.New("Failed to load channel")
+	}
+
+	if !channel.UserId.Valid || user.Id != channel.UserId.Int64 {
+		return errors.New("Channel doesn't belong to the user")
+	}
+
+	if db := m.DB.Delete(&channel); db.Error != nil {
+		return db.Error
+	}
+
+	return nil
+}
+
+func (m DefaultDataManager) Pipes(user *model.User) ([]model.Pipe, error) {
+	pipes := []model.Pipe{}
+
+	if user == nil {
+		return pipes, errors.New("User cannot be null")
+	}
+
+	if db := m.DB.Where("user_id = ? AND is_active = TRUE and is_hidden = FALSE", user.Id).Find(&pipes); db.Error != nil {
+		return nil, db.Error
+	}
+
+	return pipes, nil
+}
+
+func (m DefaultDataManager) CreatePipe(user *model.User, groupName string, channelIds []int64) (model.Pipe, error) {
 	panic("Not implemented")
 }
 
-func (m DefaultDataManager) DeleteChannel(*model.User, *model.Channel) error {
+func (m DefaultDataManager) UpdatePipe(user *model.User, pipeId int64, groupName string, channelIds []int64) (model.Pipe, error) {
 	panic("Not implemented")
 }
 
-func (m DefaultDataManager) Pipes(*model.User) ([]model.Pipe, error) {
-	panic("Not implemented")
-}
-
-func (m DefaultDataManager) CreatePipe(*model.User, *model.Pipe) (model.Pipe, error) {
-	panic("Not implemented")
-}
-
-func (m DefaultDataManager) UpdatePipe(*model.User, *model.Pipe) (model.Pipe, error) {
-	panic("Not implemented")
-}
-
-func (m DefaultDataManager) DeletePipe(*model.User, *model.Pipe) error {
+func (m DefaultDataManager) DeletePipe(user *model.User, pipeId int64) error {
 	panic("Not implemented")
 }
