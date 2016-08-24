@@ -214,7 +214,8 @@ CREATE TABLE IF NOT EXISTS channel (
   name character varying(30) NOT NULL,
   description character varying(100),
   tag character varying(30) NOT NULL,
-  is_active boolean NOT NULL,
+  is_active boolean NOT NULL DEFAULT true,
+  is_hidden boolean DEFAULT false,
   min_refresh integer NOT NULL,
   created_at timestamp with time zone NOT NULL,
   updated_at timestamp with time zone
@@ -1169,6 +1170,28 @@ ALTER TABLE ONLY user_stat
 --
 -- PostgreSQL database dump complete
 --
+
+-- DATA
+
+INSERT INTO public.category (id, name, description, is_visible, created_at, updated_at, upper_category_id) VALUES (1, 'Crowdfunding', '', true, '2015-07-03 22:22:58.871663 +02:00', '2015-07-03 22:22:58.871695 +02:00', null);
+INSERT INTO public.category (id, name, description, is_visible, created_at, updated_at, upper_category_id) VALUES (2, 'News', '', true, '2015-07-03 22:23:07.898399 +02:00', '2015-07-03 22:23:07.898432 +02:00', null);
+INSERT INTO public.category (id, name, description, is_visible, created_at, updated_at, upper_category_id) VALUES (3, 'Social Media', '', true, '2015-07-03 22:23:13.869141 +02:00', '2015-07-03 22:23:13.869175 +02:00', null);
+INSERT INTO public.category (id, name, description, is_visible, created_at, updated_at, upper_category_id) VALUES (4, 'Video', '', true, '2015-08-01 08:16:09.525860 +02:00', '2015-08-01 08:16:09.525891 +02:00', null);
+
+INSERT INTO public.plan (id, name, description, is_visible, created_at, updated_at, product_id, amount, net_amount, ttl, ttl_description) VALUES (3, 'Unlimited', 'Unlimited plan description', true, '2016-04-23 20:45:07.969000 +02:00', '2016-04-23 20:45:10.023000 +02:00', 'com.epicglue.plan.unlimited.1', 1499, 1200, 86400, '1 month');
+INSERT INTO public.plan (id, name, description, is_visible, created_at, updated_at, product_id, amount, net_amount, ttl, ttl_description) VALUES (4, 'Pro', 'Pro plan description', true, '2016-04-23 20:48:29.236000 +02:00', '2016-04-23 20:48:30.267000 +02:00', 'com.epicglue.plan.pro.1', 299, 230, 86400, '1 month');
+INSERT INTO public.plan (id, name, description, is_visible, created_at, updated_at, product_id, amount, net_amount, ttl, ttl_description) VALUES (2, 'Free', 'Free plan description', true, '2016-04-07 20:21:36.186000 +02:00', '2016-04-07 20:21:39.269000 +02:00', 'free', 0, 0, 86400, '24 hours');
+INSERT INTO public.plan (id, name, description, is_visible, created_at, updated_at, product_id, amount, net_amount, ttl, ttl_description) VALUES (1, 'Beta', 'Short beta description', true, '2015-11-10 15:52:49.925902 +01:00', '2015-11-10 15:52:49.925902 +01:00', 'beta', 0, 0, 604800, '7 days');
+
+INSERT INTO public.service (id, name, short_name, description, is_visible, created_at, updated_at, category_id, is_locked) VALUES (5, 'Kickstarter', 'kickstarter', '', true, '2015-05-09 14:26:33.695126 +02:00', '2015-09-11 17:29:07.333080 +02:00', 1, false);
+INSERT INTO public.service (id, name, short_name, description, is_visible, created_at, updated_at, category_id, is_locked) VALUES (3, 'Hacker News', 'hacker_news', '', true, '2015-05-09 14:26:01.544946 +02:00', '2015-09-11 17:30:42.744270 +02:00', 2, false);
+INSERT INTO public.service (id, name, short_name, description, is_visible, created_at, updated_at, category_id, is_locked) VALUES (2, 'Twitter', 'twitter', '', true, '2015-05-09 14:25:47.494133 +02:00', '2015-10-26 06:52:16.342177 +01:00', 3, true);
+INSERT INTO public.service (id, name, short_name, description, is_visible, created_at, updated_at, category_id, is_locked) VALUES (6, 'YouTube', 'youtube', '', false, '2015-05-09 14:26:40.423148 +02:00', '2015-10-26 06:52:25.484980 +01:00', 4, false);
+INSERT INTO public.service (id, name, short_name, description, is_visible, created_at, updated_at, category_id, is_locked) VALUES (7, 'Reddit', 'reddit', '', true, '2015-09-15 19:50:56.435122 +02:00', '2016-05-28 06:53:49.423907 +02:00', 3, false);
+INSERT INTO public.service (id, name, short_name, description, is_visible, created_at, updated_at, category_id, is_locked) VALUES (4, 'Product Hunt', 'product_hunt', '', true, '2015-05-09 14:26:19.239889 +02:00', '2016-05-28 06:53:53.916509 +02:00', 2, false);
+INSERT INTO public.service (id, name, short_name, description, is_visible, created_at, updated_at, category_id, is_locked) VALUES (1, 'Instagram', 'instagram', '', false, '2015-05-09 13:05:47.682286 +02:00', '2016-05-29 08:11:26.431342 +02:00', 3, true);
+
+
     `
 )
 

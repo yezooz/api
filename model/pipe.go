@@ -1,6 +1,9 @@
 package model
 
-import "github.com/yezooz/null"
+import (
+	"github.com/yezooz/null"
+	"time"
+)
 
 // Pipe is a connection between one or channel.
 //
@@ -14,7 +17,7 @@ type Pipe struct {
 	Tag       string    `json:"tag"`
 	IsActive  bool      `json:"is_active"`
 	IsDeleted bool      `json:"is_deleted"`
-	CreatedAt null.Time `json:"-"`
+	CreatedAt time.Time `json:"-"`
 	UpdatedAt null.Time `json:"-"`
 }
 

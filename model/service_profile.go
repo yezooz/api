@@ -9,8 +9,10 @@ import (
 )
 
 type ServiceProfile struct {
-	Id           int64     `json:"id"`
-	User         *User     `json:"user"`
+	Id           int64 `json:"id"`
+	UserId       int64
+	User         *User `json:"user"`
+	ServiceId    int64
 	Service      *Service  `json:"service"`
 	Identifier   string    `json:"identifier"`
 	FriendlyName string    `json:"friendly_name"`

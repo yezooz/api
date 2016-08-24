@@ -7,14 +7,14 @@ import (
 )
 
 type DataManager interface {
-	Channels(*model.User) ([]*model.Channel, error)
-	CreateChannel(*model.User, *model.Channel) (*model.Channel, error)
-	UpdateChannel(*model.User, *model.Channel) (*model.Channel, error)
+	Channels(*model.User) ([]model.Channel, error)
+	CreateChannel(*model.User, *model.Channel) (model.Channel, error)
+	UpdateChannel(*model.User, *model.Channel) (model.Channel, error)
 	DeleteChannel(*model.User, *model.Channel) error
 
-	Pipes(*model.User) ([]*model.Pipe, error)
-	CreatePipe(*model.User, *model.Pipe) (*model.Pipe, error)
-	UpdatePipe(*model.User, *model.Pipe) (*model.Pipe, error)
+	Pipes(*model.User) ([]model.Pipe, error)
+	CreatePipe(*model.User, *model.Pipe) (model.Pipe, error)
+	UpdatePipe(*model.User, *model.Pipe) (model.Pipe, error)
 	DeletePipe(*model.User, *model.Pipe) error
 }
 

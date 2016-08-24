@@ -15,14 +15,15 @@ import (
 type Channel struct {
 	Id               int64           `json:"id"`
 	UserId           null.Int        `json:"-"`
-	User             *User           `json:"user" gorm:"-"`
+	User             *User           `json:"user" gorm:"ForeignKey:UserId"`
 	ServiceProfileId null.Int        `json:"-"`
-	ServiceProfile   *ServiceProfile `json:"service_profile" gorm:"-"`
+	ServiceProfile   *ServiceProfile `json:"service_profile" gorm:"ForeignKey:ServiceProfileId"`
 	Cmd              null.String     `json:"-"`
 	Tag              string          `json:"tag"`
 	Name             string          `json:"name"`
 	Description      null.String     `json:"description,omitempty"`
-	IsActive         bool            `json:"is_active"`
+	IsActive         bool            `json:"-"`
+	IsHidden         bool            `json:"-"`
 	MinRefresh       int             `json:"-"`
 	CreatedAt        time.Time       `json:"-"`
 	UpdatedAt        null.Time       `json:"-"`
