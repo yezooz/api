@@ -4,13 +4,13 @@ import (
 	"bitbucket.org/epicglue/api/item/data_source"
 	"bitbucket.org/epicglue/api/model"
 	"github.com/dogenzaka/go-iap/appstore"
-	"github.com/yezooz/null"
 )
 
 type DataManager interface {
 	Channels(*model.User) ([]model.Channel, error)
-	CreateChannel(user *model.User, groupName string, name string, description *string) (model.Channel, error)
-	UpdateChannel(user *model.User, channelId int64, groupName string, name string, description null.String) (model.Channel, error)
+	Channel(user *model.User, channelId int64) (*model.Channel, error)
+	CreateChannel(user *model.User, groupName string, name string, description *string) (*model.Channel, error)
+	UpdateChannel(user *model.User, channelId int64, groupName string, name string, description *string) (*model.Channel, error)
 	DeleteChannel(user *model.User, channelId int64) error
 
 	Pipes(*model.User) ([]model.Pipe, error)

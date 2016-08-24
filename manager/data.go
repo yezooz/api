@@ -35,7 +35,15 @@ func (m DefaultDataManager) Channels(user *model.User) ([]model.Channel, error) 
 	return channels, nil
 }
 
-func (m DefaultDataManager) CreateChannel(user *model.User, groupName string, name string, description *string) (model.Channel, error) {
+func (m DefaultDataManager) Channel(user *model.User, channelId int64) (*model.Channel, error) {
+	channel := model.Channel{}
+	if db := m.DB.First(&channel, channelId); db.Error != nil {
+		return nil, db.Error
+	}
+	return &channel, nil
+}
+
+func (m DefaultDataManager) CreateChannel(user *model.User, groupName string, name string, description *string) (*model.Channel, error) {
 	channel := model.Channel{
 		UserId:      null.IntFrom(user.Id),
 		GroupName:   groupName,
@@ -46,32 +54,32 @@ func (m DefaultDataManager) CreateChannel(user *model.User, groupName string, na
 	}
 
 	if db := m.DB.Save(&channel); db.Error != nil {
-		return channel, db.Error
+		return nil, db.Error
 	}
 
-	return channel, nil
+	return &channel, nil
 }
 
-func (m DefaultDataManager) UpdateChannel(user *model.User, channelId int64, groupName string, name string, description null.String) (model.Channel, error) {
+func (m DefaultDataManager) UpdateChannel(user *model.User, channelId int64, groupName string, name string, description *string) (*model.Channel, error) {
 	channel := model.Channel{}
 
 	if db := m.DB.Find(&channel, channelId); db.Error != nil {
-		return channel, errors.New("Failed to load channel")
+		return nil, errors.New("Failed to load channel")
 	}
 
 	if !channel.UserId.Valid || user.Id != channel.UserId.Int64 {
-		return channel, errors.New("Channel doesn't belong to the user")
+		return nil, errors.New("Channel doesn't belong to the user")
 	}
 
 	channel.GroupName = groupName
 	channel.Name = name
-	channel.Description = description
+	channel.Description = null.StringFromPtr(description)
 
 	if db := m.DB.Save(&channel); db.Error != nil {
-		return channel, db.Error
+		return nil, db.Error
 	}
 
-	return channel, nil
+	return &channel, nil
 }
 
 func (m DefaultDataManager) DeleteChannel(user *model.User, channelId int64) error {

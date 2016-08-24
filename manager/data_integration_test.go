@@ -6,6 +6,7 @@ import (
 	"github.com/stretchr/testify/assert"
 	"github.com/yezooz/null"
 	"testing"
+	"time"
 )
 
 // CHECK
@@ -17,6 +18,14 @@ import (
 func TestDefaultDataManager_Channels(t *testing.T) {
 	setup()
 	defer tearDown()
+
+	var (
+		dm manager.DataManager = &manager.DefaultDataManager{
+			DB: DB,
+		}
+		channels []model.Channel
+		err      error
+	)
 
 	// Insert some test data
 	u1 := model.User{Username: "test_user"}
@@ -31,46 +40,42 @@ func TestDefaultDataManager_Channels(t *testing.T) {
 	DB.Save(&ch1).Save(&ch2).Save(&ch3).Save(&ch4).Save(&ch5)
 
 	// Test
-	var (
-		dm manager.DataManager = &manager.DefaultDataManager{
-			DB: DB,
-		}
-		channels []model.Channel
-		err      error
-	)
-
 	channels, err = dm.Channels(&u1)
 	assert.Nil(t, err)
 	assert.Len(t, channels, 3)
-	//ChannelsAreEqual(t, ch1, channels[0])
-	//ChannelsAreEqual(t, ch2, channels[1])
-	//ChannelsAreEqual(t, ch3, channels[2])
+	ChannelsAreEqual(t, ch1, channels[0])
+	ChannelsAreEqual(t, ch2, channels[1])
+	ChannelsAreEqual(t, ch3, channels[2])
 
 	channels, err = dm.Channels(&u2)
 	assert.Nil(t, err)
 	assert.Len(t, channels, 2)
-	//ChannelsAreEqual(t, ch1, channels[0])
-	//ChannelsAreEqual(t, ch2, channels[1])
+	ChannelsAreEqual(t, ch1, channels[0])
+	ChannelsAreEqual(t, ch2, channels[1])
+}
+
+func TestDefaultDataManager_Channel(t *testing.T) {
+	// TODO
 }
 
 func TestDefaultDataManager_CreateChannel(t *testing.T) {
 	setup()
 	defer tearDown()
 
+	var (
+		dm manager.DataManager = &manager.DefaultDataManager{
+			DB: DB,
+		}
+		channel  *model.Channel
+		channels []model.Channel
+		err      error
+	)
+
 	// Insert some test data
 	u1 := model.User{Username: "test_user"}
 	DB.Save(&u1)
 
 	// Test
-	var (
-		dm manager.DataManager = &manager.DefaultDataManager{
-			DB: DB,
-		}
-		channel  model.Channel
-		channels []model.Channel
-		err      error
-	)
-
 	channel, err = dm.CreateChannel(&u1, "group", "name", nil)
 	channels, err = dm.Channels(&u1)
 
@@ -95,81 +100,103 @@ func TestDefaultDataManager_CreateChannel(t *testing.T) {
 	assert.Equal(t, "description", channel.Description.String)
 }
 
-//func TestDefaultDataManager_UpdateChannel(t *testing.T) {
-//    setup()
-//    defer tearDown()
-//
-//    // Insert some test data
-//    u1 := model.User{Username: "test_user"}
-//    u2 := model.User{Username: "test_user_2"}
-//    DB.Save(&u1).Save(&u2)
-//
-//    service := model.Service{}
-//    DB.First(&service)
-//
-//    sp1 := model.ServiceProfile{UserId: u1.Id, ServiceId: service.Id, Identifier: helpers.RandomString(8), FriendlyName: "John Smith"}
-//
-//    ch1 := model.Channel{GroupName: "u1", Name: "own"}
-//    ch2 := model.Channel{GroupName: "u1", Name: "own", Description: null.StringFrom("description"), ServiceProfileId: null.IntFrom(sp1.Id)}
-//
-//    var (
-//        dm manager.DataManager = &manager.DefaultDataManager{
-//            DB: DB,
-//        }
-//        channel  model.Channel
-//        channels []model.Channel
-//        err      error
-//    )
-//
-//    // Validate test data
-//    channel, err = dm.CreateChannel(&u1, &ch1)
-//    assert.Nil(t, err)
-//    assert.NotNil(t, channel)
-//
-//    channel, err = dm.CreateChannel(&u2, &ch2)
-//    assert.Nil(t, err)
-//    assert.NotNil(t, channel)
-//
-//    channels, err = dm.Channels(&u1)
-//    assert.Len(t, channels, 1)
-//    channels, err = dm.Channels(&u2)
-//    assert.Len(t, channels, 1)
-//
-//    // Test
-//    upCh := &channels[0]
-//    upCh.Name = "new name"
-//    upCh.Description = null.StringFrom("new description")
-//    channel, err = dm.UpdateChannel(&u1, &channels[0])
-//}
+func TestDefaultDataManager_UpdateChannel(t *testing.T) {
+	setup()
+	defer tearDown()
+
+	var (
+		dm manager.DataManager = &manager.DefaultDataManager{
+			DB: DB,
+		}
+		ch1      int64
+		ch2      int64
+		channel  *model.Channel
+		channels []model.Channel
+		err      error
+		desc     string = "description"
+	)
+
+	// Insert some test data
+	u1 := model.User{Username: "test_user"}
+	u2 := model.User{Username: "test_user_2"}
+	DB.Save(&u1).Save(&u2)
+
+	// Validate test data
+	channel, err = dm.CreateChannel(&u1, "group", "name", nil)
+	ch1 = channel.Id
+	assert.Nil(t, err)
+	assert.NotNil(t, channel)
+
+	channel, err = dm.CreateChannel(&u2, "group2", "name2", nil)
+	ch2 = channel.Id
+	assert.Nil(t, err)
+	assert.NotNil(t, channel)
+
+	channels, err = dm.Channels(&u1)
+	assert.Len(t, channels, 1)
+	channels, err = dm.Channels(&u2)
+	assert.Len(t, channels, 1)
+
+	// Test
+	channel, err = dm.UpdateChannel(&u1, ch1, "group33", "name33", &desc)
+	freshChannel, err2 := dm.Channel(&u1, ch1)
+
+	assert.Nil(t, err)
+	assert.Nil(t, err2)
+	assert.Equal(t, "group33", channel.GroupName)
+	assert.Equal(t, "group33", freshChannel.GroupName)
+	assert.Equal(t, "name33", channel.Name)
+	assert.Equal(t, "name33", freshChannel.Name)
+	assert.True(t, channel.Description.Valid)
+	assert.True(t, freshChannel.Description.Valid)
+	assert.Equal(t, desc, channel.Description.String)
+	assert.Equal(t, desc, freshChannel.Description.String)
+
+	channel, err = dm.UpdateChannel(&u2, ch1, "group33", "name33", &desc)
+	assert.NotNil(t, err)
+	assert.Nil(t, channel)
+
+	channel, err = dm.UpdateChannel(&u2, ch2, "group33", "name33", nil)
+	freshChannel, err2 = dm.Channel(&u2, ch2)
+
+	assert.Nil(t, err)
+	assert.Nil(t, err2)
+	assert.Equal(t, "group33", channel.GroupName)
+	assert.Equal(t, "group33", freshChannel.GroupName)
+	assert.Equal(t, "name33", channel.Name)
+	assert.Equal(t, "name33", freshChannel.Name)
+	assert.False(t, channel.Description.Valid)
+	assert.False(t, freshChannel.Description.Valid)
+}
 
 func TestDefaultDataManager_DeleteChannel(t *testing.T) {
-
+	// TODO
 }
 
 // Helpers
-//
-//func ChannelsAreEqual(t *testing.T, a model.Channel, b model.Channel) {
-//	// Round times since Postgres rounds to nearest millisecond
-//	// also convert to UTC to avoid timezone confusion
-//	a.CreatedAt = a.CreatedAt.Round(time.Millisecond).UTC()
-//	b.CreatedAt = b.CreatedAt.Round(time.Millisecond).UTC()
-//	if a.UpdatedAt.Valid {
-//		a.UpdatedAt.Time = a.UpdatedAt.Time.Round(time.Millisecond).UTC()
-//		b.UpdatedAt.Time = b.UpdatedAt.Time.Round(time.Millisecond).UTC()
-//	}
-//
-//	assert.EqualValues(t, a, b)
-//}
-//
-//func PipesAreEqual(t *testing.T, a model.Pipe, b model.Pipe) {
-//	// Round times since Postgres rounds to nearest millisecond
-//	// also convert to UTC to avoid timezone confusion
-//	a.CreatedAt = a.CreatedAt.Round(time.Millisecond).UTC()
-//	b.CreatedAt = b.CreatedAt.Round(time.Millisecond).UTC()
-//	if a.UpdatedAt.Valid {
-//		a.UpdatedAt.Time = a.UpdatedAt.Time.Round(time.Millisecond).UTC()
-//		b.UpdatedAt.Time = b.UpdatedAt.Time.Round(time.Millisecond).UTC()
-//	}
-//
-//	assert.EqualValues(t, a, b)
-//}
+
+func ChannelsAreEqual(t *testing.T, a model.Channel, b model.Channel) {
+	// Round times since Postgres rounds to nearest millisecond
+	// also convert to UTC to avoid timezone confusion
+	a.CreatedAt = a.CreatedAt.Round(time.Millisecond).UTC()
+	b.CreatedAt = b.CreatedAt.Round(time.Millisecond).UTC()
+	if a.UpdatedAt.Valid {
+		a.UpdatedAt.Time = a.UpdatedAt.Time.Round(time.Millisecond).UTC()
+		b.UpdatedAt.Time = b.UpdatedAt.Time.Round(time.Millisecond).UTC()
+	}
+
+	assert.EqualValues(t, a, b)
+}
+
+func PipesAreEqual(t *testing.T, a model.Pipe, b model.Pipe) {
+	// Round times since Postgres rounds to nearest millisecond
+	// also convert to UTC to avoid timezone confusion
+	a.CreatedAt = a.CreatedAt.Round(time.Millisecond).UTC()
+	b.CreatedAt = b.CreatedAt.Round(time.Millisecond).UTC()
+	if a.UpdatedAt.Valid {
+		a.UpdatedAt.Time = a.UpdatedAt.Time.Round(time.Millisecond).UTC()
+		b.UpdatedAt.Time = b.UpdatedAt.Time.Round(time.Millisecond).UTC()
+	}
+
+	assert.EqualValues(t, a, b)
+}
