@@ -39,7 +39,7 @@ func TestDefaultDataManager_Channels(t *testing.T) {
 	ch5 := model.Channel{UserId: null.IntFrom(u2.Id), GroupName: "not_active", Name: "not active channel", IsActive: false, MinRefresh: 300}
 	DB.Save(&ch1).Save(&ch2).Save(&ch3).Save(&ch4).Save(&ch5)
 
-	// Test
+	// Tests for two users, second should see only public channels
 	channels, err = dm.Channels(&u1)
 	assert.Nil(t, err)
 	assert.Len(t, channels, 3)
@@ -55,7 +55,36 @@ func TestDefaultDataManager_Channels(t *testing.T) {
 }
 
 func TestDefaultDataManager_Channel(t *testing.T) {
-	// TODO
+	setup()
+	defer tearDown()
+
+	var (
+		dm manager.DataManager = &manager.DefaultDataManager{
+			DB: DB,
+		}
+		channels []model.Channel
+		err      error
+	)
+
+	// Insert some test data
+	u1 := model.User{Username: "test_user"}
+	DB.Save(&u1)
+
+	ch1 := model.Channel{Cmd: null.StringFrom("reddit --first 10 --sub images"), GroupName: "reddit", Name: "/r/images", IsActive: true, MinRefresh: 300}
+	ch2 := model.Channel{UserId: null.IntFrom(u1.Id), GroupName: "own", Name: "/r/wtf", IsActive: true, MinRefresh: 300}
+	DB.Save(&ch1).Save(&ch2)
+
+	// Test
+	channels, err = dm.Channels(&u1)
+	assert.Nil(t, err)
+	assert.Len(t, channels, 2)
+	ChannelsAreEqual(t, ch1, channels[0])
+	ChannelsAreEqual(t, ch2, channels[1])
+
+	getCh1, err := dm.Channel(&u1, ch1.Id)
+	assert.Nil(t, err)
+	assert.NotNil(t, getCh1)
+	ChannelsAreEqual(t, ch1, *getCh1)
 }
 
 func TestDefaultDataManager_CreateChannel(t *testing.T) {
@@ -137,7 +166,14 @@ func TestDefaultDataManager_UpdateChannel(t *testing.T) {
 	channels, err = dm.Channels(&u2)
 	assert.Len(t, channels, 1)
 
-	// Test
+	// Tests
+
+	// Try to update other user's channel
+	channel, err = dm.UpdateChannel(&u2, ch1, "group33", "name33", &desc)
+	assert.NotNil(t, err)
+	assert.Nil(t, channel)
+
+	// Update channel with description and do fresh GET then compare values
 	channel, err = dm.UpdateChannel(&u1, ch1, "group33", "name33", &desc)
 	freshChannel, err2 := dm.Channel(&u1, ch1)
 
@@ -152,10 +188,7 @@ func TestDefaultDataManager_UpdateChannel(t *testing.T) {
 	assert.Equal(t, desc, channel.Description.String)
 	assert.Equal(t, desc, freshChannel.Description.String)
 
-	channel, err = dm.UpdateChannel(&u2, ch1, "group33", "name33", &desc)
-	assert.NotNil(t, err)
-	assert.Nil(t, channel)
-
+	// Update channel without description and do fresh GET then compare values
 	channel, err = dm.UpdateChannel(&u2, ch2, "group33", "name33", nil)
 	freshChannel, err2 = dm.Channel(&u2, ch2)
 
@@ -170,7 +203,61 @@ func TestDefaultDataManager_UpdateChannel(t *testing.T) {
 }
 
 func TestDefaultDataManager_DeleteChannel(t *testing.T) {
-	// TODO
+	setup()
+	defer tearDown()
+
+	var (
+		dm manager.DataManager = &manager.DefaultDataManager{
+			DB: DB,
+		}
+		ch1      int64
+		channel  *model.Channel
+		channels []model.Channel
+		err      error
+	)
+
+	// Insert some test data
+	u1 := model.User{Username: "test_user"}
+	u2 := model.User{Username: "test_user_2"}
+	DB.Save(&u1).Save(&u2)
+
+	// Validate test data
+	channel, err = dm.CreateChannel(&u1, "group", "name", nil)
+	ch1 = channel.Id
+	assert.Nil(t, err)
+	assert.NotNil(t, channel)
+
+	channel, err = dm.CreateChannel(&u2, "group2", "name2", nil)
+	assert.Nil(t, err)
+	assert.NotNil(t, channel)
+
+	channels, err = dm.Channels(&u1)
+	assert.Len(t, channels, 1)
+	channels, err = dm.Channels(&u2)
+	assert.Len(t, channels, 1)
+
+	// Tests
+
+	// Try to delete other user's channel
+	err = dm.DeleteChannel(&u2, ch1)
+	assert.NotNil(t, err)
+
+	// Try to delete unexisting channel
+	err = dm.DeleteChannel(&u2, 1000)
+	assert.NotNil(t, err)
+
+	// Delete channel and check if it's gone
+	err = dm.DeleteChannel(&u1, ch1)
+	freshChannel, err2 := dm.Channel(&u1, ch1)
+
+	assert.Nil(t, err)
+	assert.Nil(t, freshChannel)
+	assert.NotNil(t, err2)
+
+	channels, err = dm.Channels(&u1)
+	assert.Len(t, channels, 0)
+	channels, err = dm.Channels(&u2)
+	assert.Len(t, channels, 1)
 }
 
 // Helpers
