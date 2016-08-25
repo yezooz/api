@@ -403,11 +403,111 @@ func TestDefaultDataManager_CreatePipe(t *testing.T) {
 }
 
 func TestDefaultDataManager_UpdatePipe(t *testing.T) {
+	setup()
+	defer tearDown()
 
+	var (
+		dm manager.DataManager = &manager.DefaultDataManager{
+			DB: DB,
+		}
+		pipe *model.Pipe
+		err  error
+	)
+
+	// Insert some test data
+	u1 := model.User{Username: "test_user"}
+	u2 := model.User{Username: "test_user_2"}
+	DB.Save(&u1).Save(&u2)
+
+	ch1 := model.Channel{Cmd: null.StringFrom("reddit --first 10 --sub images"), GroupName: "reddit", Name: "/r/images", IsActive: true, MinRefresh: 300}
+	ch2 := model.Channel{Cmd: null.StringFrom("reddit --first 10 --sub wtf"), GroupName: "reddit", Name: "/r/wtf", IsActive: true, MinRefresh: 300}
+	DB.Save(&ch1).Save(&ch2)
+
+	// Tests
+
+	// Create
+	pipe, err = dm.CreatePipe(&u1, "name", []int64{ch1.Id, ch2.Id})
+
+	assert.Nil(t, err, err)
+	assert.NotNil(t, pipe)
+	assert.Equal(t, "name", pipe.GroupName)
+	assert.Equal(t, []int64{ch1.Id, ch2.Id}, []int64(pipe.Channels))
+
+	// Pipe channel not owned by the user
+	pipe, err = dm.UpdatePipe(&u2, ch1.Id, "new name", []int64{ch1.Id})
+
+	assert.Nil(t, pipe, "Cannot pipe some else's channel")
+	assert.NotNil(t, err)
+
+	pipe, err = dm.UpdatePipe(&u1, ch1.Id, "new name", []int64{ch1.Id})
+
+	assert.Nil(t, err, err)
+	assert.NotNil(t, pipe)
+	assert.Equal(t, "new name", pipe.GroupName)
+	assert.Equal(t, []int64{ch1.Id}, []int64(pipe.Channels))
 }
 
 func TestDefaultDataManager_DeletePipe(t *testing.T) {
+	setup()
+	defer tearDown()
 
+	var (
+		dm manager.DataManager = &manager.DefaultDataManager{
+			DB: DB,
+		}
+		pipes []model.Pipe
+		err   error
+	)
+
+	// Insert some test data
+	u1 := model.User{Username: "test_user"}
+	u2 := model.User{Username: "test_user_2"}
+	DB.Save(&u1).Save(&u2)
+
+	ch1 := model.Channel{Cmd: null.StringFrom("reddit --first 10 --sub images"), GroupName: "reddit", Name: "/r/images", IsActive: true, MinRefresh: 300}
+	ch2 := model.Channel{Cmd: null.StringFrom("reddit --first 10 --sub wtf"), GroupName: "reddit", Name: "/r/wtf", IsActive: true, MinRefresh: 300}
+	DB.Save(&ch1).Save(&ch2)
+
+	p1 := model.Pipe{UserId: u1.Id, Channels: []int64{ch1.Id, ch2.Id}, GroupName: "group", IsActive: true, IsHidden: false}
+	p2 := model.Pipe{UserId: u2.Id, Channels: []int64{ch2.Id}, GroupName: "group", IsActive: true, IsHidden: false}
+	DB.Save(&p1).Save(&p2)
+
+	// Check test data
+	pipes, err = dm.Pipes(&u1)
+	assert.Nil(t, err, err)
+	assert.Len(t, pipes, 1)
+	PipesAreEqual(t, p1, pipes[0])
+
+	pipes, err = dm.Pipes(&u2)
+	assert.Nil(t, err, err)
+	assert.Len(t, pipes, 1)
+	PipesAreEqual(t, p2, pipes[0])
+
+	// Test
+
+	// Try to delete some else's pipe
+	err = dm.DeletePipe(&u1, p2.Id)
+	assert.NotNil(t, err)
+
+	pipes, err = dm.Pipes(&u1)
+	assert.Nil(t, err, err)
+	assert.Len(t, pipes, 1)
+
+	pipes, err = dm.Pipes(&u2)
+	assert.Nil(t, err, err)
+	assert.Len(t, pipes, 1)
+
+	// Delete my pipe
+	err = dm.DeletePipe(&u1, p1.Id)
+	assert.Nil(t, err)
+
+	pipes, err = dm.Pipes(&u1)
+	assert.Nil(t, err, err)
+	assert.Len(t, pipes, 0)
+
+	pipes, err = dm.Pipes(&u2)
+	assert.Nil(t, err, err)
+	assert.Len(t, pipes, 1)
 }
 
 // Helpers

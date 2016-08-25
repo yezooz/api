@@ -142,21 +142,8 @@ func (m DefaultDataManager) Pipe(user *model.User, pipeId int64) (*model.Pipe, e
 }
 
 func (m DefaultDataManager) CreatePipe(user *model.User, groupName string, channelIds []int64) (*model.Pipe, error) {
-	// Check channels
-	for _, channelId := range channelIds {
-		channel := model.Channel{}
-		if db := m.DB.First(&channel, channelId); db.Error != nil {
-			return nil, errors.New(fmt.Sprintf("Channel %d doesn't exist", channelId))
-		}
-
-		if !channel.UserId.Valid {
-			// It's OK to pipe public channels
-			continue
-		}
-
-		if channel.UserId.Int64 != user.Id {
-			return nil, errors.New(fmt.Sprintf("Channel %d doesn't belong to user %d", channelId, user.Id))
-		}
+	if err := m.checkChannelValidity(user, channelIds); err != nil {
+		return nil, err
 	}
 
 	pipe := model.Pipe{
@@ -175,9 +162,64 @@ func (m DefaultDataManager) CreatePipe(user *model.User, groupName string, chann
 }
 
 func (m DefaultDataManager) UpdatePipe(user *model.User, pipeId int64, groupName string, channelIds []int64) (*model.Pipe, error) {
-	panic("Not implemented")
+	if err := m.checkChannelValidity(user, channelIds); err != nil {
+		return nil, err
+	}
+
+	pipe := model.Pipe{}
+
+	if db := m.DB.Find(&pipe, pipeId); db.Error != nil {
+		return nil, errors.New("Failed to load pipe")
+	}
+
+	if user.Id != pipe.UserId {
+		return nil, errors.New("Pipe doesn't belong to the user")
+	}
+
+	pipe.GroupName = groupName
+	pipe.Channels = channelIds
+
+	if db := m.DB.Save(&pipe); db.Error != nil {
+		return nil, db.Error
+	}
+
+	return &pipe, nil
 }
 
 func (m DefaultDataManager) DeletePipe(user *model.User, pipeId int64) error {
-	panic("Not implemented")
+	pipe := model.Pipe{}
+
+	if db := m.DB.Find(&pipe, pipeId); db.Error != nil {
+		return errors.New("Failed to load pipe")
+	}
+
+	if user.Id != pipe.UserId {
+		return errors.New("Pipe doesn't belong to the user")
+	}
+
+	if db := m.DB.Delete(&pipe); db.Error != nil {
+		return db.Error
+	}
+
+	return nil
+}
+
+func (m DefaultDataManager) checkChannelValidity(user *model.User, channels []int64) error {
+	for _, channelId := range channels {
+		channel := model.Channel{}
+		if db := m.DB.First(&channel, channelId); db.Error != nil {
+			return errors.New(fmt.Sprintf("Channel %d doesn't exist", channelId))
+		}
+
+		if !channel.UserId.Valid {
+			// It's OK to pipe public channels
+			continue
+		}
+
+		if channel.UserId.Int64 != user.Id {
+			return errors.New(fmt.Sprintf("Channel %d doesn't belong to user %d", channelId, user.Id))
+		}
+	}
+
+	return nil
 }
