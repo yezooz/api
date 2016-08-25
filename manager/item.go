@@ -7,12 +7,12 @@ import (
 )
 
 type DefaultItemManager struct {
-	DB *gorm.DB
+	db *gorm.DB
 }
 
 func NewDefaultItemManager() DataManager {
 	return &DefaultItemManager{
-		DB: postgres.NewPostgres(),
+		db: postgres.NewPostgres(),
 	}
 }
 

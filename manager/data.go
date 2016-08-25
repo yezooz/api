@@ -11,12 +11,12 @@ import (
 )
 
 type DefaultDataManager struct {
-	DB *gorm.DB
+	db *gorm.DB
 }
 
 func NewDefaultDataManager() DataManager {
 	return &DefaultDataManager{
-		DB: postgres.NewPostgres(),
+		db: postgres.NewPostgres(),
 	}
 }
 
@@ -30,7 +30,7 @@ func (m DefaultDataManager) Channels(user *model.User) ([]model.Channel, error) 
 		query = "(user_id = ? OR user_id IS NULL) AND is_active = TRUE AND is_hidden = FALSE"
 	}
 
-	if db := m.DB.Where(query, user.Id).Order("created_at").Find(&channels); db.Error != nil {
+	if db := m.db.Where(query, user.Id).Order("created_at").Find(&channels); db.Error != nil {
 		return nil, db.Error
 	}
 
@@ -39,7 +39,7 @@ func (m DefaultDataManager) Channels(user *model.User) ([]model.Channel, error) 
 
 func (m DefaultDataManager) Channel(user *model.User, channelId int64) (*model.Channel, error) {
 	channel := model.Channel{}
-	if db := m.DB.First(&channel, channelId); db.Error != nil {
+	if db := m.db.First(&channel, channelId); db.Error != nil {
 		return nil, db.Error
 	}
 	return &channel, nil
@@ -55,7 +55,7 @@ func (m DefaultDataManager) CreateChannel(user *model.User, groupName string, na
 		IsHidden:    false,
 	}
 
-	if db := m.DB.Save(&channel); db.Error != nil {
+	if db := m.db.Save(&channel); db.Error != nil {
 		return nil, db.Error
 	}
 
@@ -65,7 +65,7 @@ func (m DefaultDataManager) CreateChannel(user *model.User, groupName string, na
 func (m DefaultDataManager) UpdateChannel(user *model.User, channelId int64, groupName string, name string, description *string) (*model.Channel, error) {
 	channel := model.Channel{}
 
-	if db := m.DB.Find(&channel, channelId); db.Error != nil {
+	if db := m.db.Find(&channel, channelId); db.Error != nil {
 		return nil, errors.New("Failed to load channel")
 	}
 
@@ -77,7 +77,7 @@ func (m DefaultDataManager) UpdateChannel(user *model.User, channelId int64, gro
 	channel.Name = name
 	channel.Description = null.StringFromPtr(description)
 
-	if db := m.DB.Save(&channel); db.Error != nil {
+	if db := m.db.Save(&channel); db.Error != nil {
 		return nil, db.Error
 	}
 
@@ -87,7 +87,7 @@ func (m DefaultDataManager) UpdateChannel(user *model.User, channelId int64, gro
 func (m DefaultDataManager) DeleteChannel(user *model.User, channelId int64) error {
 	channel := model.Channel{}
 
-	if db := m.DB.Find(&channel, channelId); db.Error != nil {
+	if db := m.db.Find(&channel, channelId); db.Error != nil {
 		return errors.New("Failed to load channel")
 	}
 
@@ -95,7 +95,7 @@ func (m DefaultDataManager) DeleteChannel(user *model.User, channelId int64) err
 		return errors.New("Channel doesn't belong to the user")
 	}
 
-	if db := m.DB.Delete(&channel); db.Error != nil {
+	if db := m.db.Delete(&channel); db.Error != nil {
 		return db.Error
 	}
 
@@ -109,7 +109,7 @@ func (m DefaultDataManager) Pipes(user *model.User) ([]model.Pipe, error) {
 		return pipes, errors.New("User cannot be null")
 	}
 
-	if db := m.DB.Where("user_id = ? AND is_active = TRUE and is_hidden = FALSE", user.Id).Order("created_at").Find(&pipes); db.Error != nil {
+	if db := m.db.Where("user_id = ? AND is_active = TRUE and is_hidden = FALSE", user.Id).Order("created_at").Find(&pipes); db.Error != nil {
 		return pipes, db.Error
 	}
 
@@ -122,7 +122,7 @@ func (m DefaultDataManager) Pipe(user *model.User, pipeId int64) (*model.Pipe, e
 	}
 
 	pipe := model.Pipe{}
-	if db := m.DB.First(&pipe, pipeId); db.Error != nil {
+	if db := m.db.First(&pipe, pipeId); db.Error != nil {
 		return nil, db.Error
 	}
 
@@ -154,7 +154,7 @@ func (m DefaultDataManager) CreatePipe(user *model.User, groupName string, chann
 		IsHidden:  false,
 	}
 
-	if db := m.DB.Save(&pipe); db.Error != nil {
+	if db := m.db.Save(&pipe); db.Error != nil {
 		return nil, db.Error
 	}
 
@@ -168,7 +168,7 @@ func (m DefaultDataManager) UpdatePipe(user *model.User, pipeId int64, groupName
 
 	pipe := model.Pipe{}
 
-	if db := m.DB.Find(&pipe, pipeId); db.Error != nil {
+	if db := m.db.Find(&pipe, pipeId); db.Error != nil {
 		return nil, errors.New("Failed to load pipe")
 	}
 
@@ -179,7 +179,7 @@ func (m DefaultDataManager) UpdatePipe(user *model.User, pipeId int64, groupName
 	pipe.GroupName = groupName
 	pipe.Channels = channelIds
 
-	if db := m.DB.Save(&pipe); db.Error != nil {
+	if db := m.db.Save(&pipe); db.Error != nil {
 		return nil, db.Error
 	}
 
@@ -189,7 +189,7 @@ func (m DefaultDataManager) UpdatePipe(user *model.User, pipeId int64, groupName
 func (m DefaultDataManager) DeletePipe(user *model.User, pipeId int64) error {
 	pipe := model.Pipe{}
 
-	if db := m.DB.Find(&pipe, pipeId); db.Error != nil {
+	if db := m.db.Find(&pipe, pipeId); db.Error != nil {
 		return errors.New("Failed to load pipe")
 	}
 
@@ -197,7 +197,7 @@ func (m DefaultDataManager) DeletePipe(user *model.User, pipeId int64) error {
 		return errors.New("Pipe doesn't belong to the user")
 	}
 
-	if db := m.DB.Delete(&pipe); db.Error != nil {
+	if db := m.db.Delete(&pipe); db.Error != nil {
 		return db.Error
 	}
 
@@ -207,7 +207,7 @@ func (m DefaultDataManager) DeletePipe(user *model.User, pipeId int64) error {
 func (m DefaultDataManager) checkChannelValidity(user *model.User, channels []int64) error {
 	for _, channelId := range channels {
 		channel := model.Channel{}
-		if db := m.DB.First(&channel, channelId); db.Error != nil {
+		if db := m.db.First(&channel, channelId); db.Error != nil {
 			return errors.New(fmt.Sprintf("Channel %d doesn't exist", channelId))
 		}
 

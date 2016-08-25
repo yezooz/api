@@ -7,9 +7,16 @@ import (
 	"os"
 )
 
-func TestDBConnection() *gorm.DB {
-	db, err := gorm.Open("postgres", "host=localhost user=epic password=epic dbname=epic_glue_test sslmode=disable port=5433")
+func TestDBConnection(dbNameSuffix string) *gorm.DB {
+	dbName := fmt.Sprintf("epicglue_test_%s", dbNameSuffix)
 
+	db, err := gorm.Open("postgres", fmt.Sprintf("host=localhost user=epic password=epic sslmode=disable port=5433", dbNameSuffix))
+	if err != nil {
+		panic(fmt.Sprintf("No error should happen when connecting to test database, but got err=%+v", err))
+	}
+	db.DB().Exec(fmt.Sprintf("CREATE DATABSE %s OWNER epic", dbName))
+
+	db, err = gorm.Open("postgres", fmt.Sprintf("host=localhost user=epic password=epic dbname=%s sslmode=disable port=5433", dbName))
 	if err != nil {
 		panic(fmt.Sprintf("No error should happen when connecting to test database, but got err=%+v", err))
 	}

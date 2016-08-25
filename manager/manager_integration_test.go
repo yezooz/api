@@ -1191,13 +1191,12 @@ INSERT INTO public.service (id, name, short_name, description, is_visible, creat
 INSERT INTO public.service (id, name, short_name, description, is_visible, created_at, updated_at, category_id, is_locked) VALUES (4, 'Product Hunt', 'product_hunt', '', true, '2015-05-09 14:26:19.239889 +02:00', '2016-05-28 06:53:53.916509 +02:00', 2, false);
 INSERT INTO public.service (id, name, short_name, description, is_visible, created_at, updated_at, category_id, is_locked) VALUES (1, 'Instagram', 'instagram', '', false, '2015-05-09 13:05:47.682286 +02:00', '2016-05-29 08:11:26.431342 +02:00', 3, true);
 
-
-    `
+`
 )
 
-func getDB() *gorm.DB {
+func getDB(dbNameSuffix string) *gorm.DB {
 	if DB == nil {
-		DB = test_helper.TestDBConnection()
+		DB = test_helper.TestDBConnection(dbNameSuffix)
 		runMigrations()
 	}
 
@@ -1238,11 +1237,16 @@ func runMigrations() {
 	DB.Exec(schema)
 }
 
-func setup() {
-	getDB()
+func setup(suffix string) {
+	getDB(suffix)
 }
 
-func tearDown() {
+func tearDown(suffix string) {
+	if db := DB.Exec("DROP DATABASE epicglue_test_" + suffix); db.Error != nil {
+		fmt.Println(db.Error.Error())
+		return
+	}
+
 	DB.Close()
 	DB = nil
 }

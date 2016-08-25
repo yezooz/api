@@ -7,12 +7,12 @@ import (
 )
 
 type DefaultSearchManager struct {
-	ES *elasticsearch.Elasticsearch
+	es *elasticsearch.Elasticsearch
 }
 
 func NewDefaultSearchManager() DataManager {
 	return &DefaultSearchManager{
-		ES: elasticsearch.NewElasticsearch(),
+		es: elasticsearch.NewElasticsearch(),
 	}
 }
 

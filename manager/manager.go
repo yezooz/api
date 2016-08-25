@@ -1,9 +1,12 @@
 package manager
 
 import (
+	"bitbucket.org/epicglue/api/connection/database/postgres"
+	"bitbucket.org/epicglue/api/connection/index/elasticsearch"
 	"bitbucket.org/epicglue/api/item/data_source"
 	"bitbucket.org/epicglue/api/model"
 	"github.com/dogenzaka/go-iap/appstore"
+	"github.com/jinzhu/gorm"
 )
 
 type DataManager interface {
@@ -58,4 +61,63 @@ type PaymentManager interface {
 
 type FeedbackManager interface {
 	Create(string, *model.User) error
+}
+
+type Manager struct {
+	data     DataManager
+	search   SearchManager
+	item     ItemManager
+	media    MediaManager
+	service  ServiceManager
+	stat     StatManager
+	user     UserManager
+	payment  PaymentManager
+	feedback FeedbackManager
+
+	db *gorm.DB
+	es *elasticsearch.Elasticsearch
+}
+
+func NewManager() *Manager {
+	return &Manager{
+		db: postgres.NewPostgres(),
+		es: elasticsearch.NewElasticsearch(),
+	}
+}
+
+func NewManagerWithConnectors(db *gorm.DB, es *elasticsearch.Elasticsearch) *Manager {
+	return &Manager{
+		db: db,
+		es: es,
+	}
+}
+
+func (m *Manager) Data() DataManager {
+	if m.data == nil {
+		m.data = DefaultDataManager{
+			db: m.db,
+		}
+	}
+
+	return m.data
+}
+
+func (m *Manager) Search() SearchManager {
+	if m.search == nil {
+		m.search = DefaultSearchManager{
+			es: m.es,
+		}
+	}
+
+	return m.data
+}
+
+func (m *Manager) Item() ItemManager {
+	if m.item == nil {
+		m.item = DefaultItemManager{
+			db: m.db,
+		}
+	}
+
+	return m.item
 }
