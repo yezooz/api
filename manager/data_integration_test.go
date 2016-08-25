@@ -14,6 +14,8 @@ import (
 
 // TODO: test sending null user where it's mandatory
 
+// TODO: move common parts
+
 func TestDefaultDataManager_Channels(t *testing.T) {
 	setup()
 	defer tearDown()

@@ -20,11 +20,14 @@ type DataManager interface {
 	DeletePipe(user *model.User, pipeId int64) error
 }
 
-type ItemManager interface {
+type SearchManager interface {
 	Search(*data_source.DataSource) ([]*model.Item, error)
-	Add(*model.Item) error
-	Update(*model.Item) error
-	Delete(*model.Item) error
+}
+
+type ItemManager interface {
+	Add(*model.User, *model.Item) (*model.Item, error)
+	Update(*model.User, int64, *model.Item) (*model.Item, error)
+	Delete(*model.User, int64) error
 }
 
 type MediaManager interface {
