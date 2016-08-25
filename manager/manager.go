@@ -14,8 +14,9 @@ type DataManager interface {
 	DeleteChannel(user *model.User, channelId int64) error
 
 	Pipes(*model.User) ([]model.Pipe, error)
-	CreatePipe(user *model.User, groupName string, channelIds []int64) (model.Pipe, error)
-	UpdatePipe(user *model.User, pipeId int64, groupName string, channelIds []int64) (model.Pipe, error)
+	Pipe(user *model.User, pipeId int64) (*model.Pipe, error)
+	CreatePipe(user *model.User, groupName string, channelIds []int64) (*model.Pipe, error)
+	UpdatePipe(user *model.User, pipeId int64, groupName string, channelIds []int64) (*model.Pipe, error)
 	DeletePipe(user *model.User, pipeId int64) error
 }
 

@@ -30,27 +30,3 @@ type Channel struct {
 func (c Channel) TableName() string {
 	return "channel"
 }
-
-//func (c Channel) User() *User {
-//    if !c.UserId.Valid {
-//        return nil
-//    }
-//
-//    user := User{}
-//    if db := postgres.NewPostgres().First(&user, c.UserId.Int64); db.Error != nil {
-//        log.Error(c.UserId.Int64)
-//        log.Error(db.Error)
-//        return nil
-//    }
-//    return &user
-//}
-//
-//func (c Channel) ServiceProfile() *ServiceProfile  {
-//    if !c.ServiceProfileId.Valid {
-//        return nil
-//    }
-//
-//    sp := ServiceProfile{}
-//    postgres.NewPostgres().First(&sp, c.ServiceProfileId.Int64)
-//    return &sp
-//}

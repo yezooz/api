@@ -3,7 +3,9 @@ package manager
 import (
 	"bitbucket.org/epicglue/api/connection/database/postgres"
 	"bitbucket.org/epicglue/api/model"
+	"fmt"
 	"github.com/jinzhu/gorm"
+	"github.com/lib/pq"
 	"github.com/pkg/errors"
 	"github.com/yezooz/null"
 )
@@ -28,7 +30,7 @@ func (m DefaultDataManager) Channels(user *model.User) ([]model.Channel, error) 
 		query = "(user_id = ? OR user_id IS NULL) AND is_active = TRUE AND is_hidden = FALSE"
 	}
 
-	if db := m.DB.Where(query, user.Id).Find(&channels); db.Error != nil {
+	if db := m.DB.Where(query, user.Id).Order("created_at").Find(&channels); db.Error != nil {
 		return nil, db.Error
 	}
 
@@ -107,18 +109,72 @@ func (m DefaultDataManager) Pipes(user *model.User) ([]model.Pipe, error) {
 		return pipes, errors.New("User cannot be null")
 	}
 
-	if db := m.DB.Where("user_id = ? AND is_active = TRUE and is_hidden = FALSE", user.Id).Find(&pipes); db.Error != nil {
-		return nil, db.Error
+	if db := m.DB.Where("user_id = ? AND is_active = TRUE and is_hidden = FALSE", user.Id).Order("created_at").Find(&pipes); db.Error != nil {
+		return pipes, db.Error
 	}
 
 	return pipes, nil
 }
 
-func (m DefaultDataManager) CreatePipe(user *model.User, groupName string, channelIds []int64) (model.Pipe, error) {
-	panic("Not implemented")
+func (m DefaultDataManager) Pipe(user *model.User, pipeId int64) (*model.Pipe, error) {
+	if user == nil {
+		return nil, errors.New("User cannot be null")
+	}
+
+	pipe := model.Pipe{}
+	if db := m.DB.First(&pipe, pipeId); db.Error != nil {
+		return nil, db.Error
+	}
+
+	if pipe.UserId != user.Id {
+		return nil, errors.New("Invalid user")
+	}
+
+	if !pipe.IsActive {
+		return nil, errors.New("Pipe is not active")
+	}
+
+	if pipe.IsHidden {
+		return nil, errors.New("Pipe cannot be hidden")
+	}
+
+	return &pipe, nil
 }
 
-func (m DefaultDataManager) UpdatePipe(user *model.User, pipeId int64, groupName string, channelIds []int64) (model.Pipe, error) {
+func (m DefaultDataManager) CreatePipe(user *model.User, groupName string, channelIds []int64) (*model.Pipe, error) {
+	// Check channels
+	for _, channelId := range channelIds {
+		channel := model.Channel{}
+		if db := m.DB.First(&channel, channelId); db.Error != nil {
+			return nil, errors.New(fmt.Sprintf("Channel %d doesn't exist", channelId))
+		}
+
+		if !channel.UserId.Valid {
+			// It's OK to pipe public channels
+			continue
+		}
+
+		if channel.UserId.Int64 != user.Id {
+			return nil, errors.New(fmt.Sprintf("Channel %d doesn't belong to user %d", channelId, user.Id))
+		}
+	}
+
+	pipe := model.Pipe{
+		UserId:    user.Id,
+		Channels:  pq.Int64Array(channelIds),
+		GroupName: groupName,
+		IsActive:  true,
+		IsHidden:  false,
+	}
+
+	if db := m.DB.Save(&pipe); db.Error != nil {
+		return nil, db.Error
+	}
+
+	return &pipe, nil
+}
+
+func (m DefaultDataManager) UpdatePipe(user *model.User, pipeId int64, groupName string, channelIds []int64) (*model.Pipe, error) {
 	panic("Not implemented")
 }
 

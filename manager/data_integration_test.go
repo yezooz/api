@@ -9,12 +9,11 @@ import (
 	"time"
 )
 
-// CHECK
-// data
-// built objects
-
 // TODO: make tests parallelable
 //       create ad-hoc databases?
+
+// TODO: test sending null user where it's mandatory
+
 func TestDefaultDataManager_Channels(t *testing.T) {
 	setup()
 	defer tearDown()
@@ -41,14 +40,14 @@ func TestDefaultDataManager_Channels(t *testing.T) {
 
 	// Tests for two users, second should see only public channels
 	channels, err = dm.Channels(&u1)
-	assert.Nil(t, err)
+	assert.Nil(t, err, err)
 	assert.Len(t, channels, 3)
 	ChannelsAreEqual(t, ch1, channels[0])
 	ChannelsAreEqual(t, ch2, channels[1])
 	ChannelsAreEqual(t, ch3, channels[2])
 
 	channels, err = dm.Channels(&u2)
-	assert.Nil(t, err)
+	assert.Nil(t, err, err)
 	assert.Len(t, channels, 2)
 	ChannelsAreEqual(t, ch1, channels[0])
 	ChannelsAreEqual(t, ch2, channels[1])
@@ -76,13 +75,13 @@ func TestDefaultDataManager_Channel(t *testing.T) {
 
 	// Test
 	channels, err = dm.Channels(&u1)
-	assert.Nil(t, err)
+	assert.Nil(t, err, err)
 	assert.Len(t, channels, 2)
 	ChannelsAreEqual(t, ch1, channels[0])
 	ChannelsAreEqual(t, ch2, channels[1])
 
 	getCh1, err := dm.Channel(&u1, ch1.Id)
-	assert.Nil(t, err)
+	assert.Nil(t, err, err)
 	assert.NotNil(t, getCh1)
 	ChannelsAreEqual(t, ch1, *getCh1)
 }
@@ -108,7 +107,7 @@ func TestDefaultDataManager_CreateChannel(t *testing.T) {
 	channel, err = dm.CreateChannel(&u1, "group", "name", nil)
 	channels, err = dm.Channels(&u1)
 
-	assert.Nil(t, err)
+	assert.Nil(t, err, err)
 	assert.Len(t, channels, 1)
 	assert.True(t, channel.UserId.Valid)
 	assert.Equal(t, channel.UserId.Int64, u1.Id)
@@ -123,7 +122,7 @@ func TestDefaultDataManager_CreateChannel(t *testing.T) {
 	channel, err = dm.CreateChannel(&u1, "group", "name2", &desc)
 	channels, err = dm.Channels(&u1)
 
-	assert.Nil(t, err)
+	assert.Nil(t, err, err)
 	assert.Len(t, channels, 2)
 	assert.True(t, channel.Description.Valid)
 	assert.Equal(t, "description", channel.Description.String)
@@ -153,12 +152,12 @@ func TestDefaultDataManager_UpdateChannel(t *testing.T) {
 	// Validate test data
 	channel, err = dm.CreateChannel(&u1, "group", "name", nil)
 	ch1 = channel.Id
-	assert.Nil(t, err)
+	assert.Nil(t, err, err)
 	assert.NotNil(t, channel)
 
 	channel, err = dm.CreateChannel(&u2, "group2", "name2", nil)
 	ch2 = channel.Id
-	assert.Nil(t, err)
+	assert.Nil(t, err, err)
 	assert.NotNil(t, channel)
 
 	channels, err = dm.Channels(&u1)
@@ -177,7 +176,7 @@ func TestDefaultDataManager_UpdateChannel(t *testing.T) {
 	channel, err = dm.UpdateChannel(&u1, ch1, "group33", "name33", &desc)
 	freshChannel, err2 := dm.Channel(&u1, ch1)
 
-	assert.Nil(t, err)
+	assert.Nil(t, err, err)
 	assert.Nil(t, err2)
 	assert.Equal(t, "group33", channel.GroupName)
 	assert.Equal(t, "group33", freshChannel.GroupName)
@@ -192,7 +191,7 @@ func TestDefaultDataManager_UpdateChannel(t *testing.T) {
 	channel, err = dm.UpdateChannel(&u2, ch2, "group33", "name33", nil)
 	freshChannel, err2 = dm.Channel(&u2, ch2)
 
-	assert.Nil(t, err)
+	assert.Nil(t, err, err)
 	assert.Nil(t, err2)
 	assert.Equal(t, "group33", channel.GroupName)
 	assert.Equal(t, "group33", freshChannel.GroupName)
@@ -224,11 +223,11 @@ func TestDefaultDataManager_DeleteChannel(t *testing.T) {
 	// Validate test data
 	channel, err = dm.CreateChannel(&u1, "group", "name", nil)
 	ch1 = channel.Id
-	assert.Nil(t, err)
+	assert.Nil(t, err, err)
 	assert.NotNil(t, channel)
 
 	channel, err = dm.CreateChannel(&u2, "group2", "name2", nil)
-	assert.Nil(t, err)
+	assert.Nil(t, err, err)
 	assert.NotNil(t, channel)
 
 	channels, err = dm.Channels(&u1)
@@ -250,7 +249,7 @@ func TestDefaultDataManager_DeleteChannel(t *testing.T) {
 	err = dm.DeleteChannel(&u1, ch1)
 	freshChannel, err2 := dm.Channel(&u1, ch1)
 
-	assert.Nil(t, err)
+	assert.Nil(t, err, err)
 	assert.Nil(t, freshChannel)
 	assert.NotNil(t, err2)
 
@@ -258,6 +257,157 @@ func TestDefaultDataManager_DeleteChannel(t *testing.T) {
 	assert.Len(t, channels, 0)
 	channels, err = dm.Channels(&u2)
 	assert.Len(t, channels, 1)
+}
+
+func TestDefaultDataManager_Pipes(t *testing.T) {
+	setup()
+	defer tearDown()
+
+	var (
+		dm manager.DataManager = &manager.DefaultDataManager{
+			DB: DB,
+		}
+		pipes []model.Pipe
+		err   error
+	)
+
+	// Insert some test data
+	u1 := model.User{Username: "test_user"}
+	u2 := model.User{Username: "test_user_2"}
+	DB.Save(&u1).Save(&u2)
+
+	ch1 := model.Channel{Cmd: null.StringFrom("reddit --first 10 --sub images"), GroupName: "reddit", Name: "/r/images", IsActive: true, MinRefresh: 300}
+	ch2 := model.Channel{Cmd: null.StringFrom("reddit --first 10 --sub wtf"), GroupName: "reddit", Name: "/r/wtf", IsActive: true, MinRefresh: 300}
+	ch3 := model.Channel{UserId: null.IntFrom(u1.Id), GroupName: "own", Name: "/r/wtf", IsActive: true, MinRefresh: 300}
+	ch4 := model.Channel{GroupName: "hidden", Name: "hidden channel", IsActive: true, IsHidden: true, MinRefresh: 300}
+	ch5 := model.Channel{UserId: null.IntFrom(u2.Id), GroupName: "not_active", Name: "not active channel", IsActive: false, MinRefresh: 300}
+	DB.Save(&ch1).Save(&ch2).Save(&ch3).Save(&ch4).Save(&ch5)
+
+	p1 := model.Pipe{UserId: u1.Id, Channels: []int64{ch1.Id, ch2.Id}, GroupName: "group", IsActive: true, IsHidden: false}
+	p2 := model.Pipe{UserId: u1.Id, Channels: []int64{ch1.Id}, GroupName: "group", IsActive: true, IsHidden: false}
+	p3 := model.Pipe{UserId: u1.Id, Channels: []int64{ch1.Id}, GroupName: "group", IsActive: false, IsHidden: false}
+	p4 := model.Pipe{UserId: u1.Id, Channels: []int64{ch1.Id}, GroupName: "group", IsActive: true, IsHidden: true}
+	p5 := model.Pipe{UserId: u2.Id, Channels: []int64{ch4.Id, ch5.Id}, GroupName: "group", IsActive: true, IsHidden: false}
+	DB.Save(&p1).Save(&p2).Save(&p3).Save(&p4).Save(&p5)
+
+	// Tests for two users
+	pipes, err = dm.Pipes(&u1)
+	assert.Nil(t, err, err)
+	assert.Len(t, pipes, 2)
+	PipesAreEqual(t, p1, pipes[0])
+	PipesAreEqual(t, p2, pipes[1])
+
+	pipes, err = dm.Pipes(&u2)
+	assert.Nil(t, err, err)
+	assert.Len(t, pipes, 1)
+	PipesAreEqual(t, p5, pipes[0])
+}
+
+func TestDefaultDataManager_Pipe(t *testing.T) {
+	setup()
+	defer tearDown()
+
+	var (
+		dm manager.DataManager = &manager.DefaultDataManager{
+			DB: DB,
+		}
+		pipe *model.Pipe
+		err  error
+	)
+
+	// Insert some test data
+	u1 := model.User{Username: "test_user"}
+	u2 := model.User{Username: "test_user_2"}
+	DB.Save(&u1).Save(&u2)
+
+	ch1 := model.Channel{Cmd: null.StringFrom("reddit --first 10 --sub images"), GroupName: "reddit", Name: "/r/images", IsActive: true, MinRefresh: 300}
+	ch2 := model.Channel{Cmd: null.StringFrom("reddit --first 10 --sub wtf"), GroupName: "reddit", Name: "/r/wtf", IsActive: true, MinRefresh: 300}
+	ch3 := model.Channel{UserId: null.IntFrom(u1.Id), GroupName: "own", Name: "/r/wtf", IsActive: true, MinRefresh: 300}
+	ch4 := model.Channel{GroupName: "hidden", Name: "hidden channel", IsActive: true, IsHidden: true, MinRefresh: 300}
+	ch5 := model.Channel{UserId: null.IntFrom(u2.Id), GroupName: "not_active", Name: "not active channel", IsActive: false, MinRefresh: 300}
+	DB.Save(&ch1).Save(&ch2).Save(&ch3).Save(&ch4).Save(&ch5)
+
+	p1 := model.Pipe{UserId: u1.Id, Channels: []int64{ch1.Id, ch2.Id}, GroupName: "group", IsActive: true, IsHidden: false}
+	p2 := model.Pipe{UserId: u1.Id, Channels: []int64{ch1.Id}, GroupName: "group", IsActive: false, IsHidden: false}
+	p3 := model.Pipe{UserId: u1.Id, Channels: []int64{ch1.Id}, GroupName: "group", IsActive: true, IsHidden: true}
+	p4 := model.Pipe{UserId: u2.Id, Channels: []int64{ch4.Id, ch5.Id}, GroupName: "group", IsActive: true, IsHidden: false}
+	DB.Save(&p1).Save(&p2).Save(&p3).Save(&p4)
+
+	// Tests
+	pipe, err = dm.Pipe(&u1, p1.Id)
+	assert.Nil(t, err, err)
+	PipesAreEqual(t, p1, *pipe)
+
+	pipe, err = dm.Pipe(&u1, p2.Id)
+	assert.NotNil(t, err)
+	assert.Nil(t, pipe)
+
+	pipe, err = dm.Pipe(&u1, p3.Id)
+	assert.NotNil(t, err)
+	assert.Nil(t, pipe)
+
+	pipe, err = dm.Pipe(&u1, p4.Id)
+	assert.NotNil(t, err)
+	assert.Nil(t, pipe)
+
+	pipe, err = dm.Pipe(&u2, p4.Id)
+	assert.Nil(t, err, err)
+	PipesAreEqual(t, p4, *pipe)
+}
+
+func TestDefaultDataManager_CreatePipe(t *testing.T) {
+	setup()
+	defer tearDown()
+
+	var (
+		dm manager.DataManager = &manager.DefaultDataManager{
+			DB: DB,
+		}
+		pipes []model.Pipe
+		pipe  *model.Pipe
+		err   error
+	)
+
+	// Insert some test data
+	u1 := model.User{Username: "test_user"}
+	u2 := model.User{Username: "test_user_2"}
+	DB.Save(&u1).Save(&u2)
+
+	ch1 := model.Channel{Cmd: null.StringFrom("reddit --first 10 --sub images"), GroupName: "reddit", Name: "/r/images", IsActive: true, MinRefresh: 300}
+	ch2 := model.Channel{Cmd: null.StringFrom("reddit --first 10 --sub wtf"), GroupName: "reddit", Name: "/r/wtf", IsActive: true, MinRefresh: 300}
+	ch3 := model.Channel{UserId: null.IntFrom(u1.Id), GroupName: "own", Name: "/r/wtf", IsActive: true, MinRefresh: 300}
+	ch4 := model.Channel{GroupName: "hidden", Name: "hidden channel", IsActive: true, IsHidden: true, MinRefresh: 300}
+	ch5 := model.Channel{UserId: null.IntFrom(u2.Id), GroupName: "not_active", Name: "not active channel", IsActive: false, MinRefresh: 300}
+	DB.Save(&ch1).Save(&ch2).Save(&ch3).Save(&ch4).Save(&ch5)
+
+	// Tests
+
+	// Create
+	pipe, err = dm.CreatePipe(&u1, "name", []int64{ch1.Id, ch2.Id})
+
+	assert.Nil(t, err, err)
+	assert.NotNil(t, pipe)
+	assert.Equal(t, "name", pipe.GroupName)
+	assert.Equal(t, []int64{ch1.Id, ch2.Id}, []int64(pipe.Channels))
+
+	// Pipe channel not owned by the user
+	pipe, err = dm.CreatePipe(&u1, "name", []int64{ch1.Id, ch5.Id, ch2.Id})
+
+	assert.Nil(t, pipe, "Cannot pipe some else's channel")
+	assert.NotNil(t, err)
+
+	pipes, err = dm.Pipes(&u1)
+
+	assert.Nil(t, err, err)
+	assert.Len(t, pipes, 1)
+}
+
+func TestDefaultDataManager_UpdatePipe(t *testing.T) {
+
+}
+
+func TestDefaultDataManager_DeletePipe(t *testing.T) {
+
 }
 
 // Helpers
