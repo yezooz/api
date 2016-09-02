@@ -1,24 +1,29 @@
 package test_helper
 
 import (
-	"bitbucket.org/epicglue/api/connection/database/postgres"
 	"fmt"
-	"github.com/jinzhu/gorm"
 	"os"
+	"strings"
+
+	"bitbucket.org/epicglue/api/connection/database/postgres"
+	"github.com/jinzhu/gorm"
 )
 
 func TestDBConnection(dbNameSuffix string) *gorm.DB {
-	dbName := fmt.Sprintf("epicglue_test_%s", dbNameSuffix)
+	dbName := fmt.Sprintf("epicglue_test_%s", strings.ToLower(dbNameSuffix))
 
-	db, err := gorm.Open("postgres", fmt.Sprintf("host=localhost user=epic password=epic sslmode=disable port=5433", dbNameSuffix))
+	db, err := gorm.Open("postgres", "host=localhost user=epic password=epic sslmode=disable port=5433")
 	if err != nil {
 		panic(fmt.Sprintf("No error should happen when connecting to test database, but got err=%+v", err))
 	}
-	db.DB().Exec(fmt.Sprintf("CREATE DATABSE %s OWNER epic", dbName))
+	_, err = db.DB().Exec(fmt.Sprintf("CREATE DATABASE %s OWNER epic", dbName))
+	if err != nil {
+		panic(fmt.Sprintf("No error should happen when creating database %s, but got err=%+v", dbName, err))
+	}
 
 	db, err = gorm.Open("postgres", fmt.Sprintf("host=localhost user=epic password=epic dbname=%s sslmode=disable port=5433", dbName))
 	if err != nil {
-		panic(fmt.Sprintf("No error should happen when connecting to test database, but got err=%+v", err))
+		panic(fmt.Sprintf("No error should happen when connecting to %s database, but got err=%+v", dbName, err))
 	}
 
 	// db.SetLogger(Logger{log.New(os.Stdout, "\r\n", 0)})
