@@ -109,7 +109,7 @@ func (m *Manager) Search() SearchManager {
 		}
 	}
 
-	return m.data
+	return m.search
 }
 
 func (m *Manager) Item() ItemManager {

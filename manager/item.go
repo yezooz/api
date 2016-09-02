@@ -6,24 +6,29 @@ import (
 	"github.com/jinzhu/gorm"
 )
 
+// DefaultItemManager manages items using provided database connection
 type DefaultItemManager struct {
 	db *gorm.DB
 }
 
-func NewDefaultItemManager() DataManager {
+// NewDefaultItemManager provides default connection
+func NewDefaultItemManager() ItemManager {
 	return &DefaultItemManager{
 		db: postgres.NewPostgres(),
 	}
 }
 
-func (m DefaultItemManager) Add(user *model.User, item *model.Item) error {
+// Add creates new Item and stores it
+func (m DefaultItemManager) Add(user *model.User, item *model.Item) (*model.Item, error) {
 	panic("Not implemented")
 }
 
-func (m DefaultItemManager) Update(user *model.User, itemId int64, item *model.Item) error {
+// Update modifies Item
+func (m DefaultItemManager) Update(user *model.User, itemID int64, item *model.Item) (*model.Item, error) {
 	panic("Not implemented")
 }
 
-func (m DefaultItemManager) Delete(user *model.User, itemId int64) error {
+// Delete removes an item
+func (m DefaultItemManager) Delete(user *model.User, itemID int64) error {
 	panic("Not implemented")
 }

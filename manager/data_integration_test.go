@@ -1,13 +1,14 @@
 package manager_test
 
 import (
+	"testing"
+	"time"
+
 	"bitbucket.org/epicglue/api/helpers"
 	"bitbucket.org/epicglue/api/manager"
 	"bitbucket.org/epicglue/api/model"
 	"github.com/stretchr/testify/assert"
 	"github.com/yezooz/null"
-	"testing"
-	"time"
 )
 
 // TODO: make tests parallelable
@@ -23,7 +24,7 @@ func TestDefaultDataManager_Channels(t *testing.T) {
 	defer tearDown(suffix)
 
 	var (
-		dm       manager.DataManager = &manager.NewManagerWithConnectors(DB, nil).Data()
+		dm       manager.DataManager = manager.NewManagerWithConnectors(DB, nil).Data()
 		channels []model.Channel
 		err      error
 	)
@@ -61,7 +62,7 @@ func TestDefaultDataManager_Channel(t *testing.T) {
 	defer tearDown(suffix)
 
 	var (
-		dm       manager.DataManager = &manager.NewManagerWithConnectors(DB, nil).Data()
+		dm       manager.DataManager = manager.NewManagerWithConnectors(DB, nil).Data()
 		channels []model.Channel
 		err      error
 	)
@@ -93,7 +94,7 @@ func TestDefaultDataManager_CreateChannel(t *testing.T) {
 	defer tearDown(suffix)
 
 	var (
-		dm       manager.DataManager = &manager.NewManagerWithConnectors(DB, nil).Data()
+		dm       manager.DataManager = manager.NewManagerWithConnectors(DB, nil).Data()
 		channel  *model.Channel
 		channels []model.Channel
 		err      error
@@ -134,7 +135,7 @@ func TestDefaultDataManager_UpdateChannel(t *testing.T) {
 	defer tearDown(suffix)
 
 	var (
-		dm       manager.DataManager = &manager.NewManagerWithConnectors(DB, nil).Data()
+		dm       manager.DataManager = manager.NewManagerWithConnectors(DB, nil).Data()
 		ch1      int64
 		ch2      int64
 		channel  *model.Channel
@@ -206,7 +207,7 @@ func TestDefaultDataManager_DeleteChannel(t *testing.T) {
 	defer tearDown(suffix)
 
 	var (
-		dm       manager.DataManager = &manager.NewManagerWithConnectors(DB, nil).Data()
+		dm       manager.DataManager = manager.NewManagerWithConnectors(DB, nil).Data()
 		ch1      int64
 		channel  *model.Channel
 		channels []model.Channel
@@ -263,7 +264,7 @@ func TestDefaultDataManager_Pipes(t *testing.T) {
 	defer tearDown(suffix)
 
 	var (
-		dm    manager.DataManager = &manager.NewManagerWithConnectors(DB, nil).Data()
+		dm    manager.DataManager = manager.NewManagerWithConnectors(DB, nil).Data()
 		pipes []model.Pipe
 		err   error
 	)
@@ -306,7 +307,7 @@ func TestDefaultDataManager_Pipe(t *testing.T) {
 	defer tearDown(suffix)
 
 	var (
-		dm   manager.DataManager = &manager.NewManagerWithConnectors(DB, nil).Data()
+		dm   manager.DataManager = manager.NewManagerWithConnectors(DB, nil).Data()
 		pipe *model.Pipe
 		err  error
 	)
@@ -357,7 +358,7 @@ func TestDefaultDataManager_CreatePipe(t *testing.T) {
 	defer tearDown(suffix)
 
 	var (
-		dm    manager.DataManager = &manager.NewManagerWithConnectors(DB, nil).Data()
+		dm    manager.DataManager = manager.NewManagerWithConnectors(DB, nil).Data()
 		pipes []model.Pipe
 		pipe  *model.Pipe
 		err   error
@@ -403,7 +404,7 @@ func TestDefaultDataManager_UpdatePipe(t *testing.T) {
 	defer tearDown(suffix)
 
 	var (
-		dm   manager.DataManager = &manager.NewManagerWithConnectors(DB, nil).Data()
+		dm   manager.DataManager = manager.NewManagerWithConnectors(DB, nil).Data()
 		pipe *model.Pipe
 		err  error
 	)
@@ -447,7 +448,7 @@ func TestDefaultDataManager_DeletePipe(t *testing.T) {
 	defer tearDown(suffix)
 
 	var (
-		dm    manager.DataManager = &manager.NewManagerWithConnectors(DB, nil).Data()
+		dm    manager.DataManager = manager.NewManagerWithConnectors(DB, nil).Data()
 		pipes []model.Pipe
 		err   error
 	)

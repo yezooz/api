@@ -5,6 +5,7 @@ import (
 	"bitbucket.org/epicglue/api/model"
 	"fmt"
 	"github.com/jinzhu/gorm"
+	"strings"
 )
 
 var (
@@ -1242,7 +1243,17 @@ func setup(suffix string) {
 }
 
 func tearDown(suffix string) {
-	if db := DB.Exec("DROP DATABASE epicglue_test_" + suffix); db.Error != nil {
+	db, err := gorm.Open("postgres", "host=localhost user=epic password=epic dbname=epic sslmode=disable port=5433")
+	if err != nil {
+		panic(fmt.Sprintf("No error should happen when connecting to test database, but got err=%+v", err))
+	}
+
+	if db = db.Exec(fmt.Sprintf("SELECT pg_terminate_backend(pg_stat_activity.pid) FROM pg_stat_activity WHERE pg_stat_activity.datname = '%s' AND pid <> pg_backend_pid()", "epicglue_test_"+strings.ToLower(suffix))); db.Error != nil {
+		fmt.Println(db.Error.Error())
+		return
+	}
+
+	if db = db.Exec("DROP DATABASE epicglue_test_" + strings.ToLower(suffix)); db.Error != nil {
 		fmt.Println(db.Error.Error())
 		return
 	}
