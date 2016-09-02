@@ -10,13 +10,13 @@ import (
 )
 
 type DataManager interface {
-	Channels(*model.User) ([]model.Channel, error)
+	Channels(user *model.User) ([]model.Channel, error)
 	Channel(user *model.User, channelId int64) (*model.Channel, error)
 	CreateChannel(user *model.User, groupName string, name string, description *string) (*model.Channel, error)
 	UpdateChannel(user *model.User, channelId int64, groupName string, name string, description *string) (*model.Channel, error)
 	DeleteChannel(user *model.User, channelId int64) error
 
-	Pipes(*model.User) ([]model.Pipe, error)
+	Pipes(user *model.User) ([]model.Pipe, error)
 	Pipe(user *model.User, pipeId int64) (*model.Pipe, error)
 	CreatePipe(user *model.User, groupName string, channelIds []int64) (*model.Pipe, error)
 	UpdatePipe(user *model.User, pipeId int64, groupName string, channelIds []int64) (*model.Pipe, error)
