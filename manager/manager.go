@@ -39,8 +39,8 @@ type MediaManager interface {
 }
 
 type ServiceManager interface {
-	Connect(*model.Token) error
-	Disconnect(*model.Service, string) error
+	Connect(*model.User, *model.Token) error
+	Disconnect(*model.User, *model.Service, string) error
 }
 
 type StatManager interface {
