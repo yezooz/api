@@ -12,17 +12,13 @@ import (
 // Once pipe is established, items are starting to flow in
 // and are later indexed
 type Pipe struct {
-	Id        int64            `json:"id"`
-	UserId    int64            `json:"-"`
-	Channels  pq.Int64Array    `json:"channels"`
-	Query     pg_helpers.JSONB `json:"query"`
+	ID        int64            `json:"id"`
+	UserID    int64            `json:"-"`
+	Channels  []int64    `json:"channels"`
+	Query     interface{} `json:"query"`
 	GroupName string           `json:"group_name"`
 	IsActive  bool             `json:"-"`
 	IsHidden  bool             `json:"-"`
 	CreatedAt time.Time        `json:"-"`
 	UpdatedAt null.Time        `json:"-"`
-}
-
-func (p Pipe) TableName() string {
-	return "pipe"
 }

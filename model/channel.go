@@ -13,9 +13,9 @@ import (
 //
 // ServiceProfile is optional for auto-populated channels, where client's token is needed
 type Channel struct {
-	Id               int64       `json:"id"`
-	UserId           null.Int    `json:"-"`
-	ServiceProfileId null.Int    `json:"-"`
+	ID               int64       `json:"id"`
+	UserID           null.Int    `json:"-"`
+	ServiceProfileID null.Int    `json:"-"`
 	Cmd              null.String `json:"-"`
 	GroupName        string      `json:"group_name"`
 	Name             string      `json:"name"`
@@ -25,8 +25,4 @@ type Channel struct {
 	MinRefresh       int         `json:"-"`
 	CreatedAt        time.Time   `json:"-"`
 	UpdatedAt        null.Time   `json:"-"`
-}
-
-func (c Channel) TableName() string {
-	return "channel"
 }
