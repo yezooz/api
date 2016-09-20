@@ -1,7 +1,7 @@
 package postgres
 
 import (
-	"bitbucket.org/epicglue/api/connection"
+	"gitlab.com/epicglue/api/connection"
 	"github.com/jinzhu/gorm"
 )
 

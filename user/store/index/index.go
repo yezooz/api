@@ -1,6 +1,6 @@
 package user_store_index
 
-import "bitbucket.org/epicglue/api/model"
+import "gitlab.com/epicglue/api/model"
 
 type UserStoreIndex interface {
 	CreateIndexForUser(*model.User) error

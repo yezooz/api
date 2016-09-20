@@ -1,8 +1,8 @@
 package user_store_metric_postgres
 
 import (
-	"bitbucket.org/epicglue/api/helpers"
-	"bitbucket.org/epicglue/api/metric"
+	"gitlab.com/epicglue/api/helpers"
+	"gitlab.com/epicglue/api/metric"
 )
 
 var log = helpers.GetLogger("metric")

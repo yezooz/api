@@ -3,8 +3,8 @@
 package data_source_test
 
 import (
-	"bitbucket.org/epicglue/api/helpers"
-	"bitbucket.org/epicglue/api/item/data_source"
+	"gitlab.com/epicglue/api/helpers"
+	"gitlab.com/epicglue/api/item/data_source"
 	"fmt"
 	"github.com/Sirupsen/logrus"
 	"github.com/stretchr/testify/assert"

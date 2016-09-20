@@ -3,10 +3,10 @@
 package user_store_elasticsearch_test
 
 import (
-	"bitbucket.org/epicglue/api/helpers"
-	"bitbucket.org/epicglue/api/helpers/test"
-	"bitbucket.org/epicglue/api/model"
-	"bitbucket.org/epicglue/api/user/store/index/elasticsearch"
+	"gitlab.com/epicglue/api/helpers"
+	"gitlab.com/epicglue/api/helpers/test"
+	"gitlab.com/epicglue/api/model"
+	"gitlab.com/epicglue/api/user/store/index/elasticsearch"
 	"github.com/stretchr/testify/assert"
 	"github.com/yezooz/null"
 	"testing"

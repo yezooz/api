@@ -1,6 +1,6 @@
 package user_manager
 
-import "bitbucket.org/epicglue/api/model"
+import "gitlab.com/epicglue/api/model"
 
 func (m *DefaultUserManager) CreateUser(user *model.User) error {
 	if err := m.getDB().CreateUser(user); err != nil {

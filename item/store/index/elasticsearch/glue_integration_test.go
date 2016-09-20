@@ -3,8 +3,8 @@
 package item_store_elasticsearch
 
 import (
-	"bitbucket.org/epicglue/api/helpers/test"
-	"bitbucket.org/epicglue/api/model"
+	"gitlab.com/epicglue/api/helpers/test"
+	"gitlab.com/epicglue/api/model"
 	"testing"
 )
 

@@ -1,7 +1,7 @@
 package index
 
 import (
-	"bitbucket.org/epicglue/api/model"
+	"gitlab.com/epicglue/api/model"
 	"github.com/mattbaird/elastigo/lib"
 )
 

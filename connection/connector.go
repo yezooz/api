@@ -1,7 +1,7 @@
 package connection
 
 import (
-	"bitbucket.org/epicglue/api/helpers"
+	"gitlab.com/epicglue/api/helpers"
 	"github.com/jinzhu/gorm"
 	elastigo "github.com/mattbaird/elastigo/lib"
 	"sync"

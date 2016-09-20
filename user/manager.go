@@ -1,8 +1,8 @@
 package user
 
 import (
-	"bitbucket.org/epicglue/api/helpers"
-	"bitbucket.org/epicglue/api/model"
+	"gitlab.com/epicglue/api/helpers"
+	"gitlab.com/epicglue/api/model"
 )
 
 var log = helpers.GetLogger("user")

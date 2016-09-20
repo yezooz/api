@@ -1,6 +1,6 @@
 package item_store_redis
 
-import "bitbucket.org/epicglue/api/worker/model"
+import "gitlab.com/epicglue/api/worker/model"
 
 func (r ItemStoreRedis) AddTask(task *worker_model.Task) error {
 	return r.Connection.AddToSet("tasks", task.String())

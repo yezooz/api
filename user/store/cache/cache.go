@@ -1,6 +1,6 @@
 package user_store_cache
 
-import "bitbucket.org/epicglue/api/model"
+import "gitlab.com/epicglue/api/model"
 
 type UserStoreCache interface {
 	CreateEntriesForUser(*model.User) error

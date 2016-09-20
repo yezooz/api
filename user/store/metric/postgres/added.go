@@ -1,8 +1,8 @@
 package user_store_metric_postgres
 
 import (
-	"bitbucket.org/epicglue/api/metric/postgres"
-	"bitbucket.org/epicglue/api/model"
+	"gitlab.com/epicglue/api/metric/postgres"
+	"gitlab.com/epicglue/api/model"
 )
 
 func (m UserMetricPostgres) AddedUser(user *model.User) {

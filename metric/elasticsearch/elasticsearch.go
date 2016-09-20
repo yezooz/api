@@ -1,11 +1,11 @@
 package elasticsearch_metric
 
 import (
-	"bitbucket.org/epicglue/api/connection/index"
-	"bitbucket.org/epicglue/api/connection/index/elasticsearch"
-	"bitbucket.org/epicglue/api/helpers"
-	"bitbucket.org/epicglue/api/metric"
-	"bitbucket.org/epicglue/api/model"
+	"gitlab.com/epicglue/api/connection/index"
+	"gitlab.com/epicglue/api/connection/index/elasticsearch"
+	"gitlab.com/epicglue/api/helpers"
+	"gitlab.com/epicglue/api/metric"
+	"gitlab.com/epicglue/api/model"
 	"github.com/Sirupsen/logrus"
 	"time"
 )

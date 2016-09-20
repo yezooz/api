@@ -1,9 +1,9 @@
 package redis
 
 import (
-	"bitbucket.org/epicglue/api/connection"
-	"bitbucket.org/epicglue/api/connection/key_value_store"
-	"bitbucket.org/epicglue/api/helpers"
+	"gitlab.com/epicglue/api/connection"
+	"gitlab.com/epicglue/api/connection/key_value_store"
+	"gitlab.com/epicglue/api/helpers"
 	"github.com/garyburd/redigo/redis"
 )
 

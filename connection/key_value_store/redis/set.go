@@ -1,7 +1,7 @@
 package redis
 
 import (
-	"bitbucket.org/epicglue/api/helpers"
+	"gitlab.com/epicglue/api/helpers"
 	"github.com/Sirupsen/logrus"
 	"github.com/garyburd/redigo/redis"
 	"runtime/debug"

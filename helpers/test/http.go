@@ -1,9 +1,9 @@
 package test_helper
 
 import (
-	"bitbucket.org/epicglue/api/config"
-	"bitbucket.org/epicglue/api/model"
-	"bitbucket.org/epicglue/api/user/default_manager"
+	"gitlab.com/epicglue/api/config"
+	"gitlab.com/epicglue/api/model"
+	"gitlab.com/epicglue/api/user/default_manager"
 	"bytes"
 	"encoding/json"
 	"fmt"

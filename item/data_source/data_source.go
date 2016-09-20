@@ -1,8 +1,8 @@
 package data_source
 
 import (
-	"bitbucket.org/epicglue/api/helpers"
-	"bitbucket.org/epicglue/api/model"
+	"gitlab.com/epicglue/api/helpers"
+	"gitlab.com/epicglue/api/model"
 	"errors"
 	"fmt"
 	"github.com/Sirupsen/logrus"

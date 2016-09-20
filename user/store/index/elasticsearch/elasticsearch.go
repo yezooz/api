@@ -1,9 +1,9 @@
 package user_store_elasticsearch
 
 import (
-	"bitbucket.org/epicglue/api/connection/index"
-	"bitbucket.org/epicglue/api/connection/index/elasticsearch"
-	"bitbucket.org/epicglue/api/helpers"
+	"gitlab.com/epicglue/api/connection/index"
+	"gitlab.com/epicglue/api/connection/index/elasticsearch"
+	"gitlab.com/epicglue/api/helpers"
 )
 
 var log = helpers.GetLogger("user")

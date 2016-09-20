@@ -1,11 +1,11 @@
 package item_manager
 
 import (
-	"bitbucket.org/epicglue/api/helpers"
-	"bitbucket.org/epicglue/api/item/store/cache/redis"
-	"bitbucket.org/epicglue/api/item/store/db/postgres"
-	"bitbucket.org/epicglue/api/item/store/index/elasticsearch"
-	"bitbucket.org/epicglue/api/model"
+	"gitlab.com/epicglue/api/helpers"
+	"gitlab.com/epicglue/api/item/store/cache/redis"
+	"gitlab.com/epicglue/api/item/store/db/postgres"
+	"gitlab.com/epicglue/api/item/store/index/elasticsearch"
+	"gitlab.com/epicglue/api/model"
 	"net/http"
 )
 

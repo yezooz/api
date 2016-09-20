@@ -1,7 +1,7 @@
 package payment
 
 import (
-	"bitbucket.org/epicglue/api/helpers"
+	"gitlab.com/epicglue/api/helpers"
 )
 
 var log = helpers.GetLogger("payment")

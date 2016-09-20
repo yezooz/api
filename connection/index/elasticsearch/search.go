@@ -1,7 +1,7 @@
 package elasticsearch
 
 import (
-	"bitbucket.org/epicglue/api/config"
+	"gitlab.com/epicglue/api/config"
 	"fmt"
 	"github.com/Sirupsen/logrus"
 	"github.com/mattbaird/elastigo/lib"

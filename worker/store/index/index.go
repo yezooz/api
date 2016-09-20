@@ -1,7 +1,7 @@
 package store_index
 
 import (
-	"bitbucket.org/epicglue/api/worker/model"
+	"gitlab.com/epicglue/api/worker/model"
 )
 
 type IndexStore interface {

@@ -1,17 +1,17 @@
 package main
 
 import (
-	"bitbucket.org/epicglue/api/config"
-	"bitbucket.org/epicglue/api/connection"
-	"bitbucket.org/epicglue/api/helpers"
-	"bitbucket.org/epicglue/api/worker/model"
-	"bitbucket.org/epicglue/api/worker/store/db"
-	"bitbucket.org/epicglue/api/worker/store/db/postgres"
-	"bitbucket.org/epicglue/api/worker/store/db/redis"
-	"bitbucket.org/epicglue/api/worker/store/index"
-	"bitbucket.org/epicglue/api/worker/store/index/elasticsearch"
-	"bitbucket.org/epicglue/api/worker/store/metric"
-	"bitbucket.org/epicglue/api/worker/store/metric/postgres"
+	"gitlab.com/epicglue/api/config"
+	"gitlab.com/epicglue/api/connection"
+	"gitlab.com/epicglue/api/helpers"
+	"gitlab.com/epicglue/api/worker/model"
+	"gitlab.com/epicglue/api/worker/store/db"
+	"gitlab.com/epicglue/api/worker/store/db/postgres"
+	"gitlab.com/epicglue/api/worker/store/db/redis"
+	"gitlab.com/epicglue/api/worker/store/index"
+	"gitlab.com/epicglue/api/worker/store/index/elasticsearch"
+	"gitlab.com/epicglue/api/worker/store/metric"
+	"gitlab.com/epicglue/api/worker/store/metric/postgres"
 	"time"
 )
 

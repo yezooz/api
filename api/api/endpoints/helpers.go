@@ -1,7 +1,7 @@
 package endpoints
 
 import (
-	"bitbucket.org/epicglue/api/helpers"
+	"gitlab.com/epicglue/api/helpers"
 	"encoding/json"
 	"github.com/Sirupsen/logrus"
 	"net/http"

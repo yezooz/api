@@ -1,8 +1,8 @@
 package store_db_postgres
 
 import (
-	"bitbucket.org/epicglue/api/helpers"
-	"bitbucket.org/epicglue/api/worker/model"
+	"gitlab.com/epicglue/api/helpers"
+	"gitlab.com/epicglue/api/worker/model"
 	"fmt"
 	"github.com/Sirupsen/logrus"
 	"runtime/debug"

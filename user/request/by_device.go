@@ -1,9 +1,9 @@
 package request
 
 import (
-	"bitbucket.org/epicglue/api/helpers"
-	"bitbucket.org/epicglue/api/model"
-	"bitbucket.org/epicglue/api/user"
+	"gitlab.com/epicglue/api/helpers"
+	"gitlab.com/epicglue/api/model"
+	"gitlab.com/epicglue/api/user"
 	"encoding/json"
 	"errors"
 	"fmt"

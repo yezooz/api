@@ -1,8 +1,8 @@
 package model
 
 import (
-	"bitbucket.org/epicglue/api/connection/database/postgres"
-	"bitbucket.org/epicglue/api/helpers"
+	"gitlab.com/epicglue/api/connection/database/postgres"
+	"gitlab.com/epicglue/api/helpers"
 	"github.com/Sirupsen/logrus"
 	"github.com/dogenzaka/go-iap/appstore"
 	"runtime/debug"

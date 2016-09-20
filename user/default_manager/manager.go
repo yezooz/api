@@ -1,12 +1,12 @@
 package user_manager
 
 import (
-	"bitbucket.org/epicglue/api/helpers"
-	"bitbucket.org/epicglue/api/model"
-	"bitbucket.org/epicglue/api/user/store/cache/redis"
-	"bitbucket.org/epicglue/api/user/store/db/postgres"
-	"bitbucket.org/epicglue/api/user/store/index/elasticsearch"
-	"bitbucket.org/epicglue/api/user/store/metric/postgres"
+	"gitlab.com/epicglue/api/helpers"
+	"gitlab.com/epicglue/api/model"
+	"gitlab.com/epicglue/api/user/store/cache/redis"
+	"gitlab.com/epicglue/api/user/store/db/postgres"
+	"gitlab.com/epicglue/api/user/store/index/elasticsearch"
+	"gitlab.com/epicglue/api/user/store/metric/postgres"
 	"net/http"
 )
 

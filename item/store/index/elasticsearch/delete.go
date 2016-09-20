@@ -1,7 +1,7 @@
 package item_store_elasticsearch
 
 import (
-	"bitbucket.org/epicglue/api/model"
+	"gitlab.com/epicglue/api/model"
 )
 
 func (i ItemStoreElasticsearch) Delete(user *model.User, itemId string) error {

@@ -3,9 +3,9 @@
 package user_store_postgres_test
 
 import (
-	"bitbucket.org/epicglue/api/helpers"
-	"bitbucket.org/epicglue/api/model"
-	"bitbucket.org/epicglue/api/user/store/db/postgres"
+	"gitlab.com/epicglue/api/helpers"
+	"gitlab.com/epicglue/api/model"
+	"gitlab.com/epicglue/api/user/store/db/postgres"
 	"github.com/stretchr/testify/assert"
 	"testing"
 )

@@ -1,8 +1,8 @@
 package endpoints
 
 import (
-	"bitbucket.org/epicglue/api/model"
-	"bitbucket.org/epicglue/api/user/payment"
+	"gitlab.com/epicglue/api/model"
+	"gitlab.com/epicglue/api/user/payment"
 	"github.com/Sirupsen/logrus"
 	"github.com/julienschmidt/httprouter"
 	"net/http"

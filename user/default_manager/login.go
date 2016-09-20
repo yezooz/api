@@ -1,7 +1,7 @@
 package user_manager
 
 import (
-	"bitbucket.org/epicglue/api/model"
+	"gitlab.com/epicglue/api/model"
 )
 
 func (m *DefaultUserManager) Login(user *model.User) error {

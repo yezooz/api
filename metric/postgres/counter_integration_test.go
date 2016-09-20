@@ -3,11 +3,11 @@
 package metric_postgres_test
 
 import (
-	"bitbucket.org/epicglue/api/connection/database/postgres"
-	"bitbucket.org/epicglue/api/helpers"
-	"bitbucket.org/epicglue/api/helpers/test"
-	"bitbucket.org/epicglue/api/metric/postgres"
-	"bitbucket.org/epicglue/api/model"
+	"gitlab.com/epicglue/api/connection/database/postgres"
+	"gitlab.com/epicglue/api/helpers"
+	"gitlab.com/epicglue/api/helpers/test"
+	"gitlab.com/epicglue/api/metric/postgres"
+	"gitlab.com/epicglue/api/model"
 	"errors"
 	"github.com/stretchr/testify/assert"
 	"testing"

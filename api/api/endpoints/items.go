@@ -1,8 +1,8 @@
 package endpoints
 
 import (
-	"bitbucket.org/epicglue/api/item/data_source"
-	"bitbucket.org/epicglue/api/item/default_manager"
+	"gitlab.com/epicglue/api/item/data_source"
+	"gitlab.com/epicglue/api/item/default_manager"
 	"github.com/Sirupsen/logrus"
 	"github.com/julienschmidt/httprouter"
 	"net/http"

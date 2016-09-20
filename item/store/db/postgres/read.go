@@ -1,7 +1,7 @@
 package item_store_postgres
 
 import (
-	"bitbucket.org/epicglue/api/model"
+	"gitlab.com/epicglue/api/model"
 	"fmt"
 	"github.com/Sirupsen/logrus"
 	"runtime/debug"

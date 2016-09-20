@@ -1,7 +1,7 @@
 package filter_test
 
 import (
-	"bitbucket.org/epicglue/api/item/data_source/filter"
+	"gitlab.com/epicglue/api/item/data_source/filter"
 	"github.com/stretchr/testify/assert"
 	"testing"
 )

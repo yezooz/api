@@ -1,7 +1,7 @@
 package store_index_elasticsearch
 
 import (
-	"bitbucket.org/epicglue/api/worker/model"
+	"gitlab.com/epicglue/api/worker/model"
 )
 
 func (inx ElasticsearchStore) UpdateItem(task *worker_model.Task) error {

@@ -1,8 +1,8 @@
 package item_store_index
 
 import (
-	"bitbucket.org/epicglue/api/item/data_source"
-	"bitbucket.org/epicglue/api/model"
+	"gitlab.com/epicglue/api/item/data_source"
+	"gitlab.com/epicglue/api/model"
 )
 
 type ItemStoreIndex interface {

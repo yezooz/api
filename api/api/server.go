@@ -1,11 +1,11 @@
 package api
 
 import (
-	. "bitbucket.org/epicglue/api/api/api/endpoints"
-	"bitbucket.org/epicglue/api/config"
-	"bitbucket.org/epicglue/api/connection/key_value_store/redis"
-	"bitbucket.org/epicglue/api/helpers"
-	"bitbucket.org/epicglue/api/user/default_manager"
+	. "gitlab.com/epicglue/api/api/api/endpoints"
+	"gitlab.com/epicglue/api/config"
+	"gitlab.com/epicglue/api/connection/key_value_store/redis"
+	"gitlab.com/epicglue/api/helpers"
+	"gitlab.com/epicglue/api/user/default_manager"
 	"fmt"
 	"github.com/Sirupsen/logrus"
 	"github.com/dgrijalva/jwt-go"

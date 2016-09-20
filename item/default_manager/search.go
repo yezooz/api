@@ -1,8 +1,8 @@
 package item_manager
 
 import (
-	"bitbucket.org/epicglue/api/item/data_source"
-	"bitbucket.org/epicglue/api/model"
+	"gitlab.com/epicglue/api/item/data_source"
+	"gitlab.com/epicglue/api/model"
 	"github.com/Sirupsen/logrus"
 	"github.com/imdario/mergo"
 	"time"

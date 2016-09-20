@@ -1,7 +1,7 @@
 package elasticsearch
 
 import (
-	"bitbucket.org/epicglue/api/helpers"
+	"gitlab.com/epicglue/api/helpers"
 	"errors"
 	"github.com/Sirupsen/logrus"
 	"github.com/mattbaird/elastigo/lib"

@@ -1,6 +1,6 @@
 package model
 
-import "bitbucket.org/epicglue/api/helpers/pg_helpers"
+import "gitlab.com/epicglue/api/helpers/pg_helpers"
 
 type Location struct {
 	pg_helpers.JSONB

@@ -1,7 +1,7 @@
 package payment
 
 import (
-	"bitbucket.org/epicglue/api/model"
+	"gitlab.com/epicglue/api/model"
 )
 
 func Pay(req *PayRequest) error {

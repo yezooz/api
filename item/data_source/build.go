@@ -1,7 +1,7 @@
 package data_source
 
 import (
-	"bitbucket.org/epicglue/api/item/data_source/filter"
+	"gitlab.com/epicglue/api/item/data_source/filter"
 	"fmt"
 	"strings"
 )

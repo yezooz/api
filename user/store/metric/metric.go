@@ -1,6 +1,6 @@
 package user_store_metric
 
-import "bitbucket.org/epicglue/api/model"
+import "gitlab.com/epicglue/api/model"
 
 type UserStoreMetric interface {
 	AddedUser(*model.User)

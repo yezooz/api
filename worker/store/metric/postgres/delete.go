@@ -1,9 +1,9 @@
 package store_metric_postgres
 
 import (
-	"bitbucket.org/epicglue/api/metric/postgres"
-	"bitbucket.org/epicglue/api/model"
-	"bitbucket.org/epicglue/api/worker/model"
+	"gitlab.com/epicglue/api/metric/postgres"
+	"gitlab.com/epicglue/api/model"
+	"gitlab.com/epicglue/api/worker/model"
 	"fmt"
 	"github.com/Sirupsen/logrus"
 )

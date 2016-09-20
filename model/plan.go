@@ -1,7 +1,7 @@
 package model
 
 import (
-	"bitbucket.org/epicglue/api/connection/database/postgres"
+	"gitlab.com/epicglue/api/connection/database/postgres"
 	"database/sql"
 	"github.com/Sirupsen/logrus"
 	"runtime/debug"

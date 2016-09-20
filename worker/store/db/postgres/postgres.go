@@ -1,9 +1,9 @@
 package store_db_postgres
 
 import (
-	"bitbucket.org/epicglue/api/connection/database/postgres"
-	"bitbucket.org/epicglue/api/helpers"
-	"bitbucket.org/epicglue/api/worker/model"
+	"gitlab.com/epicglue/api/connection/database/postgres"
+	"gitlab.com/epicglue/api/helpers"
+	"gitlab.com/epicglue/api/worker/model"
 	"github.com/jinzhu/gorm"
 )
 

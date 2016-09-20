@@ -1,9 +1,9 @@
 package worker_model
 
 import (
-	"bitbucket.org/epicglue/api/connection/database/postgres"
-	"bitbucket.org/epicglue/api/helpers"
-	"bitbucket.org/epicglue/api/model"
+	"gitlab.com/epicglue/api/connection/database/postgres"
+	"gitlab.com/epicglue/api/helpers"
+	"gitlab.com/epicglue/api/model"
 	"encoding/json"
 	"fmt"
 	"github.com/Sirupsen/logrus"

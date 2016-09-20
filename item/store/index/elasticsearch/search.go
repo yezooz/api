@@ -1,8 +1,8 @@
 package item_store_elasticsearch
 
 import (
-	"bitbucket.org/epicglue/api/item/data_source"
-	"bitbucket.org/epicglue/api/model"
+	"gitlab.com/epicglue/api/item/data_source"
+	"gitlab.com/epicglue/api/model"
 )
 
 func (es ItemStoreElasticsearch) Search(user *model.User, ds *data_source.DataSource) *model.Items {

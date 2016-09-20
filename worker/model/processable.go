@@ -1,6 +1,6 @@
 package worker_model
 
-import "bitbucket.org/epicglue/api/model"
+import "gitlab.com/epicglue/api/model"
 
 type Processable interface {
 	GetItem() *model.Item

@@ -1,6 +1,6 @@
 package test_helper
 
-import "bitbucket.org/epicglue/api/connection"
+import "gitlab.com/epicglue/api/connection"
 
 func HasIndex(indexName string) bool {
 	es := connection.NewConnector().GetES()

@@ -1,9 +1,9 @@
 package item
 
 import (
-	"bitbucket.org/epicglue/api/helpers"
-	"bitbucket.org/epicglue/api/item/data_source"
-	"bitbucket.org/epicglue/api/model"
+	"gitlab.com/epicglue/api/helpers"
+	"gitlab.com/epicglue/api/item/data_source"
+	"gitlab.com/epicglue/api/model"
 )
 
 var log = helpers.GetLogger("items")

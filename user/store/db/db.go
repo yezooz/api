@@ -1,7 +1,7 @@
 package user_store_db
 
 import (
-	"bitbucket.org/epicglue/api/model"
+	"gitlab.com/epicglue/api/model"
 )
 
 type UserStoreDB interface {
